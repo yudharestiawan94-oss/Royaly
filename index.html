@@ -602,11 +602,8 @@
     }
 
     function getCustomerPortalUrl(memberId) {
-      const rawUrl = window.location.href.split("?")[0].split("#")[0];
-      const baseUrl = rawUrl.endsWith("/")
-        ? rawUrl
-        : rawUrl.substring(0, rawUrl.lastIndexOf("/") + 1);
-      return `${baseUrl}customer.html?id=${encodeURIComponent(memberId)}`;
+      const portalBaseUrl = "https://yudharestiawan94-oss.github.io/Royaly/customer.html";
+      return `${portalBaseUrl}?id=${encodeURIComponent(memberId)}`;
     }
 
     function sendMemberWhatsApp(m) {
