@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin & Kasir Loyalty Tier - Toko Cat Jaya Warna</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+  <style>
+    :root {
+      --navy: #0B2545;
+      --navy-light: #133B6B;
+      --blue-accent: #1D63B8;
+      --gold: #D4AF37;
+      --gold-light: #F3E5AB;
+      --bg: #F4F7FB;
+      --card-bg: #FFFFFF;
+      --text: #1E293B;
+      --muted: #64748B;
+      --border: #E2E8F0;
+      --success: #16A34A;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
+    body { background-color: var(--bg); color: var(--text); padding-bottom: 40px; }
+
+    header {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      color: #fff;
+      padding: 16px 20px;
+      box-shadow: 0 4px 12px rgba(11, 37, 69, 0.15);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .header-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-logo {
+      width: 42px; height: 42px; border-radius: 11px;
+      background: #fff; display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 17px; color: var(--navy); border: 2px solid var(--gold);
+    }
+    .brand-logo span { color: var(--gold); }
+    .brand-text h1 { font-size: 17px; font-weight: 800; }
+    .brand-text p { font-size: 11.5px; color: var(--gold-light); }
+
+    .sync-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(255,255,255,0.12); padding: 6px 12px; border-radius: 99px;
+      font-size: 12px; cursor: pointer; border: 1px solid rgba(255,255,255,0.2);
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #22C55E; }
+    .dot.offline { background: #F59E0B; }
+
+    .container { max-width: 1140px; margin: 20px auto 0; padding: 0 16px; }
+
+    .tabs {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+      background: #fff; padding: 6px; border-radius: 14px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04); margin-bottom: 20px; border: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      border: none; background: transparent; padding: 10px 8px; border-radius: 10px;
+      font-size: 13px; font-weight: 700; color: var(--muted); cursor: pointer; transition: all 0.2s;
+    }
+    .tab-btn.active { background: var(--navy); color: #fff; }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    @media (max-width: 820px) { .grid-2 { grid-template-columns: 1fr; } .tabs { grid-template-columns: repeat(2, 1fr); } }
+
+    .panel {
+      background: var(--card-bg); border-radius: 16px; padding: 20px;
+      border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03);
+    }
+    .panel h2 { font-size: 16px; font-weight: 800; color: var(--navy); margin-bottom: 4px; }
+    .panel p.sub { font-size: 12.5px; color: var(--muted); margin-bottom: 16px; }
+
+    .form-group { margin-bottom: 13px; }
+    label { display: block; font-size: 12px; font-weight: 700; color: var(--text); margin-bottom: 5px; }
+    input, select {
+      width: 100%; padding: 10px 13px; border: 1px solid var(--border);
+      border-radius: 10px; font-size: 13.5px; outline: none; background: #fff;
+    }
+    input:focus, select:focus { border-color: var(--blue-accent); }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 15px; border-radius: 10px; font-size: 13.5px; font-weight: 700;
+      border: none; cursor: pointer; transition: all 0.2s; width: 100%;
+    }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: var(--navy); color: #fff; }
+    .btn-gold { background: linear-gradient(135deg, #D4AF37 0%, #B8860B 100%); color: #fff; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-outline { background: #fff; color: var(--navy); border: 1px solid var(--border); }
+    .btn-sm { padding: 7px 12px; font-size: 12px; width: auto; }
+
+    .tier-badge {
+      display: inline-block; padding: 3px 9px; border-radius: 6px;
+      font-size: 11px; font-weight: 800; letter-spacing: 0.4px;
+    }
+    .tier-BRONZE { background: #FDE68A; color: #92400E; border: 1px solid #F59E0B; }
+    .tier-SILVER { background: #E2E8F0; color: #334155; border: 1px solid #94A3B8; }
+    .tier-GOLD { background: #FEF08A; color: #854D0E; border: 1px solid #EAB308; }
+
+    .loyalty-card-wrapper { display: flex; flex-direction: column; align-items: center; }
+    .loyalty-card {
+      width: 100%; max-width: 410px; border-radius: 18px; color: #fff; padding: 20px;
+      position: relative; overflow: hidden; box-shadow: 0 12px 28px rgba(11, 37, 69, 0.28);
+      border: 1.5px solid rgba(212, 175, 55, 0.6);
+      background: linear-gradient(135deg, #091E3A 0%, #133B6B 60%, #1B4F8C 100%);
+    }
+    .loyalty-card.theme-BRONZE {
+      background: linear-gradient(135deg, #3E2723 0%, #6D4C41 60%, #8D6E63 100%);
+      border-color: #D7CCC8;
+    }
+    .loyalty-card.theme-SILVER {
+      background: linear-gradient(135deg, #1E293B 0%, #475569 60%, #64748B 100%);
+      border-color: #E2E8F0;
+    }
+    .loyalty-card.theme-GOLD {
+      background: linear-gradient(135deg, #091E3A 0%, #133B6B 55%, #B8860B 100%);
+      border-color: #FDE047;
+    }
+
+    .lc-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 15px; }
+    .lc-store { display: flex; align-items: center; gap: 10px; }
+    .lc-emblem {
+      width: 38px; height: 38px; border-radius: 10px; background: #fff; color: var(--navy);
+      font-weight: 800; font-size: 15px; display: flex; align-items: center; justify-content: center;
+      border: 2px solid var(--gold);
+    }
+    .lc-emblem span { color: #C59B27; }
+    .lc-store-name { font-size: 14px; font-weight: 800; }
+    .lc-store-sub { font-size: 10px; color: var(--gold-light); }
+    .lc-badge {
+      background: rgba(0,0,0,0.28); border: 1px solid rgba(255,255,255,0.45);
+      color: #fff; font-size: 10px; font-weight: 800; padding: 4px 8px; border-radius: 6px;
+    }
+
+    .lc-body { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .lc-id { font-size: 12px; font-weight: 700; color: #FDE047; letter-spacing: 1px; margin-bottom: 2px; }
+    .lc-name { font-size: 18px; font-weight: 800; margin-bottom: 4px; word-break: break-word; }
+    .lc-meta { font-size: 11px; color: #F1F5F9; }
+    .lc-qr-box {
+      background: #fff; padding: 7px; border-radius: 10px; border: 2px solid var(--gold);
+      display: flex; align-items: center; justify-content: center; min-width: 92px; min-height: 92px;
+    }
+
+    .lc-stamps { margin-top: 15px; padding-top: 12px; border-top: 1px dashed rgba(255,255,255,0.25); }
+    .lc-stamps-label { display: flex; justify-content: space-between; font-size: 11px; margin-bottom: 8px; }
+    .stamp-grid { display: grid; gap: 5px; }
+    .stamp-dot {
+      aspect-ratio: 1; border-radius: 50%; background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.3); display: flex; align-items: center; justify-content: center;
+      font-size: 10px; font-weight: 700; color: rgba(255,255,255,0.75);
+    }
+    .stamp-dot.filled { background: #FACC15; color: var(--navy); border-color: #fff; }
+
+    .card-actions { display: flex; gap: 8px; width: 100%; max-width: 410px; margin-top: 12px; }
+
+    #reader { width: 100%; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); margin-bottom: 12px; }
+    .member-status-box {
+      background: #F8FAFC; border: 1px solid var(--border); border-radius: 12px;
+      padding: 15px; margin-bottom: 15px;
+    }
+
+    .reward-choice-box {
+      background: #FFFBEB; border: 1px solid #FDE68A; border-radius: 12px;
+      padding: 14px; margin-top: 14px;
+    }
+    .reward-choice-box h4 { font-size: 13px; font-weight: 800; color: #92400E; margin-bottom: 8px; }
+
+    .tier-guide {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px;
+    }
+    .tg-item {
+      border: 1px solid var(--border); border-radius: 10px; padding: 10px; background: #F8FAFC; font-size: 11.5px;
+    }
+    .tg-item strong { display: block; font-size: 12px; margin-bottom: 2px; }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th, td { padding: 10px 10px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { background: #F8FAFC; color: var(--navy); font-weight: 700; }
+
+    .status-pill { display: inline-block; padding: 3px 9px; border-radius: 99px; font-size: 11px; font-weight: 700; }
+    .status-pill.ready { background: #DCFCE7; color: #166534; }
+    .status-pill.progress { background: #DBEAFE; color: #1E40AF; }
+
+    .toast {
+      position: fixed; bottom: 20px; right: 20px; background: var(--navy); color: #fff;
+      padding: 12px 18px; border-radius: 10px; font-size: 13px; font-weight: 600;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2); z-index: 999; display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-logo">J<span>W</span></div>
+        <div class="brand-text">
+          <h1>TOKO CAT JAYA WARNA</h1>
+          <p>Dashboard Admin & Kasir Loyalty Tier (Bronze • Silver • Gold)</p>
+        </div>
+      </div>
+      <div class="sync-badge" onclick="switchTab('settings')">
+        <span class="dot" id="connDot"></span>
+        <span id="connLabel">Mode Lokal (Demo)</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="scan" onclick="switchTab('scan')">1. Scan QR & Transaksi</button>
+      <button class="tab-btn" data-tab="register" onclick="switchTab('register')">2. Daftar & Kartu Virtual</button>
+      <button class="tab-btn" data-tab="members" onclick="switchTab('members')">3. Data Member & Log</button>
+      <button class="tab-btn" data-tab="settings" onclick="switchTab('settings')">4. Koneksi Sheets</button>
+    </div>
+
+    <!-- TAB 1: SCAN QR & PROSES TRANSAKSI / REWARD -->
+    <div id="tab-scan" class="tab-content active">
+      <div class="tier-guide">
+        <div class="tg-item">
+          <strong>BRONZE (&lt; Rp 2,5 Jt)</strong>
+          Diskon <b>3%</b> tiap <b>5x</b> transaksi
+        </div>
+        <div class="tg-item">
+          <strong>SILVER (≥ Rp 2,5 Jt)</strong>
+          Diskon <b>5%</b> tiap <b>10x</b> transaksi
+        </div>
+        <div class="tg-item">
+          <strong>GOLD (≥ Rp 5 Jt)</strong>
+          Diskon <b>8%</b> tiap <b>10x</b> transaksi
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="panel">
+          <h2>Scan Barcode / QR Kartu Virtual</h2>
+          <p class="sub">Begitu QR customer ter-scan, profil member & status tier langsung muncul otomatis.</p>
+
+          <div id="reader"></div>
+          <div style="display:flex; gap:8px; margin-bottom:16px;">
+            <button class="btn btn-primary btn-sm" onclick="startScanner()">Mulai Scan Kamera</button>
+            <button class="btn btn-outline btn-sm" onclick="stopScanner()">Matikan Kamera</button>
+          </div>
+
+          <div class="form-group">
+            <label>Atau Cari Manual (ID Member / Nama / No. WA)</label>
+            <div style="display:flex; gap:8px;">
+              <input type="text" id="searchMemberInput" placeholder="Ketik JW-001 atau nama..." onkeyup="if(event.key==='Enter') lookupMember()" />
+              <button class="btn btn-primary btn-sm" onclick="lookupMember()">Cari</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>Input Transaksi, Poin & Pilihan Reward</h2>
+          <p class="sub">Akumulasi belanja otomatis menaikkan tier Bronze → Silver → Gold.</p>
+
+          <div id="selectedMemberBox" class="member-status-box">
+            <p style="font-size:13px; color:var(--muted);">Belum ada member dipilih. Scan QR virtual customer atau cari ID di samping.</p>
+          </div>
+
+          <div id="trxActionForm" style="display:none;">
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
+              <div class="form-group">
+                <label>Nominal Belanja (Rp) *</label>
+                <input type="number" id="trxNominal" placeholder="Contoh: 500000" />
+              </div>
+              <div class="form-group">
+                <label>Tambah Poin Saldo (Manual)</label>
+                <input type="number" id="trxPoinManual" placeholder="Contoh: 500" value="0" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Keterangan Barang / Nota</label>
+              <input type="text" id="trxNote" placeholder="Belanja Cat Kansai & Perlengkapan" />
+            </div>
+            <div class="form-group">
+              <label>Nama Kasir / Admin</label>
+              <input type="text" id="trxKasir" value="Kasir Jaya Warna" />
+            </div>
+
+            <button class="btn btn-primary" onclick="submitTransaction()">Simpan Transaksi (+1 Kunjungan & Poin)</button>
+
+            <div class="reward-choice-box">
+              <h4>Pilihan Klaim / Reset Reward (Tanyakan ke Customer)</h4>
+              <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px; margin-bottom:10px;">
+                <button class="btn btn-gold btn-sm" style="width:100%;" id="btnClaimDiscount" onclick="claimTierDiscount()" disabled>
+                  Pakai Diskon Tier
+                </button>
+                <button class="btn btn-outline btn-sm" style="width:100%;" id="btnRedeemPoints" onclick="redeemMemberPoints()" disabled>
+                  Tukar / Reset Poin (0)
+                </button>
+              </div>
+              <div style="display:flex; gap:8px; align-items:center;">
+                <input type="number" id="redeemPointInput" placeholder="Jumlah poin ditukar (kosong = reset semua)" style="padding:7px 10px; font-size:12px;" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: REGISTER & KARTU DIGITAL -->
+    <div id="tab-register" class="tab-content">
+      <div class="grid-2">
+        <div class="panel">
+          <h2>Registrasi Member Baru</h2>
+          <p class="sub">Member baru otomatis dimulai dari Tier BRONZE dengan ID berurutan.</p>
+
+          <div class="form-group">
+            <label>Nama Lengkap Pelanggan *</label>
+            <input type="text" id="regNama" placeholder="Contoh: Pak Slamet / CV Maju Jaya" />
+          </div>
+          <div class="form-group">
+            <label>Nomor WhatsApp *</label>
+            <input type="tel" id="regWa" placeholder="Contoh: 081234567890" />
+          </div>
+          <div class="form-group">
+            <label>Kategori Pelanggan</label>
+            <select id="regKategori">
+              <option value="Umum / Rumahan">Umum / Rumahan</option>
+              <option value="Tukang / Mandor">Tukang / Mandor</option>
+              <option value="Kontraktor / Proyek">Kontraktor / Proyek</option>
+            </select>
+          </div>
+          <button class="btn btn-primary" onclick="registerNewMember()">Daftarkan & Generate Kartu QR</button>
+        </div>
+
+        <div class="panel">
+          <h2>Preview Kartu Virtual Customer</h2>
+          <p class="sub">Warna kartu menyesuaikan tier member (Bronze, Silver, Gold).</p>
+
+          <div class="loyalty-card-wrapper">
+            <div class="loyalty-card theme-BRONZE" id="loyaltyCardCapture">
+              <div class="lc-top">
+                <div class="lc-store">
+                  <div class="lc-emblem">J<span>W</span></div>
+                  <div>
+                    <div class="lc-store-name">TOKO CAT JAYA WARNA</div>
+                    <div class="lc-store-sub">Pusat Cat & Perlindungan Bangunan</div>
+                  </div>
+                </div>
+                <div class="lc-badge" id="cardTierBadge">BRONZE MEMBER</div>
+              </div>
+
+              <div class="lc-body">
+                <div>
+                  <div class="lc-id" id="cardId">JW-001</div>
+                  <div class="lc-name" id="cardName">PELANGGAN SETIA</div>
+                  <div class="lc-meta" id="cardMeta">Kategori: Umum / Rumahan</div>
+                  <div class="lc-meta" id="cardPoints">Saldo Poin: 0 Poin</div>
+                </div>
+                <div class="lc-qr-box">
+                  <div id="qrcodeContainer"></div>
+                </div>
+              </div>
+
+              <div class="lc-stamps">
+                <div class="lc-stamps-label">
+                  <span>Progres Tier</span>
+                  <span id="cardProgressText">0 / 5 Transaksi (Diskon 3%)</span>
+                </div>
+                <div class="stamp-grid" id="cardStampGrid"></div>
+              </div>
+            </div>
+
+            <div class="card-actions">
+              <button class="btn btn-outline" onclick="downloadCardImage()">Download PNG Kartu</button>
+              <button class="btn btn-success" onclick="shareToWhatsApp()">Kirim Link & Info WA</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: DATA MEMBER & RIWAYAT -->
+    <div id="tab-members" class="tab-content">
+      <div class="panel" style="margin-bottom:20px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+          <div>
+            <h2>Daftar Member & Tingkatan Tier</h2>
+            <p class="sub" style="margin-bottom:0;">Klik "Kartu" untuk membuka QR virtual atau "Pilih" untuk transaksi.</p>
+          </div>
+          <button class="btn btn-outline btn-sm" onclick="loadDataFromServer()">Refresh Data</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Nama</th>
+                <th>Tier</th>
+                <th>Saldo Poin</th>
+                <th>Siklus Trx</th>
+                <th>Akumulasi Belanja</th>
+                <th>Status Reward</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="memberTableBody">
+              <tr><td colspan="8" style="text-align:center; color:var(--muted);">Memuat data...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Log Aktivitas Transaksi, Poin & Klaim</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Waktu</th>
+                <th>ID</th>
+                <th>Nama</th>
+                <th>Aktivitas</th>
+                <th>Nominal / Poin</th>
+                <th>Progres</th>
+                <th>Keterangan</th>
+              </tr>
+            </thead>
+            <tbody id="logTableBody">
+              <tr><td colspan="7" style="text-align:center; color:var(--muted);">Belum ada aktivitas.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: PENGATURAN APPS SCRIPT -->
+    <div id="tab-settings" class="tab-content">
+      <div class="panel" style="max-width:650px;">
+        <h2>Pengaturan Koneksi Google Apps Script</h2>
+        <p class="sub">Tempel URL Web App dari Google Apps Script V3 Anda agar tersinkronisasi ke Google Sheets.</p>
+
+        <div class="form-group">
+          <label>URL Web App Google Apps Script (`https://script.google.com/macros/s/.../exec`)</label>
+          <input type="url" id="gasUrlInput" placeholder="https://script.google.com/macros/s/XXXXX/exec" />
+        </div>
+        <div style="display:flex; gap:10px;">
+          <button class="btn btn-primary" onclick="saveGasUrl()">Simpan & Sinkronkan</button>
+          <button class="btn btn-outline" onclick="clearGasUrl()">Reset ke Mode Demo</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbxQCEOqhGb3uaatOq8GXXxWzyMebs042b5Vq-CyghBYAa9kslVF2Mk5GiXHGb_l01LmOQ/exec";
+
+    let membersData = [];
+    let logsData = [];
+    let activeMember = null;
+    let previewMember = {
+      id: "JW-001", nama: "PELANGGAN SETIA", wa: "6281234567890", kategori: "Umum / Rumahan",
+      transaksi: 0, totalBelanja: 0, totalKlaim: 0, tier: "BRONZE", targetTransaksi: 5,
+      diskonPersen: 3, labelDiskon: "3%", saldoPoin: 0, statusReward: "PROGRES (0/5)", siapKlaim: false
+    };
+    let html5QrCode = null;
+
+    function getTierConfig(totalBelanja) {
+      const total = Number(totalBelanja) || 0;
+      if (total >= 5000000) return { tier: "GOLD", targetTransaksi: 10, diskonPersen: 8, labelDiskon: "8%" };
+      if (total >= 2500000) return { tier: "SILVER", targetTransaksi: 10, diskonPersen: 5, labelDiskon: "5%" };
+      return { tier: "BRONZE", targetTransaksi: 5, diskonPersen: 3, labelDiskon: "3%" };
+    }
+
+    function getGasUrl() {
+      return localStorage.getItem("jaya_warna_gas_url") || DEFAULT_GAS_URL;
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.style.display = "block";
+      setTimeout(() => { t.style.display = "none"; }, 3800);
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".tab-content").forEach(c => c.classList.remove("active"));
+      document.querySelector(`.tab-btn[data-tab="${tabName}"]`).classList.add("active");
+      document.getElementById(`tab-${tabName}`).classList.add("active");
+      if (tabName !== "scan") stopScanner();
+    }
+
+    function updateConnectionBadge() {
+      const url = getGasUrl();
+      const dot = document.getElementById("connDot");
+      const label = document.getElementById("connLabel");
+      document.getElementById("gasUrlInput").value = url;
+      if (url) {
+        dot.classList.remove("offline");
+        label.textContent = "Terhubung ke Google Sheets";
+      } else {
+        dot.classList.add("offline");
+        label.textContent = "Mode Lokal (Isi URL Script)";
+      }
+    }
+
+    function saveGasUrl() {
+      const val = document.getElementById("gasUrlInput").value.trim();
+      localStorage.setItem("jaya_warna_gas_url", val);
+      updateConnectionBadge();
+      showToast("URL Apps Script disimpan!");
+      loadDataFromServer();
+    }
+
+    function clearGasUrl() {
+      localStorage.removeItem("jaya_warna_gas_url");
+      document.getElementById("gasUrlInput").value = "";
+      updateConnectionBadge();
+      showToast("Beralih ke Mode Demo Lokal.");
+      loadDataFromServer();
+    }
+
+    function renderLoyaltyCard(m) {
+      const cfg = getTierConfig(m.totalBelanja);
+      const tier = m.tier || cfg.tier;
+      const target = m.targetTransaksi || cfg.targetTransaksi;
+      const diskonLabel = m.labelDiskon || cfg.labelDiskon;
+
+      previewMember = { ...m, tier, targetTransaksi: target, labelDiskon: diskonLabel };
+
+      const cardEl = document.getElementById("loyaltyCardCapture");
+      cardEl.className = "loyalty-card theme-" + tier;
+
+      document.getElementById("cardTierBadge").textContent = tier + " MEMBER";
+      document.getElementById("cardId").textContent = m.id;
+      document.getElementById("cardName").textContent = m.nama.toUpperCase();
+      document.getElementById("cardMeta").textContent = `Kategori: ${m.kategori} • WA: ${m.wa}`;
+      document.getElementById("cardPoints").textContent = `Saldo Poin: ${Number(m.saldoPoin || 0).toLocaleString("id-ID")} Poin`;
+      document.getElementById("cardProgressText").textContent = `${m.transaksi} / ${target} Transaksi (Diskon ${diskonLabel})`;
+
+      const qrContainer = document.getElementById("qrcodeContainer");
+      qrContainer.innerHTML = "";
+      new QRCode(qrContainer, {
+        text: m.id,
+        width: 78,
+        height: 78,
+        colorDark: "#0B2545",
+        colorLight: "#FFFFFF",
+        correctLevel: QRCode.CorrectLevel.H
+      });
+
+      const stampGrid = document.getElementById("cardStampGrid");
+      stampGrid.style.gridTemplateColumns = `repeat(${target}, 1fr)`;
+      stampGrid.innerHTML = "";
+      for (let i = 1; i <= target; i++) {
+        const dot = document.createElement("div");
+        dot.className = "stamp-dot" + (i <= m.transaksi ? " filled" : "");
+        dot.textContent = i === target ? diskonLabel : i;
+        stampGrid.appendChild(dot);
+      }
+    }
+
+    function downloadCardImage() {
+      const cardEl = document.getElementById("loyaltyCardCapture");
+      html2canvas(cardEl, { scale: 3, backgroundColor: null }).then(canvas => {
+        const link = document.createElement("a");
+        link.download = `Kartu_${previewMember.tier}_${previewMember.id}_${previewMember.nama.replace(/\s+/g, '_')}.png`;
+        link.href = canvas.toDataURL("image/png");
+        link.click();
+        showToast("Gambar kartu member berhasil diunduh!");
+      });
+    }
+
+    function shareToWhatsApp() {
+      const m = previewMember;
+      const baseUrl = window.location.href.substring(0, window.location.href.lastIndexOf("/") + 1);
+      const portalLink = `${baseUrl}customer.html?id=${encodeURIComponent(m.id)}`;
+      const pesan = `Halo *${m.nama}*!%0A%0ATerima kasih telah menjadi Member *TOKO CAT JAYA WARNA*.%0A%0A*ID Member:* ${m.id}%0A*Tier Saat Ini:* ${m.tier} (Diskon ${m.labelDiskon} tiap ${m.targetTransaksi}x transaksi)%0A*Saldo Poin:* ${Number(m.saldoPoin || 0).toLocaleString("id-ID")} Poin%0A*Progres Siklus:* ${m.transaksi}/${m.targetTransaksi} transaksi%0A%0ACek kartu virtual QR Code & riwayat belanja Anda kapan saja di:%0A${portalLink}`;
+      window.open(`https://wa.me/${m.wa}?text=${pesan}`, "_blank");
+    }
+
+    async function loadDataFromServer() {
+      const url = getGasUrl();
+      if (!url) {
+        membersData = JSON.parse(localStorage.getItem("jw_v3_members") || "[]");
+        logsData = JSON.parse(localStorage.getItem("jw_v3_logs") || "[]");
+        if (membersData.length === 0) {
+          membersData = [
+            {
+              id: "JW-001", nama: "Budi Santoso", wa: "6281234567890", kategori: "Tukang / Mandor",
+              transaksi: 9, totalBelanja: 2850000, totalKlaim: 0, tier: "SILVER", targetTransaksi: 10,
+              diskonPersen: 5, labelDiskon: "5%", saldoPoin: 1500, statusReward: "PROGRES (9/10)", siapKlaim: false
+            }
+          ];
+          localStorage.setItem("jw_v3_members", JSON.stringify(membersData));
+        }
+        renderTables();
+        renderLoyaltyCard(membersData[0]);
+        return;
+      }
+
+      try {
+        const res = await fetch(`${url}?action=getAll`);
+        const json = await res.json();
+        if (json.status === "success") {
+          membersData = json.members || [];
+          logsData = json.logs || [];
+          renderTables();
+          if (membersData.length > 0 && !activeMember) {
+            renderLoyaltyCard(membersData[0]);
+          }
+        } else {
+          showToast("Gagal memuat data: " + json.message);
+        }
+      } catch (err) {
+        showToast("Error koneksi ke Google Sheets.");
+      }
+    }
+
+    function renderTables() {
+      const tbody = document.getElementById("memberTableBody");
+      if (membersData.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; color:var(--muted);">Belum ada data member.</td></tr>`;
+      } else {
+        tbody.innerHTML = membersData.map(m => {
+          const cfg = getTierConfig(m.totalBelanja);
+          const tier = m.tier || cfg.tier;
+          const target = m.targetTransaksi || cfg.targetTransaksi;
+          return `
+            <tr>
+              <td><strong>${m.id}</strong></td>
+              <td>${m.nama}<br><span style="font-size:11px; color:var(--muted);">${m.wa}</span></td>
+              <td><span class="tier-badge tier-${tier}">${tier}</span></td>
+              <td><strong>${Number(m.saldoPoin || 0).toLocaleString('id-ID')}</strong></td>
+              <td><strong>${m.transaksi} / ${target}</strong></td>
+              <td>Rp ${Number(m.totalBelanja || 0).toLocaleString('id-ID')}</td>
+              <td><span class="status-pill ${m.siapKlaim ? 'ready' : 'progress'}">${m.statusReward}</span></td>
+              <td style="display:flex; gap:6px;">
+                <button class="btn btn-outline btn-sm" onclick="viewMemberCard('${m.id}')">Kartu</button>
+                <button class="btn btn-primary btn-sm" onclick="selectMemberForTrx('${m.id}')">Pilih</button>
+              </td>
+            </tr>
+          `;
+        }).join("");
+      }
+
+      const logBody = document.getElementById("logTableBody");
+      if (logsData.length === 0) {
+        logBody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:var(--muted);">Belum ada riwayat aktivitas.</td></tr>`;
+      } else {
+        logBody.innerHTML = logsData.map(l => `
+          <tr>
+            <td>${l.waktu}</td>
+            <td><strong>${l.idMember}</strong></td>
+            <td>${l.nama}</td>
+            <td>${l.aktivitas}</td>
+            <td>Rp ${Number(l.nominal || 0).toLocaleString('id-ID')}</td>
+            <td>${l.poinKe}</td>
+            <td>${l.keterangan}</td>
+          </tr>
+        `).join("");
+      }
+    }
+
+    function viewMemberCard(id) {
+      const m = membersData.find(x => x.id === id);
+      if (m) {
+        renderLoyaltyCard(m);
+        switchTab("register");
+      }
+    }
+
+    function selectMemberForTrx(id) {
+      const m = membersData.find(x => x.id === id);
+      if (m) {
+        setActiveMember(m);
+        switchTab("scan");
+      }
+    }
+
+    async function registerNewMember() {
+      const nama = document.getElementById("regNama").value.trim();
+      const wa = document.getElementById("regWa").value.trim();
+      const kategori = document.getElementById("regKategori").value;
+
+      if (!nama || !wa) {
+        showToast("Nama dan Nomor WhatsApp wajib diisi!");
+        return;
+      }
+
+      const url = getGasUrl();
+      if (!url) {
+        const cleanWa = wa.replace(/[^0-9]/g, '').replace(/^0/, '62');
+        const newId = "JW-" + String(membersData.length + 1).padStart(3, "0");
+        const newM = {
+          id: newId, nama, wa: cleanWa, kategori, transaksi: 0, totalBelanja: 0, totalKlaim: 0,
+          tier: "BRONZE", targetTransaksi: 5, diskonPersen: 3, labelDiskon: "3%",
+          saldoPoin: 0, statusReward: "PROGRES (0/5)", siapKlaim: false
+        };
+        membersData.unshift(newM);
+        localStorage.setItem("jw_v3_members", JSON.stringify(membersData));
+        renderTables();
+        renderLoyaltyCard(newM);
+        document.getElementById("regNama").value = "";
+        document.getElementById("regWa").value = "";
+        showToast("Member BRONZE baru berhasil dibuat!");
+        return;
+      }
+
+      try {
+        showToast("Mendaftarkan member ke Google Sheets...");
+        const res = await fetch(url, {
+          method: "POST",
+          body: JSON.stringify({ action: "register", nama, wa, kategori })
+        });
+        const json = await res.json();
+        if (json.status === "success") {
+          showToast(json.message);
+          renderLoyaltyCard(json.member);
+          document.getElementById("regNama").value = "";
+          document.getElementById("regWa").value = "";
+          loadDataFromServer();
+        } else {
+          showToast(json.message);
+        }
+      } catch (err) {
+        showToast("Gagal terhubung ke server.");
+      }
+    }
+
+    function lookupMember() {
+      const q = document.getElementById("searchMemberInput").value.trim().toLowerCase();
+      if (!q) return;
+      const found = membersData.find(m =>
+        m.id.toLowerCase() === q ||
+        m.nama.toLowerCase().includes(q) ||
+        m.wa.includes(q)
+      );
+      if (found) {
+        setActiveMember(found);
+        showToast(`Terdeteksi: ${found.nama} (${found.id} - ${found.tier})`);
+      } else {
+        showToast("Member tidak ditemukan.");
+      }
+    }
+
+    function setActiveMember(m) {
+      const cfg = getTierConfig(m.totalBelanja);
+      m.tier = m.tier || cfg.tier;
+      m.targetTransaksi = m.targetTransaksi || cfg.targetTransaksi;
+      m.labelDiskon = m.labelDiskon || cfg.labelDiskon;
+      m.siapKlaim = m.transaksi >= m.targetTransaksi;
+      activeMember = m;
+
+      const box = document.getElementById("selectedMemberBox");
+      box.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:8px;">
+          <div>
+            <span style="font-size:12px; font-weight:800; color:var(--blue-accent);">${m.id}</span>
+            <span class="tier-badge tier-${m.tier}" style="margin-left:6px;">${m.tier}</span>
+            <h3 style="font-size:17px; color:var(--navy); margin-top:2px;">${m.nama}</h3>
+          </div>
+          <span class="status-pill ${m.siapKlaim ? 'ready' : 'progress'}">${m.statusReward}</span>
+        </div>
+        <div style="font-size:12.5px; color:var(--text); line-height:1.6;">
+          Saldo Poin: <strong>${Number(m.saldoPoin || 0).toLocaleString('id-ID')} Poin</strong> (Senilai Rp ${Number(m.saldoPoin || 0).toLocaleString('id-ID')})<br>
+          Akumulasi Belanja: <strong>Rp ${Number(m.totalBelanja || 0).toLocaleString('id-ID')}</strong> &bull; Hak Diskon Tier: <strong>${m.labelDiskon} (${m.targetTransaksi}x Trx)</strong>
+        </div>
+      `;
+
+      document.getElementById("trxActionForm").style.display = "block";
+
+      const btnDisc = document.getElementById("btnClaimDiscount");
+      btnDisc.disabled = !m.siapKlaim;
+      btnDisc.textContent = `Pakai Diskon ${m.labelDiskon} (${m.tier})`;
+
+      const btnPts = document.getElementById("btnRedeemPoints");
+      btnPts.disabled = (Number(m.saldoPoin) || 0) <= 0;
+      btnPts.textContent = `Tukar Poin (${Number(m.saldoPoin || 0).toLocaleString('id-ID')})`;
+    }
+
+    async function submitTransaction() {
+      if (!activeMember) return;
+      const nominal = Number(document.getElementById("trxNominal").value) || 0;
+      const poin = Number(document.getElementById("trxPoinManual").value) || 0;
+      const keterangan = document.getElementById("trxNote").value.trim() || "Belanja Cat & Perlengkapan";
+      const kasir = document.getElementById("trxKasir").value.trim() || "Kasir";
+
+      const url = getGasUrl();
+      if (!url) {
+        activeMember.transaksi += 1;
+        activeMember.totalBelanja += nominal;
+        activeMember.saldoPoin = (Number(activeMember.saldoPoin) || 0) + poin;
+        const cfg = getTierConfig(activeMember.totalBelanja);
+        activeMember.tier = cfg.tier;
+        activeMember.targetTransaksi = cfg.targetTransaksi;
+        activeMember.labelDiskon = cfg.labelDiskon;
+        activeMember.siapKlaim = activeMember.transaksi >= cfg.targetTransaksi;
+        activeMember.statusReward = activeMember.siapKlaim ? `SIAP KLAIM DISKON ${cfg.labelDiskon}` : `PROGRES (${activeMember.transaksi}/${cfg.targetTransaksi})`;
+        localStorage.setItem("jw_v3_members", JSON.stringify(membersData));
+        setActiveMember(activeMember);
+        renderTables();
+        showToast(`Transaksi disimpan! Tier: ${cfg.tier}, Saldo Poin: ${activeMember.saldoPoin}`);
+        return;
+      }
+
+      try {
+        showToast("Menyimpan transaksi & update tier...");
+        const res = await fetch(url, {
+          method: "POST",
+          body: JSON.stringify({
+            action: "addTransaction",
+            id: activeMember.id,
+            nominal,
+            poin,
+            keterangan,
+            kasir
+          })
+        });
+        const json = await res.json();
+        if (json.status === "success") {
+          showToast(json.message);
+          setActiveMember(json.member);
+          document.getElementById("trxNominal").value = "";
+          document.getElementById("trxPoinManual").value = "0";
+          document.getElementById("trxNote").value = "";
+          loadDataFromServer();
+        } else {
+          showToast(json.message);
+        }
+      } catch (err) {
+        showToast("Gagal menyimpan transaksi.");
+      }
+    }
+
+    async function claimTierDiscount() {
+      if (!activeMember || !activeMember.siapKlaim) return;
+      if (!confirm(`Customer memilih POTONGAN DISKON ${activeMember.labelDiskon} (${activeMember.tier})? Siklus transaksi akan di-reset ke 0.`)) return;
+
+      const kasir = document.getElementById("trxKasir").value.trim() || "Kasir";
+      const url = getGasUrl();
+
+      if (!url) {
+        activeMember.transaksi = Math.max(0, activeMember.transaksi - activeMember.targetTransaksi);
+        activeMember.siapKlaim = activeMember.transaksi >= activeMember.targetTransaksi;
+        activeMember.statusReward = `PROGRES (${activeMember.transaksi}/${activeMember.targetTransaksi})`;
+        localStorage.setItem("jw_v3_members", JSON.stringify(membersData));
+        setActiveMember(activeMember);
+        renderTables();
+        showToast(`Diskon ${activeMember.labelDiskon} diklaim & siklus di-reset!`);
+        return;
+      }
+
+      try {
+        showToast("Memproses klaim diskon tier...");
+        const res = await fetch(url, {
+          method: "POST",
+          body: JSON.stringify({ action: "claimReward", id: activeMember.id, rewardType: "discount", kasir })
+        });
+        const json = await res.json();
+        if (json.status === "success") {
+          showToast(json.message);
+          setActiveMember(json.member);
+          loadDataFromServer();
+        } else {
+          showToast(json.message);
+        }
+      } catch (err) {
+        showToast("Gagal memproses klaim diskon.");
+      }
+    }
+
+    async function redeemMemberPoints() {
+      if (!activeMember || (Number(activeMember.saldoPoin) || 0) <= 0) return;
+      const customVal = Number(document.getElementById("redeemPointInput").value) || 0;
+      const redeemVal = customVal > 0 ? customVal : Number(activeMember.saldoPoin);
+
+      if (!confirm(`Tukar ${redeemVal.toLocaleString('id-ID')} poin menjadi potongan harga Rp ${redeemVal.toLocaleString('id-ID')}? (Tier ${activeMember.tier} tetap bertahan)`)) return;
+
+      const kasir = document.getElementById("trxKasir").value.trim() || "Kasir";
+      const url = getGasUrl();
+
+      if (!url) {
+        activeMember.saldoPoin = Math.max(0, activeMember.saldoPoin - redeemVal);
+        localStorage.setItem("jw_v3_members", JSON.stringify(membersData));
+        setActiveMember(activeMember);
+        renderTables();
+        document.getElementById("redeemPointInput").value = "";
+        showToast(`Poin ditukar (${redeemVal})! Sisa poin: ${activeMember.saldoPoin}`);
+        return;
+      }
+
+      try {
+        showToast("Memproses penukaran poin...");
+        const res = await fetch(url, {
+          method: "POST",
+          body: JSON.stringify({ action: "claimReward", id: activeMember.id, rewardType: "points", poinDitukar: redeemVal, kasir })
+        });
+        const json = await res.json();
+        if (json.status === "success") {
+          showToast(json.message);
+          setActiveMember(json.member);
+          document.getElementById("redeemPointInput").value = "";
+          loadDataFromServer();
+        } else {
+          showToast(json.message);
+        }
+      } catch (err) {
+        showToast("Gagal menukar poin.");
+      }
+    }
+
+    function startScanner() {
+      if (html5QrCode) return;
+      html5QrCode = new Html5Qrcode("reader");
+      html5QrCode.start(
+        { facingMode: "environment" },
+        { fps: 10, qrbox: { width: 220, height: 220 } },
+        (decodedText) => {
+          document.getElementById("searchMemberInput").value = decodedText.trim();
+          lookupMember();
+          stopScanner();
+        },
+        () => {}
+      ).catch(() => {
+        showToast("Kamera tidak dapat diakses. Pastikan izin kamera aktif & HTTPS.");
+        html5QrCode = null;
+      });
+    }
+
+    function stopScanner() {
+      if (html5QrCode) {
+        html5QrCode.stop().then(() => {
+          html5QrCode.clear();
+          html5QrCode = null;
+        }).catch(() => {});
+      }
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      updateConnectionBadge();
+      renderLoyaltyCard(previewMember);
+      loadDataFromServer();
+    });
+  </script>
+</body>
+</html>
