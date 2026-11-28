@@ -124,30 +124,37 @@
     .loyalty-card-wrapper { display: flex; flex-direction: column; align-items: center; }
     .loyalty-card {
       width: 100%; max-width: 410px; border-radius: 18px; color: #fff; padding: 20px;
-      position: relative; overflow: hidden; box-shadow: 0 12px 28px rgba(11, 37, 69, 0.28);
-      border: 1.5px solid rgba(212, 175, 55, 0.6);
-      background: linear-gradient(135deg, #091E3A 0%, #133B6B 60%, #1B4F8C 100%);
+      position: relative; overflow: hidden; box-shadow: 0 14px 30px rgba(11, 37, 69, 0.32);
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      background: linear-gradient(135deg, #071931 0%, #103563 52%, #1A5296 100%);
+    }
+    .loyalty-card::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(circle at 88% 14%, rgba(255, 140, 0, 0.22), transparent 42%),
+                  radial-gradient(circle at 18% 85%, rgba(56, 189, 248, 0.16), transparent 45%);
     }
     .loyalty-card.theme-BRONZE {
-      background: linear-gradient(135deg, #3E2723 0%, #6D4C41 60%, #8D6E63 100%);
-      border-color: #D7CCC8;
+      background: linear-gradient(135deg, #2C1810 0%, #5D3A29 52%, #8C583A 100%);
+      border-color: rgba(251, 191, 36, 0.55);
     }
     .loyalty-card.theme-SILVER {
-      background: linear-gradient(135deg, #1E293B 0%, #475569 60%, #64748B 100%);
-      border-color: #E2E8F0;
+      background: linear-gradient(135deg, #0F172A 0%, #334155 52%, #64748B 100%);
+      border-color: rgba(226, 232, 240, 0.7);
     }
     .loyalty-card.theme-GOLD {
-      background: linear-gradient(135deg, #091E3A 0%, #133B6B 55%, #B8860B 100%);
-      border-color: #FDE047;
+      background: linear-gradient(135deg, #081A33 0%, #123663 50%, #A16207 100%);
+      border-color: rgba(253, 224, 71, 0.8);
     }
 
-    .lc-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 15px; }
+    .lc-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 15px; position: relative; z-index: 2; }
     .lc-store { display: flex; align-items: center; gap: 10px; }
     .lc-emblem {
-      width: 38px; height: 38px; border-radius: 10px; background: #fff; color: var(--navy);
+      height: 42px; min-width: 62px; padding: 4px 8px; border-radius: 10px;
+      background: rgba(255, 255, 255, 0.96); color: var(--navy);
       font-weight: 800; font-size: 15px; display: flex; align-items: center; justify-content: center;
-      border: 2px solid var(--gold);
+      border: 1.5px solid rgba(255, 255, 255, 0.85); box-shadow: 0 4px 12px rgba(0,0,0,0.22);
     }
+    .lc-emblem img { max-height: 34px; width: auto; object-fit: contain; display: block; }
     .lc-emblem span { color: #C59B27; }
     .lc-store-name { font-size: 14px; font-weight: 800; }
     .lc-store-sub { font-size: 10px; color: var(--gold-light); }
@@ -360,7 +367,7 @@
             <div class="loyalty-card theme-BRONZE" id="loyaltyCardCapture">
               <div class="lc-top">
                 <div class="lc-store">
-                  <div class="lc-emblem">J<span>W</span></div>
+                  <div class="lc-emblem"><img src="1000563851.png" alt="Logo Jaya Warna" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" /><span style="display:none;">J<span style="color:#E11D48;">W</span></span></div>
                   <div>
                     <div class="lc-store-name">TOKO CAT JAYA WARNA</div>
                     <div class="lc-store-sub">Pusat Cat & Perlindungan Bangunan</div>
@@ -461,8 +468,8 @@
         <p class="sub">Tempel URL Web App dari Google Apps Script V3 Anda agar tersinkronisasi ke Google Sheets.</p>
 
         <div class="form-group">
-          <label>URL Web App Google Apps Script (`https://script.google.com/macros/s/AKfycbxQCEOqhGb3uaatOq8GXXxWzyMebs042b5Vq-CyghBYAa9kslVF2Mk5GiXHGb_l01LmOQ/exec`)</label>
-          <input type="url" id="gasUrlInput" placeholder="https://script.google.com/macros/s/AKfycbxQCEOqhGb3uaatOq8GXXxWzyMebs042b5Vq-CyghBYAa9kslVF2Mk5GiXHGb_l01LmOQ/exec" />
+          <label>URL Web App Google Apps Script (`https://script.google.com/macros/s/.../exec`)</label>
+          <input type="url" id="gasUrlInput" placeholder="https://script.google.com/macros/s/XXXXX/exec" />
         </div>
         <div style="display:flex; gap:10px;">
           <button class="btn btn-primary" onclick="saveGasUrl()">Simpan & Sinkronkan</button>
@@ -475,7 +482,7 @@
   <div id="toast" class="toast"></div>
 
   <script>
-    const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbxQCEOqhGb3uaatOq8GXXxWzyMebs042b5Vq-CyghBYAa9kslVF2Mk5GiXHGb_l01LmOQ/exec";
+    const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbzffyA05Iq_HB97h-o73-aOftaOe20KMXSb8vgQgugnyuFZWO66tAKUj8DDlIEO3mLqBg/exec";
 
     let membersData = [];
     let logsData = [];
@@ -594,12 +601,43 @@
       });
     }
 
-    function shareToWhatsApp() {
-      const m = previewMember;
-      const baseUrl = window.location.href.substring(0, window.location.href.lastIndexOf("/") + 1);
-      const portalLink = `${baseUrl}customer.html?id=${encodeURIComponent(m.id)}`;
-      const pesan = `Halo *${m.nama}*!%0A%0ATerima kasih telah menjadi Member *TOKO CAT JAYA WARNA*.%0A%0A*ID Member:* ${m.id}%0A*Tier Saat Ini:* ${m.tier} (Diskon ${m.labelDiskon} tiap ${m.targetTransaksi}x transaksi)%0A*Saldo Poin:* ${Number(m.saldoPoin || 0).toLocaleString("id-ID")} Poin%0A*Progres Siklus:* ${m.transaksi}/${m.targetTransaksi} transaksi%0A%0ACek kartu virtual QR Code & riwayat belanja Anda kapan saja di:%0A${portalLink}`;
+    function getCustomerPortalUrl(memberId) {
+      const rawUrl = window.location.href.split("?")[0].split("#")[0];
+      const baseUrl = rawUrl.endsWith("/")
+        ? rawUrl
+        : rawUrl.substring(0, rawUrl.lastIndexOf("/") + 1);
+      return `${baseUrl}customer.html?id=${encodeURIComponent(memberId)}`;
+    }
+
+    function sendMemberWhatsApp(m) {
+      if (!m || !m.id) return;
+      const cfg = getTierConfig(m.totalBelanja);
+      const tier = m.tier || cfg.tier;
+      const target = m.targetTransaksi || cfg.targetTransaksi;
+      const diskon = m.labelDiskon || cfg.labelDiskon;
+      const portalLink = getCustomerPortalUrl(m.id);
+
+      const textLines = [
+        `Halo *${m.nama}*!`,
+        ``,
+        `Terima kasih telah menjadi Member *TOKO CAT JAYA WARNA*. Berikut detail Kartu Member Virtual Anda:`,
+        ``,
+        `• *ID Member:* ${m.id}`,
+        `• *Kategori:* ${m.kategori}`,
+        `• *Tier Saat Ini:* ${tier} (Diskon ${diskon} tiap ${target}x transaksi)`,
+        `• *Saldo Poin:* ${Number(m.saldoPoin || 0).toLocaleString("id-ID")} Poin`,
+        `• *Progres Siklus:* ${m.transaksi}/${target} transaksi`,
+        ``,
+        `Cek kartu virtual QR Code & riwayat belanja Anda secara langsung di tautan berikut:`,
+        portalLink
+      ];
+
+      const pesan = encodeURIComponent(textLines.join("\n"));
       window.open(`https://wa.me/${m.wa}?text=${pesan}`, "_blank");
+    }
+
+    function shareToWhatsApp() {
+      sendMemberWhatsApp(previewMember);
     }
 
     async function loadDataFromServer() {
@@ -785,10 +823,11 @@
           </div>
           <span class="status-pill ${m.siapKlaim ? 'ready' : 'progress'}">${m.statusReward}</span>
         </div>
-        <div style="font-size:12.5px; color:var(--text); line-height:1.6;">
+        <div style="font-size:12.5px; color:var(--text); line-height:1.6; margin-bottom:10px;">
           Saldo Poin: <strong>${Number(m.saldoPoin || 0).toLocaleString('id-ID')} Poin</strong> (Senilai Rp ${Number(m.saldoPoin || 0).toLocaleString('id-ID')})<br>
           Akumulasi Belanja: <strong>Rp ${Number(m.totalBelanja || 0).toLocaleString('id-ID')}</strong> &bull; Hak Diskon Tier: <strong>${m.labelDiskon} (${m.targetTransaksi}x Trx)</strong>
         </div>
+        <button class="btn btn-success btn-sm" onclick="sendMemberWhatsApp(activeMember)">Kirim Update Kartu & Link ke WA</button>
       `;
 
       document.getElementById("trxActionForm").style.display = "block";
