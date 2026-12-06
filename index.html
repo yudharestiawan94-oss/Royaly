@@ -1,1006 +1,1547 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Admin & Kasir Loyalty Tier - Toko Cat Jaya Warna</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jaya Warna • Dashboard UI</title>
 
-  <style>
-    :root {
-      --navy: #0B2545;
-      --navy-light: #133B6B;
-      --blue-accent: #1D63B8;
-      --gold: #D4AF37;
-      --gold-light: #F3E5AB;
-      --bg: #F4F7FB;
-      --card-bg: #FFFFFF;
-      --text: #1E293B;
-      --muted: #64748B;
-      --border: #E2E8F0;
-      --success: #16A34A;
-    }
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
-    body { background-color: var(--bg); color: var(--text); padding-bottom: 40px; }
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
 
-    header {
-      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
-      color: #fff;
-      padding: 16px 20px;
-      box-shadow: 0 4px 12px rgba(11, 37, 69, 0.15);
-      position: sticky;
-      top: 0;
-      z-index: 50;
-    }
+    <style>
+        :root {
+            --bg-cream: #f6efe4;
+            --card-cream: #fbf7f0;
+            --card-border: #e6dccb;
+            --sidebar-teal: #174c5c;
+            --sidebar-teal-dark: #103844;
+            --accent-amber: #f3b857;
+            --accent-amber-soft: #fde8bf;
+            --accent-teal: #246c7e;
+            --accent-coral: #e57a5a;
+            --text-dark: #1f2933;
+            --text-muted: #5c6b73;
+            --radius-xl: 24px;
+            --radius-lg: 18px;
+            --radius-md: 14px;
+            --radius-pill: 999px;
+            --shadow-soft: 0 12px 30px rgba(31, 41, 51, 0.06);
+        }
 
-    .header-inner {
-      max-width: 1140px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
-    .brand { display: flex; align-items: center; gap: 12px; }
-    .brand-logo {
-      width: 42px; height: 42px; border-radius: 11px;
-      background: #fff; display: flex; align-items: center; justify-content: center;
-      font-weight: 800; font-size: 17px; color: var(--navy); border: 2px solid var(--gold);
-    }
-    .brand-logo span { color: var(--gold); }
-    .brand-text h1 { font-size: 17px; font-weight: 800; }
-    .brand-text p { font-size: 11.5px; color: var(--gold-light); }
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-cream);
+            background-image:
+                radial-gradient(circle at 12% 6%, rgba(243, 184, 87, 0.24) 0%, transparent 38%),
+                radial-gradient(circle at 85% 8%, rgba(229, 122, 90, 0.16) 0%, transparent 42%),
+                radial-gradient(circle at 75% 95%, rgba(36, 108, 126, 0.14) 0%, transparent 45%);
+            color: var(--text-dark);
+            min-height: 100vh;
+            padding: 18px;
+            display: flex;
+            justify-content: center;
+        }
 
-    .sync-badge {
-      display: inline-flex; align-items: center; gap: 6px;
-      background: rgba(255,255,255,0.12); padding: 6px 12px; border-radius: 99px;
-      font-size: 12px; cursor: pointer; border: 1px solid rgba(255,255,255,0.2);
-    }
-    .dot { width: 8px; height: 8px; border-radius: 50%; background: #22C55E; }
-    .dot.offline { background: #F59E0B; }
+        /* ===== LOGIN OVERLAY ===== */
+        .login-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(246, 239, 228, 0.88);
+            backdrop-filter: blur(14px);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+        .login-overlay.hidden { display: none; }
 
-    .container { max-width: 1140px; margin: 20px auto 0; padding: 0 16px; }
+        .login-card {
+            width: 100%;
+            max-width: 390px;
+            background: var(--card-cream);
+            border: 1.5px solid var(--card-border);
+            border-radius: var(--radius-xl);
+            padding: 26px 24px;
+            box-shadow: var(--shadow-soft);
+            text-align: center;
+        }
 
-    .tabs {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
-      background: #fff; padding: 6px; border-radius: 14px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.04); margin-bottom: 20px; border: 1px solid var(--border);
-    }
+        .login-logo {
+            width: 58px;
+            height: 58px;
+            margin: 0 auto 12px;
+            border-radius: 16px;
+            background: var(--sidebar-teal);
+            border: 2px solid var(--accent-amber);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
 
-    .tab-btn {
-      border: none; background: transparent; padding: 10px 8px; border-radius: 10px;
-      font-size: 13px; font-weight: 700; color: var(--muted); cursor: pointer; transition: all 0.2s;
-    }
-    .tab-btn.active { background: var(--navy); color: #fff; }
-    .tab-content { display: none; }
-    .tab-content.active { display: block; }
+        .login-card h2 { font-size: 19px; font-weight: 800; color: var(--text-dark); }
+        .login-card p { font-size: 12px; color: var(--text-muted); margin: 4px 0 18px; }
 
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-    @media (max-width: 820px) { .grid-2 { grid-template-columns: 1fr; } .tabs { grid-template-columns: repeat(2, 1fr); } }
+        .login-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+            background: #ede4d5;
+            padding: 4px;
+            border-radius: 12px;
+            margin-bottom: 14px;
+        }
 
-    .panel {
-      background: var(--card-bg); border-radius: 16px; padding: 20px;
-      border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03);
-    }
-    .panel h2 { font-size: 16px; font-weight: 800; color: var(--navy); margin-bottom: 4px; }
-    .panel p.sub { font-size: 12.5px; color: var(--muted); margin-bottom: 16px; }
+        .login-tab {
+            border: none;
+            background: transparent;
+            padding: 8px;
+            border-radius: 9px;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-muted);
+            cursor: pointer;
+        }
+        .login-tab.active {
+            background: var(--sidebar-teal);
+            color: #ffffff;
+        }
 
-    .form-group { margin-bottom: 13px; }
-    label { display: block; font-size: 12px; font-weight: 700; color: var(--text); margin-bottom: 5px; }
-    input, select {
-      width: 100%; padding: 10px 13px; border: 1px solid var(--border);
-      border-radius: 10px; font-size: 13.5px; outline: none; background: #fff;
-    }
-    input:focus, select:focus { border-color: var(--blue-accent); }
+        .field-box { text-align: left; margin-bottom: 12px; }
+        .field-box label { display: block; font-size: 11.5px; font-weight: 700; color: var(--text-muted); margin-bottom: 4px; }
+        .field-input {
+            width: 100%;
+            padding: 10px 13px;
+            border-radius: 12px;
+            border: 1px solid var(--card-border);
+            background: #ffffff;
+            font-family: inherit;
+            font-size: 13px;
+            color: var(--text-dark);
+            outline: none;
+        }
 
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 11px 15px; border-radius: 10px; font-size: 13.5px; font-weight: 700;
-      border: none; cursor: pointer; transition: all 0.2s; width: 100%;
-    }
-    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
-    .btn-primary { background: var(--navy); color: #fff; }
-    .btn-gold { background: linear-gradient(135deg, #D4AF37 0%, #B8860B 100%); color: #fff; }
-    .btn-success { background: var(--success); color: #fff; }
-    .btn-outline { background: #fff; color: var(--navy); border: 1px solid var(--border); }
-    .btn-sm { padding: 7px 12px; font-size: 12px; width: auto; }
+        .btn-submit {
+            width: 100%;
+            padding: 11px 14px;
+            border: none;
+            border-radius: 12px;
+            background: var(--sidebar-teal);
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+            margin-top: 4px;
+        }
 
-    .tier-badge {
-      display: inline-block; padding: 3px 9px; border-radius: 6px;
-      font-size: 11px; font-weight: 800; letter-spacing: 0.4px;
-    }
-    .tier-BRONZE { background: #FDE68A; color: #92400E; border: 1px solid #F59E0B; }
-    .tier-SILVER { background: #E2E8F0; color: #334155; border: 1px solid #94A3B8; }
-    .tier-GOLD { background: #FEF08A; color: #854D0E; border: 1px solid #EAB308; }
+        .btn-bio {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1.5px dashed var(--accent-teal);
+            border-radius: 14px;
+            background: #e9f3f5;
+            color: var(--sidebar-teal);
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
 
-    .loyalty-card-wrapper { display: flex; flex-direction: column; align-items: center; }
-    .loyalty-card {
-      width: 100%; max-width: 410px; border-radius: 18px; color: #fff; padding: 20px;
-      position: relative; overflow: hidden; box-shadow: 0 14px 30px rgba(11, 37, 69, 0.32);
-      border: 1.5px solid rgba(255, 255, 255, 0.35);
-      background: linear-gradient(135deg, #071931 0%, #103563 52%, #1A5296 100%);
-    }
-    .loyalty-card::before {
-      content: ""; position: absolute; inset: 0; pointer-events: none;
-      background: radial-gradient(circle at 88% 14%, rgba(255, 140, 0, 0.22), transparent 42%),
-                  radial-gradient(circle at 18% 85%, rgba(56, 189, 248, 0.16), transparent 45%);
-    }
-    .loyalty-card.theme-BRONZE {
-      background: linear-gradient(135deg, #2C1810 0%, #5D3A29 52%, #8C583A 100%);
-      border-color: rgba(251, 191, 36, 0.55);
-    }
-    .loyalty-card.theme-SILVER {
-      background: linear-gradient(135deg, #0F172A 0%, #334155 52%, #64748B 100%);
-      border-color: rgba(226, 232, 240, 0.7);
-    }
-    .loyalty-card.theme-GOLD {
-      background: linear-gradient(135deg, #081A33 0%, #123663 50%, #A16207 100%);
-      border-color: rgba(253, 224, 71, 0.8);
-    }
+        /* ===== SHELL UTAMA SESUAI TATA LETAK FOTO ===== */
+        .dashboard-shell {
+            width: 100%;
+            max-width: 1220px;
+            background: rgba(251, 247, 240, 0.92);
+            border: 1.5px solid var(--card-border);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-soft);
+            display: grid;
+            grid-template-columns: 215px 1fr;
+            overflow: hidden;
+        }
 
-    .lc-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 15px; position: relative; z-index: 2; }
-    .lc-store { display: flex; align-items: center; gap: 10px; }
-    .lc-emblem {
-      height: 42px; min-width: 62px; padding: 4px 8px; border-radius: 10px;
-      background: rgba(255, 255, 255, 0.96); color: var(--navy);
-      font-weight: 800; font-size: 15px; display: flex; align-items: center; justify-content: center;
-      border: 1.5px solid rgba(255, 255, 255, 0.85); box-shadow: 0 4px 12px rgba(0,0,0,0.22);
-    }
-    .lc-emblem img { max-height: 34px; width: auto; object-fit: contain; display: block; }
-    .lc-emblem span { color: #C59B27; }
-    .lc-store-name { font-size: 14px; font-weight: 800; }
-    .lc-store-sub { font-size: 10px; color: var(--gold-light); }
-    .lc-badge {
-      background: rgba(0,0,0,0.28); border: 1px solid rgba(255,255,255,0.45);
-      color: #fff; font-size: 10px; font-weight: 800; padding: 4px 8px; border-radius: 6px;
-    }
+        /* LEFT SIDEBAR (Teal Panel seperti di gambar) */
+        .left-sidebar {
+            background: linear-gradient(180deg, var(--sidebar-teal) 0%, var(--sidebar-teal-dark) 100%);
+            color: #ffffff;
+            padding: 20px 14px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 20px;
+        }
 
-    .lc-body { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-    .lc-id { font-size: 12px; font-weight: 700; color: #FDE047; letter-spacing: 1px; margin-bottom: 2px; }
-    .lc-name { font-size: 18px; font-weight: 800; margin-bottom: 4px; word-break: break-word; }
-    .lc-meta { font-size: 11px; color: #F1F5F9; }
-    .lc-qr-box {
-      background: #fff; padding: 7px; border-radius: 10px; border: 2px solid var(--gold);
-      display: flex; align-items: center; justify-content: center; min-width: 92px; min-height: 92px;
-    }
+        .sidebar-brand {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 8px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+        }
 
-    .lc-stamps { margin-top: 15px; padding-top: 12px; border-top: 1px dashed rgba(255,255,255,0.25); }
-    .lc-stamps-label { display: flex; justify-content: space-between; font-size: 11px; margin-bottom: 8px; }
-    .stamp-grid { display: grid; gap: 5px; }
-    .stamp-dot {
-      aspect-ratio: 1; border-radius: 50%; background: rgba(255,255,255,0.14);
-      border: 1px solid rgba(255,255,255,0.3); display: flex; align-items: center; justify-content: center;
-      font-size: 10px; font-weight: 700; color: rgba(255,255,255,0.75);
-    }
-    .stamp-dot.filled { background: #FACC15; color: var(--navy); border-color: #fff; }
+        .sidebar-logo {
+            width: 52px;
+            height: 52px;
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.12);
+            border: 2px solid var(--accent-amber);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
 
-    .card-actions { display: flex; gap: 8px; width: 100%; max-width: 410px; margin-top: 12px; }
+        .sidebar-brand-name {
+            font-size: 14px;
+            font-weight: 800;
+            letter-spacing: -0.2px;
+            color: #ffffff;
+        }
 
-    #reader { width: 100%; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); margin-bottom: 12px; }
-    .member-status-box {
-      background: #F8FAFC; border: 1px solid var(--border); border-radius: 12px;
-      padding: 15px; margin-bottom: 15px;
-    }
+        .sidebar-role-chip {
+            font-size: 10.5px;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: var(--radius-pill);
+            background: rgba(243, 184, 87, 0.22);
+            color: #fde68a;
+        }
 
-    .reward-choice-box {
-      background: #FFFBEB; border: 1px solid #FDE68A; border-radius: 12px;
-      padding: 14px; margin-top: 14px;
-    }
-    .reward-choice-box h4 { font-size: 13px; font-weight: 800; color: #92400E; margin-bottom: 8px; }
+        .nav-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
 
-    .tier-guide {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px;
-    }
-    .tg-item {
-      border: 1px solid var(--border); border-radius: 10px; padding: 10px; background: #F8FAFC; font-size: 11.5px;
-    }
-    .tg-item strong { display: block; font-size: 12px; margin-bottom: 2px; }
+        .nav-item-btn {
+            width: 100%;
+            border: none;
+            background: transparent;
+            color: rgba(255, 255, 255, 0.84);
+            padding: 10px 14px;
+            border-radius: var(--radius-pill);
+            font-family: inherit;
+            font-size: 12.5px;
+            font-weight: 700;
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            transition: all 0.18s ease;
+        }
 
-    .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
-    th, td { padding: 10px 10px; text-align: left; border-bottom: 1px solid var(--border); }
-    th { background: #F8FAFC; color: var(--navy); font-weight: 700; }
+        .nav-item-btn:hover {
+            background: rgba(255, 255, 255, 0.10);
+            color: #ffffff;
+        }
 
-    .status-pill { display: inline-block; padding: 3px 9px; border-radius: 99px; font-size: 11px; font-weight: 700; }
-    .status-pill.ready { background: #DCFCE7; color: #166534; }
-    .status-pill.progress { background: #DBEAFE; color: #1E40AF; }
+        .nav-item-btn.active {
+            background: var(--accent-amber);
+            color: var(--text-dark);
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.16);
+        }
 
-    .toast {
-      position: fixed; bottom: 20px; right: 20px; background: var(--navy); color: #fff;
-      padding: 12px 18px; border-radius: 10px; font-size: 13px; font-weight: 600;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.2); z-index: 999; display: none;
-    }
-  </style>
+        .sidebar-tagline {
+            text-align: center;
+            font-size: 11.5px;
+            font-style: italic;
+            color: rgba(255, 255, 255, 0.78);
+            line-height: 1.45;
+            padding-top: 10px;
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        /* MAIN RIGHT CONTENT AREA */
+        .main-content {
+            padding: 20px 22px 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        /* TOP HEADER ROW */
+        .top-header-row {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .title-block h1 {
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: -0.6px;
+            line-height: 1.05;
+            color: var(--text-dark);
+        }
+
+        .title-block .subtitle {
+            margin-top: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .right-controls {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 8px;
+            min-width: 260px;
+            flex: 1;
+            max-width: 390px;
+        }
+
+        .top-pill-row {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 7px;
+            flex-wrap: wrap;
+            width: 100%;
+        }
+
+        .pill-control {
+            border: 1px solid var(--card-border);
+            background: #ffffff;
+            color: var(--text-dark);
+            border-radius: var(--radius-pill);
+            padding: 7px 13px;
+            font-family: inherit;
+            font-size: 11.5px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .pill-control.primary {
+            background: var(--sidebar-teal);
+            color: #ffffff;
+            border-color: var(--sidebar-teal);
+        }
+
+        .pill-control.danger {
+            background: #fee2e2;
+            color: #b91c1c;
+            border-color: #fecaca;
+        }
+
+        .search-pill-input {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #ffffff;
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-pill);
+            padding: 8px 15px;
+        }
+
+        .search-pill-input input {
+            width: 100%;
+            border: none;
+            background: transparent;
+            outline: none;
+            font-family: inherit;
+            font-size: 12.5px;
+            color: var(--text-dark);
+        }
+
+        /* ROW 1: 4 KPI CARDS DENGAN GRADIENT BANNER ATAS SEPERTI GAMBAR */
+        .kpi-4-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+        }
+
+        .kpi-box-card {
+            background: var(--card-cream);
+            border: 1.5px solid var(--card-border);
+            border-radius: var(--radius-lg);
+            padding: 14px 15px 16px;
+            box-shadow: 0 6px 16px rgba(31, 41, 51, 0.04);
+        }
+
+        .kpi-top-banner {
+            height: 46px;
+            border-radius: 12px;
+            padding: 0 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-size: 18px;
+        }
+
+        .banner-1 { background: linear-gradient(120deg, #b8c2e8 0%, #e4b5c6 55%, #f4c69a 100%); }
+        .banner-2 { background: linear-gradient(120deg, #a8c7d4 0%, #c8c5e2 55%, #ebb19a 100%); }
+        .banner-3 { background: linear-gradient(120deg, #9ec5be 0%, #c4d7c9 55%, #f1cf9b 100%); }
+        .banner-4 { background: linear-gradient(120deg, #c2b8df 0%, #e5b7b1 55%, #f5d19e 100%); }
+
+        .kpi-card-label {
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 4px;
+        }
+
+        .kpi-card-num {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 4px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .kpi-card-delta {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--accent-coral);
+        }
+
+        /* ROW 2: 2 KOLOM SEJAJAR (KIRI RINGKASAN / STOK, KANAN AGENDA / LOG MUTASI) */
+        .mid-2-grid {
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            gap: 14px;
+        }
+
+        .panel-card {
+            background: var(--card-cream);
+            border: 1.5px solid var(--card-border);
+            border-radius: var(--radius-lg);
+            padding: 16px 18px;
+            box-shadow: 0 6px 16px rgba(31, 41, 51, 0.04);
+        }
+
+        .panel-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .panel-head h2 {
+            font-size: 14.5px;
+            font-weight: 800;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .panel-link {
+            font-size: 11.5px;
+            font-weight: 700;
+            color: var(--accent-teal);
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .donut-layout {
+            display: grid;
+            grid-template-columns: 145px 1fr;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .donut-canvas-wrap {
+            position: relative;
+            width: 145px;
+            height: 145px;
+        }
+
+        .donut-center-text {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+            text-align: center;
+        }
+
+        .donut-center-val {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .donut-center-lbl {
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+
+        .legend-rows {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+            font-size: 12px;
+        }
+
+        .legend-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .legend-dot-lbl {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .dot-circle {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .upcoming-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .upcoming-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 8px 10px;
+            border-radius: 12px;
+            background: #ffffff;
+            border: 1px solid #ece3d5;
+            cursor: pointer;
+        }
+
+        .upcoming-thumb {
+            width: 44px;
+            height: 34px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 11px;
+            flex-shrink: 0;
+        }
+
+        /* ROW 3: 2 KOLOM SEJAJAR (KIRI GRAFIK TREN, KANAN TABEL DATA / PERINGKAT) */
+        .bot-2-grid {
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            gap: 14px;
+        }
+
+        .chart-wrap {
+            position: relative;
+            height: 190px;
+            width: 100%;
+        }
+
+        .table-card-box {
+            overflow-x: auto;
+            border-radius: 12px;
+            border: 1px solid var(--card-border);
+            background: #ffffff;
+        }
+
+        table { width: 100%; border-collapse: collapse; min-width: 460px; }
+        th {
+            background: #f3ece0;
+            color: var(--text-muted);
+            font-size: 10.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 9px 10px;
+            text-align: left;
+            border-bottom: 1px solid var(--card-border);
+            white-space: nowrap;
+        }
+        td {
+            padding: 8px 10px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: var(--text-dark);
+            border-bottom: 1px solid #f1eae0;
+        }
+
+        .badge-st {
+            padding: 2px 8px;
+            border-radius: var(--radius-pill);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 10px;
+            font-weight: 700;
+        }
+        .st-ok { background: #dcfce7; color: #166534; }
+        .st-warn { background: #fef3c7; color: #92400e; }
+        .st-bad { background: #fee2e2; color: #991b1b; }
+
+        /* BOTTOM FOOTER PILL SEPERTI DI GAMBAR */
+        .bottom-banner-pill {
+            margin-top: 2px;
+            background: #ffffff;
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-pill);
+            padding: 9px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+
+        /* MODAL AKUN MASTER ADMIN */
+        .modal-bg {
+            position: fixed;
+            inset: 0;
+            background: rgba(16, 56, 68, 0.45);
+            backdrop-filter: blur(6px);
+            z-index: 3000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+        .modal-bg.open { display: flex; }
+
+        .modal-panel {
+            width: 100%;
+            max-width: 490px;
+            background: var(--card-cream);
+            border: 1.5px solid var(--card-border);
+            border-radius: var(--radius-xl);
+            padding: 22px;
+            max-height: 88vh;
+            overflow-y: auto;
+        }
+
+        .acc-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 10px 12px;
+            background: #ffffff;
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            margin-bottom: 8px;
+            font-size: 12px;
+        }
+
+        .hidden-by-role { display: none !important; }
+
+        .toast {
+            position: fixed;
+            bottom: 18px;
+            right: 18px;
+            background: var(--sidebar-teal);
+            color: #ffffff;
+            padding: 10px 15px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 700;
+            opacity: 0;
+            transform: translateY(8px);
+            transition: 0.22s;
+            pointer-events: none;
+            z-index: 9999;
+        }
+        .toast.show { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 1024px) {
+            .dashboard-shell { grid-template-columns: 1fr; }
+            .left-sidebar {
+                flex-direction: row;
+                align-items: center;
+                flex-wrap: wrap;
+                padding: 12px 16px;
+            }
+            .sidebar-brand {
+                flex-direction: row;
+                border-bottom: none;
+                padding-bottom: 0;
+                text-align: left;
+            }
+            .nav-stack { flex-direction: row; flex-wrap: wrap; }
+            .nav-item-btn { width: auto; padding: 8px 12px; font-size: 11.5px; }
+            .sidebar-tagline { display: none; }
+            .kpi-4-grid { grid-template-columns: repeat(2, 1fr); }
+            .mid-2-grid, .bot-2-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 600px) {
+            body { padding: 8px; }
+            .main-content { padding: 14px; }
+            .title-block h1 { font-size: 22px; }
+            .kpi-4-grid { grid-template-columns: 1fr; }
+            .donut-layout { grid-template-columns: 1fr; justify-items: center; }
+        }
+    </style>
 </head>
 <body>
 
-  <header>
-    <div class="header-inner">
-      <div class="brand">
-        <div class="brand-logo">J<span>W</span></div>
-        <div class="brand-text">
-          <h1>TOKO CAT JAYA WARNA</h1>
-          <p>Dashboard Admin & Kasir Loyalty Tier (Bronze • Silver • Gold)</p>
-        </div>
-      </div>
-      <div class="sync-badge" onclick="switchTab('settings')">
-        <span class="dot" id="connDot"></span>
-        <span id="connLabel">Mode Lokal (Demo)</span>
-      </div>
-    </div>
-  </header>
-
-  <div class="container">
-    <div class="tabs">
-      <button class="tab-btn active" data-tab="scan" onclick="switchTab('scan')">1. Scan QR & Transaksi</button>
-      <button class="tab-btn" data-tab="register" onclick="switchTab('register')">2. Daftar & Kartu Virtual</button>
-      <button class="tab-btn" data-tab="members" onclick="switchTab('members')">3. Data Member & Log</button>
-      <button class="tab-btn" data-tab="settings" onclick="switchTab('settings')">4. Koneksi Sheets</button>
-    </div>
-
-    <!-- TAB 1: SCAN QR & PROSES TRANSAKSI / REWARD -->
-    <div id="tab-scan" class="tab-content active">
-      <div class="tier-guide">
-        <div class="tg-item">
-          <strong>BRONZE (&lt; Rp 2,5 Jt)</strong>
-          Diskon <b>3%</b> tiap <b>5x</b> transaksi
-        </div>
-        <div class="tg-item">
-          <strong>SILVER (≥ Rp 2,5 Jt)</strong>
-          Diskon <b>5%</b> tiap <b>10x</b> transaksi
-        </div>
-        <div class="tg-item">
-          <strong>GOLD (≥ Rp 5 Jt)</strong>
-          Diskon <b>8%</b> tiap <b>10x</b> transaksi
-        </div>
-      </div>
-
-      <div class="grid-2">
-        <div class="panel">
-          <h2>Scan Barcode / QR Kartu Virtual</h2>
-          <p class="sub">Begitu QR customer ter-scan, profil member & status tier langsung muncul otomatis.</p>
-
-          <div id="reader"></div>
-          <div style="display:flex; gap:8px; margin-bottom:16px;">
-            <button class="btn btn-primary btn-sm" onclick="startScanner()">Mulai Scan Kamera</button>
-            <button class="btn btn-outline btn-sm" onclick="stopScanner()">Matikan Kamera</button>
-          </div>
-
-          <div class="form-group">
-            <label>Atau Cari Manual (ID Member / Nama / No. WA)</label>
-            <div style="display:flex; gap:8px;">
-              <input type="text" id="searchMemberInput" placeholder="Ketik JW-001 atau nama..." onkeyup="if(event.key==='Enter') lookupMember()" />
-              <button class="btn btn-primary btn-sm" onclick="lookupMember()">Cari</button>
+    <!-- ===== LOGIN SCREEN ===== -->
+    <div class="login-overlay" id="loginOverlay">
+        <div class="login-card">
+            <div class="login-logo">
+                <svg width="30" height="30" viewBox="0 0 64 64" fill="none">
+                    <path d="M32 6C32 6 14 26 14 39C14 48.9411 22.0589 57 32 57C41.9411 57 50 48.9411 50 39C50 26 32 6 32 6Z" fill="#38BDF8" fill-opacity="0.25" stroke="#F3B857" stroke-width="3"/>
+                    <text x="32" y="43" text-anchor="middle" fill="#F3B857" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="18">JW</text>
+                </svg>
             </div>
-          </div>
-        </div>
+            <h2>Jaya Warna</h2>
+            <p>Masuk ke Dashboard Monitoring &amp; Hak Akses</p>
 
-        <div class="panel">
-          <h2>Input Transaksi, Poin & Pilihan Reward</h2>
-          <p class="sub">Akumulasi belanja otomatis menaikkan tier Bronze → Silver → Gold.</p>
-
-          <div id="selectedMemberBox" class="member-status-box">
-            <p style="font-size:13px; color:var(--muted);">Belum ada member dipilih. Scan QR virtual customer atau cari ID di samping.</p>
-          </div>
-
-          <div id="trxActionForm" style="display:none;">
-            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
-              <div class="form-group">
-                <label>Nominal Belanja (Rp) *</label>
-                <input type="number" id="trxNominal" placeholder="Contoh: 500000" />
-              </div>
-              <div class="form-group">
-                <label>Tambah Poin Saldo (Manual)</label>
-                <input type="number" id="trxPoinManual" placeholder="Contoh: 500" value="0" />
-              </div>
+            <div class="login-tabs">
+                <button class="login-tab active" id="tabPass" onclick="switchLoginTab('PASS')">🔑 Username &amp; Sandi</button>
+                <button class="login-tab" id="tabBio" onclick="switchLoginTab('BIO')">👆 Sidik Jari HP</button>
             </div>
 
-            <div class="form-group">
-              <label>Keterangan Barang / Nota</label>
-              <input type="text" id="trxNote" placeholder="Belanja Cat Kansai & Perlengkapan" />
-            </div>
-            <div class="form-group">
-              <label>Nama Kasir / Admin</label>
-              <input type="text" id="trxKasir" value="Kasir Jaya Warna" />
+            <div id="boxPassLogin">
+                <div class="field-box">
+                    <label>Username</label>
+                    <input type="text" id="inputUser" class="field-input" placeholder="admin">
+                </div>
+                <div class="field-box">
+                    <label>Password</label>
+                    <input type="password" id="inputPass" class="field-input" placeholder="••••••">
+                </div>
+                <button class="btn-submit" onclick="loginWithPassword()">Masuk</button>
             </div>
 
-            <button class="btn btn-primary" onclick="submitTransaction()">Simpan Transaksi (+1 Kunjungan & Poin)</button>
-
-            <div class="reward-choice-box">
-              <h4>Pilihan Klaim / Reset Reward (Tanyakan ke Customer)</h4>
-              <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px; margin-bottom:10px;">
-                <button class="btn btn-gold btn-sm" style="width:100%;" id="btnClaimDiscount" onclick="claimTierDiscount()" disabled>
-                  Pakai Diskon Tier
+            <div id="boxBioLogin" style="display:none;">
+                <div class="field-box">
+                    <label>Pilih Akun di Perangkat Ini</label>
+                    <select id="bioUserSelect" class="field-input"></select>
+                </div>
+                <button class="btn-bio" onclick="loginWithBiometric()">
+                    <span>👆</span> Scan Sidik Jari Perangkat
                 </button>
-                <button class="btn btn-outline btn-sm" style="width:100%;" id="btnRedeemPoints" onclick="redeemMemberPoints()" disabled>
-                  Tukar / Reset Poin (0)
-                </button>
-              </div>
-              <div style="display:flex; gap:8px; align-items:center;">
-                <input type="number" id="redeemPointInput" placeholder="Jumlah poin ditukar (kosong = reset semua)" style="padding:7px 10px; font-size:12px;" />
-              </div>
             </div>
-          </div>
         </div>
-      </div>
     </div>
 
-    <!-- TAB 2: REGISTER & KARTU DIGITAL -->
-    <div id="tab-register" class="tab-content">
-      <div class="grid-2">
-        <div class="panel">
-          <h2>Registrasi Member Baru</h2>
-          <p class="sub">Member baru otomatis dimulai dari Tier BRONZE dengan ID berurutan.</p>
+    <!-- ===== DASHBOARD UTAMA ===== -->
+    <div class="dashboard-shell" id="dashboardShell" style="display:none;">
 
-          <div class="form-group">
-            <label>Nama Lengkap Pelanggan *</label>
-            <input type="text" id="regNama" placeholder="Contoh: Pak Slamet / CV Maju Jaya" />
-          </div>
-          <div class="form-group">
-            <label>Nomor WhatsApp *</label>
-            <input type="tel" id="regWa" placeholder="Contoh: 081234567890" />
-          </div>
-          <div class="form-group">
-            <label>Kategori Pelanggan</label>
-            <select id="regKategori">
-              <option value="Umum / Rumahan">Umum / Rumahan</option>
-              <option value="Tukang / Mandor">Tukang / Mandor</option>
-              <option value="Kontraktor / Proyek">Kontraktor / Proyek</option>
-            </select>
-          </div>
-          <button class="btn btn-primary" onclick="registerNewMember()">Daftarkan & Generate Kartu QR</button>
-        </div>
-
-        <div class="panel">
-          <h2>Preview Kartu Virtual Customer</h2>
-          <p class="sub">Warna kartu menyesuaikan tier member (Bronze, Silver, Gold).</p>
-
-          <div class="loyalty-card-wrapper">
-            <div class="loyalty-card theme-BRONZE" id="loyaltyCardCapture">
-              <div class="lc-top">
-                <div class="lc-store">
-                  <div class="lc-emblem"><img src="1000563851.png" alt="Logo Jaya Warna" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" /><span style="display:none;">J<span style="color:#E11D48;">W</span></span></div>
-                  <div>
-                    <div class="lc-store-name">TOKO CAT JAYA WARNA</div>
-                    <div class="lc-store-sub">Pusat Cat & Perlindungan Bangunan</div>
-                  </div>
+        <!-- SIDEBAR KIRI -->
+        <aside class="left-sidebar">
+            <div>
+                <div class="sidebar-brand">
+                    <div class="sidebar-logo">
+                        <svg width="28" height="28" viewBox="0 0 64 64" fill="none">
+                            <path d="M32 6C32 6 14 26 14 39C14 48.9411 22.0589 57 32 57C41.9411 57 50 48.9411 50 39C50 26 32 6 32 6Z" fill="#38BDF8" fill-opacity="0.25" stroke="#F3B857" stroke-width="3"/>
+                            <text x="32" y="43" text-anchor="middle" fill="#F3B857" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="18">JW</text>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="sidebar-brand-name">Jaya Warna</div>
+                        <span class="sidebar-role-chip" id="sidebarRoleLabel">Role</span>
+                    </div>
                 </div>
-                <div class="lc-badge" id="cardTierBadge">BRONZE MEMBER</div>
-              </div>
 
-              <div class="lc-body">
-                <div>
-                  <div class="lc-id" id="cardId">JW-001</div>
-                  <div class="lc-name" id="cardName">PELANGGAN SETIA</div>
-                  <div class="lc-meta" id="cardMeta">Kategori: Umum / Rumahan</div>
-                  <div class="lc-meta" id="cardPoints">Saldo Poin: 0 Poin</div>
-                </div>
-                <div class="lc-qr-box">
-                  <div id="qrcodeContainer"></div>
-                </div>
-              </div>
-
-              <div class="lc-stamps">
-                <div class="lc-stamps-label">
-                  <span>Progres Tier</span>
-                  <span id="cardProgressText">0 / 5 Transaksi (Diskon 3%)</span>
-                </div>
-                <div class="stamp-grid" id="cardStampGrid"></div>
-              </div>
+                <nav class="nav-stack" id="sidebarNav" style="margin-top:14px;">
+                    <button class="nav-item-btn active owner-only" data-view="PENJUALAN" onclick="switchNav('PENJUALAN')">🏠 Penjualan</button>
+                    <button class="nav-item-btn" data-view="STOK_CAT" onclick="switchNav('STOK_CAT')">🎨 Stok Cat</button>
+                    <button class="nav-item-btn" data-view="STOK_NON_CAT" onclick="switchNav('STOK_NON_CAT')">🧰 Non Cat</button>
+                    <button class="nav-item-btn" data-view="STOK_TINTA" onclick="switchNav('STOK_TINTA')">🧪 Stok Tinta</button>
+                    <button class="nav-item-btn" data-view="LOG_TINTA" onclick="switchNav('LOG_TINTA')">🔄 Mutasi Tinta</button>
+                    <button class="nav-item-btn master-only" id="navManageBtn" onclick="openAccModal()">⚙️ Kelola Akun</button>
+                </nav>
             </div>
 
-            <div class="card-actions">
-              <button class="btn btn-outline" onclick="downloadCardImage()">Download PNG Kartu</button>
-              <button class="btn btn-success" onclick="shareToWhatsApp()">Kirim Link & Info WA</button>
+            <div class="sidebar-tagline">
+                Toko Cat Jaya Warna<br>Pantau stok &amp; laporan.
             </div>
-          </div>
-        </div>
-      </div>
+        </aside>
+
+        <!-- AREA KONTEN KANAN -->
+        <main class="main-content">
+
+            <!-- HEADER ATAS -->
+            <div class="top-header-row">
+                <div class="title-block">
+                    <h1>Jaya Warna<br>Monitor</h1>
+                    <div class="subtitle" id="syncStatusSub">Live Google Sheets • YUDA e-POS</div>
+                </div>
+
+                <div class="right-controls">
+                    <div class="top-pill-row">
+                        <button class="pill-control" onclick="syncData(true)">🔄 Sync</button>
+                        <button class="pill-control primary" onclick="downloadPDF()">📄 Cetak PDF</button>
+                        <button class="pill-control danger" onclick="logoutUser()">Keluar</button>
+                    </div>
+                    <div class="search-pill-input">
+                        <span>🔍</span>
+                        <input type="text" id="searchBox" placeholder="Cari nota, nama cat, tinta..." oninput="renderDetailTable()">
+                    </div>
+                </div>
+            </div>
+
+            <!-- BARIS 1: 4 KARTU METRIK ATAS -->
+            <section class="kpi-4-grid">
+                <div class="kpi-box-card owner-only">
+                    <div class="kpi-top-banner banner-1">💰</div>
+                    <div class="kpi-card-label">Total Omset</div>
+                    <div class="kpi-card-num" id="mOmset">Rp 0</div>
+                    <div class="kpi-card-delta" id="mOmsetSub">0 Nota</div>
+                </div>
+
+                <div class="kpi-box-card">
+                    <div class="kpi-top-banner banner-2">🎨</div>
+                    <div class="kpi-card-label">Total Stok Cat</div>
+                    <div class="kpi-card-num" id="mStokCat">0 Unit</div>
+                    <div class="kpi-card-delta" id="mStokCatSub">0 Varian</div>
+                </div>
+
+                <div class="kpi-box-card">
+                    <div class="kpi-top-banner banner-3">🧰</div>
+                    <div class="kpi-card-label">Stok Non Cat</div>
+                    <div class="kpi-card-num" id="mStokNon">0 Unit</div>
+                    <div class="kpi-card-delta" id="mStokNonSub">0 Barang</div>
+                </div>
+
+                <div class="kpi-box-card">
+                    <div class="kpi-top-banner banner-4">🧪</div>
+                    <div class="kpi-card-label">Stok Tinta</div>
+                    <div class="kpi-card-num" id="mStokTinta">0 Kaleng</div>
+                    <div class="kpi-card-delta" id="mStokTintaSub">Live</div>
+                </div>
+            </section>
+
+            <!-- BARIS 2: 2 KOLOM SEJAJAR (RINGKASAN STOK + MUTASI / NOTA TERBARU) -->
+            <section class="mid-2-grid">
+                <div class="panel-card">
+                    <div class="panel-head">
+                        <h2>🍩 Ringkasan Stok</h2>
+                        <button class="panel-link" onclick="switchNav('STOK_CAT')">Lihat Stok →</button>
+                    </div>
+                    <div class="donut-layout">
+                        <div class="donut-canvas-wrap">
+                            <canvas id="stockDonutChart"></canvas>
+                            <div class="donut-center-text">
+                                <span class="donut-center-val" id="donutTotalVal">0</span>
+                                <span class="donut-center-lbl">Total Unit</span>
+                            </div>
+                        </div>
+                        <div class="legend-rows">
+                            <div class="legend-row">
+                                <span class="legend-dot-lbl"><i class="dot-circle" style="background:#246c7e;"></i>Stok Aman</span>
+                                <strong id="legAman">0</strong>
+                            </div>
+                            <div class="legend-row">
+                                <span class="legend-dot-lbl"><i class="dot-circle" style="background:#f3b857;"></i>Stok Menipis</span>
+                                <strong id="legWarn">0</strong>
+                            </div>
+                            <div class="legend-row">
+                                <span class="legend-dot-lbl"><i class="dot-circle" style="background:#e57a5a;"></i>Stok Habis</span>
+                                <strong id="legBad">0</strong>
+                            </div>
+                            <div class="legend-row owner-only">
+                                <span class="legend-dot-lbl"><i class="dot-circle" style="background:#6d5dfc;"></i>Nilai Modal</span>
+                                <strong id="legModal">Rp 0</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel-card">
+                    <div class="panel-head">
+                        <h2 id="rightMidTitle">🧾 Nota Terbaru</h2>
+                        <button class="panel-link" onclick="switchNav('LOG_TINTA')">Mutasi →</button>
+                    </div>
+                    <div class="upcoming-list" id="recentHighlightList"></div>
+                </div>
+            </section>
+
+            <!-- BARIS 3: 2 KOLOM SEJAJAR (GRAFIK TREN + TABEL DATA) -->
+            <section class="bot-2-grid">
+                <div class="panel-card owner-only" id="leftBotChartCard">
+                    <div class="panel-head">
+                        <h2>📈 Tren Omset Harian</h2>
+                        <span style="font-size:11px; color:var(--text-muted); font-weight:700;">Spreadsheet</span>
+                    </div>
+                    <div class="chart-wrap">
+                        <canvas id="trendLineChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="panel-card" id="rightBotTableCard">
+                    <div class="panel-head">
+                        <h2 id="tableSectionTitle">Data Tabel</h2>
+                        <span id="tableRowBadge" style="font-size:11px; color:var(--text-muted); font-weight:700;">0 baris</span>
+                    </div>
+                    <div class="table-card-box">
+                        <table>
+                            <thead id="detailThead"></thead>
+                            <tbody id="detailTbody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FOOTER PILL BAWAH -->
+            <div class="bottom-banner-pill">
+                <span>🎨</span>
+                <span>Toko Cat Jaya Warna • Terhubung Langsung ke Google Sheets</span>
+                <span>•</span>
+            </div>
+
+        </main>
     </div>
 
-    <!-- TAB 3: DATA MEMBER & RIWAYAT -->
-    <div id="tab-members" class="tab-content">
-      <div class="panel" style="margin-bottom:20px;">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
-          <div>
-            <h2>Daftar Member & Tingkatan Tier</h2>
-            <p class="sub" style="margin-bottom:0;">Klik "Kartu" untuk membuka QR virtual atau "Pilih" untuk transaksi.</p>
-          </div>
-          <button class="btn btn-outline btn-sm" onclick="loadDataFromServer()">Refresh Data</button>
-        </div>
+    <!-- MODAL KELOLA AKUN & SIDIK JARI -->
+    <div class="modal-bg" id="accModal">
+        <div class="modal-panel">
+            <div class="panel-head" style="border-bottom:1px solid var(--card-border); padding-bottom:10px;">
+                <h2>⚙️ Kelola Akun &amp; Sidik Jari</h2>
+                <button class="pill-control" onclick="closeAccModal()">✕ Tutup</button>
+            </div>
 
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>ID</th>
-                <th>Nama</th>
-                <th>Tier</th>
-                <th>Saldo Poin</th>
-                <th>Siklus Trx</th>
-                <th>Akumulasi Belanja</th>
-                <th>Status Reward</th>
-                <th>Aksi</th>
-              </tr>
-            </thead>
-            <tbody id="memberTableBody">
-              <tr><td colspan="8" style="text-align:center; color:var(--muted);">Memuat data...</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
+            <div style="background:#ffffff; border:1px solid var(--card-border); border-radius:14px; padding:12px; margin-bottom:14px;">
+                <div style="font-size:12px; font-weight:800; margin-bottom:8px;">➕ Buat Akun Baru</div>
+                <div class="field-box">
+                    <label>Username</label>
+                    <input type="text" id="newUname" class="field-input" placeholder="contoh: staf1 atau owner1">
+                </div>
+                <div class="field-box">
+                    <label>Password</label>
+                    <input type="text" id="newUpass" class="field-input" placeholder="contoh: 123456">
+                </div>
+                <div class="field-box">
+                    <label>Hak Akses (Role)</label>
+                    <select id="newUrole" class="field-input">
+                        <option value="PEMILIK">Pemilik (Semua Data + Omset + Harga Modal)</option>
+                        <option value="STAF">Staf (Hanya Stok — Tanpa Omset &amp; Tanpa Harga Modal)</option>
+                    </select>
+                </div>
+                <button class="btn-submit" onclick="addAccount()">Simpan Akun</button>
+            </div>
 
-      <div class="panel">
-        <h2>Log Aktivitas Transaksi, Poin & Klaim</h2>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Waktu</th>
-                <th>ID</th>
-                <th>Nama</th>
-                <th>Aktivitas</th>
-                <th>Nominal / Poin</th>
-                <th>Progres</th>
-                <th>Keterangan</th>
-              </tr>
-            </thead>
-            <tbody id="logTableBody">
-              <tr><td colspan="7" style="text-align:center; color:var(--muted);">Belum ada aktivitas.</td></tr>
-            </tbody>
-          </table>
+            <div style="font-size:12px; font-weight:800; margin-bottom:8px;">📋 Daftar Akun</div>
+            <div id="accListContainer"></div>
         </div>
-      </div>
     </div>
 
-    <!-- TAB 4: PENGATURAN APPS SCRIPT -->
-    <div id="tab-settings" class="tab-content">
-      <div class="panel" style="max-width:650px;">
-        <h2>Pengaturan Koneksi Google Apps Script</h2>
-        <p class="sub">Tempel URL Web App dari Google Apps Script V3 Anda agar tersinkronisasi ke Google Sheets.</p>
+    <div class="toast" id="toastEl"></div>
 
-        <div class="form-group">
-          <label>URL Web App Google Apps Script (`https://script.google.com/macros/s/.../exec`)</label>
-          <input type="url" id="gasUrlInput" placeholder="https://script.google.com/macros/s/XXXXX/exec" />
-        </div>
-        <div style="display:flex; gap:10px;">
-          <button class="btn btn-primary" onclick="saveGasUrl()">Simpan & Sinkronkan</button>
-          <button class="btn btn-outline" onclick="clearGasUrl()">Reset ke Mode Demo</button>
-        </div>
-      </div>
-    </div>
-  </div>
+    <script>
+        const WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbx7kqJj1ZzNIBqziJRmfJeRZZPDowA9NnsC3I-vg9cLUu-gEgk42OE8oNqCeHLAl-aK/exec';
+        const KEY_USERS = 'jw_ui_ref_users_v1';
+        const KEY_SESSION = 'jw_ui_ref_session_v1';
 
-  <div id="toast" class="toast"></div>
+        const MASTER_DEFAULT = [
+            { id: 'master', username: 'admin', password: '000000', role: 'MASTER', roleLabel: 'Master Admin', bio: false }
+        ];
 
-  <script>
-    const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbzffyA05Iq_HB97h-o73-aOftaOe20KMXSb8vgQgugnyuFZWO66tAKUj8DDlIEO3mLqBg/exec";
+        let users = [];
+        let activeUser = null;
+        let currentView = 'PENJUALAN';
 
-    let membersData = [];
-    let logsData = [];
-    let activeMember = null;
-    let previewMember = {
-      id: "JW-001", nama: "PELANGGAN SETIA", wa: "6281234567890", kategori: "Umum / Rumahan",
-      transaksi: 0, totalBelanja: 0, totalKlaim: 0, tier: "BRONZE", targetTransaksi: 5,
-      diskonPersen: 3, labelDiskon: "3%", saldoPoin: 0, statusReward: "PROGRES (0/5)", siapKlaim: false
-    };
-    let html5QrCode = null;
-
-    function getTierConfig(totalBelanja) {
-      const total = Number(totalBelanja) || 0;
-      if (total >= 5000000) return { tier: "GOLD", targetTransaksi: 10, diskonPersen: 8, labelDiskon: "8%" };
-      if (total >= 2500000) return { tier: "SILVER", targetTransaksi: 10, diskonPersen: 5, labelDiskon: "5%" };
-      return { tier: "BRONZE", targetTransaksi: 5, diskonPersen: 3, labelDiskon: "3%" };
-    }
-
-    function getGasUrl() {
-      return localStorage.getItem("jaya_warna_gas_url") || DEFAULT_GAS_URL;
-    }
-
-    function showToast(msg) {
-      const t = document.getElementById("toast");
-      t.textContent = msg;
-      t.style.display = "block";
-      setTimeout(() => { t.style.display = "none"; }, 3800);
-    }
-
-    function switchTab(tabName) {
-      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-      document.querySelectorAll(".tab-content").forEach(c => c.classList.remove("active"));
-      document.querySelector(`.tab-btn[data-tab="${tabName}"]`).classList.add("active");
-      document.getElementById(`tab-${tabName}`).classList.add("active");
-      if (tabName !== "scan") stopScanner();
-    }
-
-    function updateConnectionBadge() {
-      const url = getGasUrl();
-      const dot = document.getElementById("connDot");
-      const label = document.getElementById("connLabel");
-      document.getElementById("gasUrlInput").value = url;
-      if (url) {
-        dot.classList.remove("offline");
-        label.textContent = "Terhubung ke Google Sheets";
-      } else {
-        dot.classList.add("offline");
-        label.textContent = "Mode Lokal (Isi URL Script)";
-      }
-    }
-
-    function saveGasUrl() {
-      const val = document.getElementById("gasUrlInput").value.trim();
-      localStorage.setItem("jaya_warna_gas_url", val);
-      updateConnectionBadge();
-      showToast("URL Apps Script disimpan!");
-      loadDataFromServer();
-    }
-
-    function clearGasUrl() {
-      localStorage.removeItem("jaya_warna_gas_url");
-      document.getElementById("gasUrlInput").value = "";
-      updateConnectionBadge();
-      showToast("Beralih ke Mode Demo Lokal.");
-      loadDataFromServer();
-    }
-
-    function renderLoyaltyCard(m) {
-      const cfg = getTierConfig(m.totalBelanja);
-      const tier = m.tier || cfg.tier;
-      const target = m.targetTransaksi || cfg.targetTransaksi;
-      const diskonLabel = m.labelDiskon || cfg.labelDiskon;
-
-      previewMember = { ...m, tier, targetTransaksi: target, labelDiskon: diskonLabel };
-
-      const cardEl = document.getElementById("loyaltyCardCapture");
-      cardEl.className = "loyalty-card theme-" + tier;
-
-      document.getElementById("cardTierBadge").textContent = tier + " MEMBER";
-      document.getElementById("cardId").textContent = m.id;
-      document.getElementById("cardName").textContent = m.nama.toUpperCase();
-      document.getElementById("cardMeta").textContent = `Kategori: ${m.kategori} • WA: ${m.wa}`;
-      document.getElementById("cardPoints").textContent = `Saldo Poin: ${Number(m.saldoPoin || 0).toLocaleString("id-ID")} Poin`;
-      document.getElementById("cardProgressText").textContent = `${m.transaksi} / ${target} Transaksi (Diskon ${diskonLabel})`;
-
-      const qrContainer = document.getElementById("qrcodeContainer");
-      qrContainer.innerHTML = "";
-      new QRCode(qrContainer, {
-        text: m.id,
-        width: 78,
-        height: 78,
-        colorDark: "#0B2545",
-        colorLight: "#FFFFFF",
-        correctLevel: QRCode.CorrectLevel.H
-      });
-
-      const stampGrid = document.getElementById("cardStampGrid");
-      stampGrid.style.gridTemplateColumns = `repeat(${target}, 1fr)`;
-      stampGrid.innerHTML = "";
-      for (let i = 1; i <= target; i++) {
-        const dot = document.createElement("div");
-        dot.className = "stamp-dot" + (i <= m.transaksi ? " filled" : "");
-        dot.textContent = i === target ? diskonLabel : i;
-        stampGrid.appendChild(dot);
-      }
-    }
-
-    function downloadCardImage() {
-      const cardEl = document.getElementById("loyaltyCardCapture");
-      html2canvas(cardEl, { scale: 3, backgroundColor: null }).then(canvas => {
-        const link = document.createElement("a");
-        link.download = `Kartu_${previewMember.tier}_${previewMember.id}_${previewMember.nama.replace(/\s+/g, '_')}.png`;
-        link.href = canvas.toDataURL("image/png");
-        link.click();
-        showToast("Gambar kartu member berhasil diunduh!");
-      });
-    }
-
-    function getCustomerPortalUrl(memberId) {
-      const portalBaseUrl = "https://yudharestiawan94-oss.github.io/Royaly/customer.html";
-      return `${portalBaseUrl}?id=${encodeURIComponent(memberId)}`;
-    }
-
-    function sendMemberWhatsApp(m) {
-      if (!m || !m.id) return;
-      const cfg = getTierConfig(m.totalBelanja);
-      const tier = m.tier || cfg.tier;
-      const target = m.targetTransaksi || cfg.targetTransaksi;
-      const diskon = m.labelDiskon || cfg.labelDiskon;
-      const portalLink = getCustomerPortalUrl(m.id);
-
-      const textLines = [
-        `Halo *${m.nama}*!`,
-        ``,
-        `Terima kasih telah menjadi Member *TOKO CAT JAYA WARNA*. Berikut detail Kartu Member Virtual Anda:`,
-        ``,
-        `• *ID Member:* ${m.id}`,
-        `• *Kategori:* ${m.kategori}`,
-        `• *Tier Saat Ini:* ${tier} (Diskon ${diskon} tiap ${target}x transaksi)`,
-        `• *Saldo Poin:* ${Number(m.saldoPoin || 0).toLocaleString("id-ID")} Poin`,
-        `• *Progres Siklus:* ${m.transaksi}/${target} transaksi`,
-        ``,
-        `Cek kartu virtual QR Code & riwayat belanja Anda secara langsung di tautan berikut:`,
-        portalLink
-      ];
-
-      const pesan = encodeURIComponent(textLines.join("\n"));
-      window.open(`https://wa.me/${m.wa}?text=${pesan}`, "_blank");
-    }
-
-    function shareToWhatsApp() {
-      sendMemberWhatsApp(previewMember);
-    }
-
-    async function loadDataFromServer() {
-      const url = getGasUrl();
-      if (!url) {
-        membersData = JSON.parse(localStorage.getItem("jw_v3_members") || "[]");
-        logsData = JSON.parse(localStorage.getItem("jw_v3_logs") || "[]");
-        if (membersData.length === 0) {
-          membersData = [
-            {
-              id: "JW-001", nama: "Budi Santoso", wa: "6281234567890", kategori: "Tukang / Mandor",
-              transaksi: 9, totalBelanja: 2850000, totalKlaim: 0, tier: "SILVER", targetTransaksi: 10,
-              diskonPersen: 5, labelDiskon: "5%", saldoPoin: 1500, statusReward: "PROGRES (9/10)", siapKlaim: false
-            }
-          ];
-          localStorage.setItem("jw_v3_members", JSON.stringify(membersData));
-        }
-        renderTables();
-        renderLoyaltyCard(membersData[0]);
-        return;
-      }
-
-      try {
-        const res = await fetch(`${url}?action=getAll`);
-        const json = await res.json();
-        if (json.status === "success") {
-          membersData = json.members || [];
-          logsData = json.logs || [];
-          renderTables();
-          if (membersData.length > 0 && !activeMember) {
-            renderLoyaltyCard(membersData[0]);
-          }
-        } else {
-          showToast("Gagal memuat data: " + json.message);
-        }
-      } catch (err) {
-        showToast("Error koneksi ke Google Sheets.");
-      }
-    }
-
-    function renderTables() {
-      const tbody = document.getElementById("memberTableBody");
-      if (membersData.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; color:var(--muted);">Belum ada data member.</td></tr>`;
-      } else {
-        tbody.innerHTML = membersData.map(m => {
-          const cfg = getTierConfig(m.totalBelanja);
-          const tier = m.tier || cfg.tier;
-          const target = m.targetTransaksi || cfg.targetTransaksi;
-          return `
-            <tr>
-              <td><strong>${m.id}</strong></td>
-              <td>${m.nama}<br><span style="font-size:11px; color:var(--muted);">${m.wa}</span></td>
-              <td><span class="tier-badge tier-${tier}">${tier}</span></td>
-              <td><strong>${Number(m.saldoPoin || 0).toLocaleString('id-ID')}</strong></td>
-              <td><strong>${m.transaksi} / ${target}</strong></td>
-              <td>Rp ${Number(m.totalBelanja || 0).toLocaleString('id-ID')}</td>
-              <td><span class="status-pill ${m.siapKlaim ? 'ready' : 'progress'}">${m.statusReward}</span></td>
-              <td style="display:flex; gap:6px;">
-                <button class="btn btn-outline btn-sm" onclick="viewMemberCard('${m.id}')">Kartu</button>
-                <button class="btn btn-primary btn-sm" onclick="selectMemberForTrx('${m.id}')">Pilih</button>
-              </td>
-            </tr>
-          `;
-        }).join("");
-      }
-
-      const logBody = document.getElementById("logTableBody");
-      if (logsData.length === 0) {
-        logBody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:var(--muted);">Belum ada riwayat aktivitas.</td></tr>`;
-      } else {
-        logBody.innerHTML = logsData.map(l => `
-          <tr>
-            <td>${l.waktu}</td>
-            <td><strong>${l.idMember}</strong></td>
-            <td>${l.nama}</td>
-            <td>${l.aktivitas}</td>
-            <td>Rp ${Number(l.nominal || 0).toLocaleString('id-ID')}</td>
-            <td>${l.poinKe}</td>
-            <td>${l.keterangan}</td>
-          </tr>
-        `).join("");
-      }
-    }
-
-    function viewMemberCard(id) {
-      const m = membersData.find(x => x.id === id);
-      if (m) {
-        renderLoyaltyCard(m);
-        switchTab("register");
-      }
-    }
-
-    function selectMemberForTrx(id) {
-      const m = membersData.find(x => x.id === id);
-      if (m) {
-        setActiveMember(m);
-        switchTab("scan");
-      }
-    }
-
-    async function registerNewMember() {
-      const nama = document.getElementById("regNama").value.trim();
-      const wa = document.getElementById("regWa").value.trim();
-      const kategori = document.getElementById("regKategori").value;
-
-      if (!nama || !wa) {
-        showToast("Nama dan Nomor WhatsApp wajib diisi!");
-        return;
-      }
-
-      const url = getGasUrl();
-      if (!url) {
-        const cleanWa = wa.replace(/[^0-9]/g, '').replace(/^0/, '62');
-        const newId = "JW-" + String(membersData.length + 1).padStart(3, "0");
-        const newM = {
-          id: newId, nama, wa: cleanWa, kategori, transaksi: 0, totalBelanja: 0, totalKlaim: 0,
-          tier: "BRONZE", targetTransaksi: 5, diskonPersen: 3, labelDiskon: "3%",
-          saldoPoin: 0, statusReward: "PROGRES (0/5)", siapKlaim: false
+        let rawData = {
+            masterStok: [],
+            masterNonCat: [],
+            masterTinta: [],
+            tintaLog: [],
+            salesLog: []
         };
-        membersData.unshift(newM);
-        localStorage.setItem("jw_v3_members", JSON.stringify(membersData));
-        renderTables();
-        renderLoyaltyCard(newM);
-        document.getElementById("regNama").value = "";
-        document.getElementById("regWa").value = "";
-        showToast("Member BRONZE baru berhasil dibuat!");
-        return;
-      }
 
-      try {
-        showToast("Mendaftarkan member ke Google Sheets...");
-        const res = await fetch(url, {
-          method: "POST",
-          body: JSON.stringify({ action: "register", nama, wa, kategori })
-        });
-        const json = await res.json();
-        if (json.status === "success") {
-          showToast(json.message);
-          renderLoyaltyCard(json.member);
-          document.getElementById("regNama").value = "";
-          document.getElementById("regWa").value = "";
-          loadDataFromServer();
-        } else {
-          showToast(json.message);
+        let donutChart = null;
+        let lineChart = null;
+        let pdfTitle = '';
+        let pdfHeaders = [];
+        let pdfRows = [];
+
+        function toast(msg) {
+            const el = document.getElementById('toastEl');
+            el.textContent = msg;
+            el.classList.add('show');
+            setTimeout(() => el.classList.remove('show'), 2800);
         }
-      } catch (err) {
-        showToast("Gagal terhubung ke server.");
-      }
-    }
 
-    function lookupMember() {
-      const q = document.getElementById("searchMemberInput").value.trim().toLowerCase();
-      if (!q) return;
-      const found = membersData.find(m =>
-        m.id.toLowerCase() === q ||
-        m.nama.toLowerCase().includes(q) ||
-        m.wa.includes(q)
-      );
-      if (found) {
-        setActiveMember(found);
-        showToast(`Terdeteksi: ${found.nama} (${found.id} - ${found.tier})`);
-      } else {
-        showToast("Member tidak ditemukan.");
-      }
-    }
-
-    function setActiveMember(m) {
-      const cfg = getTierConfig(m.totalBelanja);
-      m.tier = m.tier || cfg.tier;
-      m.targetTransaksi = m.targetTransaksi || cfg.targetTransaksi;
-      m.labelDiskon = m.labelDiskon || cfg.labelDiskon;
-      m.siapKlaim = m.transaksi >= m.targetTransaksi;
-      activeMember = m;
-
-      const box = document.getElementById("selectedMemberBox");
-      box.innerHTML = `
-        <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:8px;">
-          <div>
-            <span style="font-size:12px; font-weight:800; color:var(--blue-accent);">${m.id}</span>
-            <span class="tier-badge tier-${m.tier}" style="margin-left:6px;">${m.tier}</span>
-            <h3 style="font-size:17px; color:var(--navy); margin-top:2px;">${m.nama}</h3>
-          </div>
-          <span class="status-pill ${m.siapKlaim ? 'ready' : 'progress'}">${m.statusReward}</span>
-        </div>
-        <div style="font-size:12.5px; color:var(--text); line-height:1.6; margin-bottom:10px;">
-          Saldo Poin: <strong>${Number(m.saldoPoin || 0).toLocaleString('id-ID')} Poin</strong> (Senilai Rp ${Number(m.saldoPoin || 0).toLocaleString('id-ID')})<br>
-          Akumulasi Belanja: <strong>Rp ${Number(m.totalBelanja || 0).toLocaleString('id-ID')}</strong> &bull; Hak Diskon Tier: <strong>${m.labelDiskon} (${m.targetTransaksi}x Trx)</strong>
-        </div>
-        <button class="btn btn-success btn-sm" onclick="sendMemberWhatsApp(activeMember)">Kirim Update Kartu & Link ke WA</button>
-      `;
-
-      document.getElementById("trxActionForm").style.display = "block";
-
-      const btnDisc = document.getElementById("btnClaimDiscount");
-      btnDisc.disabled = !m.siapKlaim;
-      btnDisc.textContent = `Pakai Diskon ${m.labelDiskon} (${m.tier})`;
-
-      const btnPts = document.getElementById("btnRedeemPoints");
-      btnPts.disabled = (Number(m.saldoPoin) || 0) <= 0;
-      btnPts.textContent = `Tukar Poin (${Number(m.saldoPoin || 0).toLocaleString('id-ID')})`;
-    }
-
-    async function submitTransaction() {
-      if (!activeMember) return;
-      const nominal = Number(document.getElementById("trxNominal").value) || 0;
-      const poin = Number(document.getElementById("trxPoinManual").value) || 0;
-      const keterangan = document.getElementById("trxNote").value.trim() || "Belanja Cat & Perlengkapan";
-      const kasir = document.getElementById("trxKasir").value.trim() || "Kasir";
-
-      const url = getGasUrl();
-      if (!url) {
-        activeMember.transaksi += 1;
-        activeMember.totalBelanja += nominal;
-        activeMember.saldoPoin = (Number(activeMember.saldoPoin) || 0) + poin;
-        const cfg = getTierConfig(activeMember.totalBelanja);
-        activeMember.tier = cfg.tier;
-        activeMember.targetTransaksi = cfg.targetTransaksi;
-        activeMember.labelDiskon = cfg.labelDiskon;
-        activeMember.siapKlaim = activeMember.transaksi >= cfg.targetTransaksi;
-        activeMember.statusReward = activeMember.siapKlaim ? `SIAP KLAIM DISKON ${cfg.labelDiskon}` : `PROGRES (${activeMember.transaksi}/${cfg.targetTransaksi})`;
-        localStorage.setItem("jw_v3_members", JSON.stringify(membersData));
-        setActiveMember(activeMember);
-        renderTables();
-        showToast(`Transaksi disimpan! Tier: ${cfg.tier}, Saldo Poin: ${activeMember.saldoPoin}`);
-        return;
-      }
-
-      try {
-        showToast("Menyimpan transaksi & update tier...");
-        const res = await fetch(url, {
-          method: "POST",
-          body: JSON.stringify({
-            action: "addTransaction",
-            id: activeMember.id,
-            nominal,
-            poin,
-            keterangan,
-            kasir
-          })
-        });
-        const json = await res.json();
-        if (json.status === "success") {
-          showToast(json.message);
-          setActiveMember(json.member);
-          document.getElementById("trxNominal").value = "";
-          document.getElementById("trxPoinManual").value = "0";
-          document.getElementById("trxNote").value = "";
-          loadDataFromServer();
-        } else {
-          showToast(json.message);
+        function esc(s) {
+            return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
         }
-      } catch (err) {
-        showToast("Gagal menyimpan transaksi.");
-      }
-    }
 
-    async function claimTierDiscount() {
-      if (!activeMember || !activeMember.siapKlaim) return;
-      if (!confirm(`Customer memilih POTONGAN DISKON ${activeMember.labelDiskon} (${activeMember.tier})? Siklus transaksi akan di-reset ke 0.`)) return;
-
-      const kasir = document.getElementById("trxKasir").value.trim() || "Kasir";
-      const url = getGasUrl();
-
-      if (!url) {
-        activeMember.transaksi = Math.max(0, activeMember.transaksi - activeMember.targetTransaksi);
-        activeMember.siapKlaim = activeMember.transaksi >= activeMember.targetTransaksi;
-        activeMember.statusReward = `PROGRES (${activeMember.transaksi}/${activeMember.targetTransaksi})`;
-        localStorage.setItem("jw_v3_members", JSON.stringify(membersData));
-        setActiveMember(activeMember);
-        renderTables();
-        showToast(`Diskon ${activeMember.labelDiskon} diklaim & siklus di-reset!`);
-        return;
-      }
-
-      try {
-        showToast("Memproses klaim diskon tier...");
-        const res = await fetch(url, {
-          method: "POST",
-          body: JSON.stringify({ action: "claimReward", id: activeMember.id, rewardType: "discount", kasir })
-        });
-        const json = await res.json();
-        if (json.status === "success") {
-          showToast(json.message);
-          setActiveMember(json.member);
-          loadDataFromServer();
-        } else {
-          showToast(json.message);
+        function toNum(v) {
+            if (typeof v === 'number') return isNaN(v) ? 0 : v;
+            if (!v) return 0;
+            let s = String(v).replace(/Rp\s?/gi, '').trim();
+            if (/^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(s)) s = s.replace(/\./g, '').replace(',', '.');
+            else s = s.replace(/,/g, '');
+            const n = Number(s);
+            return isNaN(n) ? 0 : n;
         }
-      } catch (err) {
-        showToast("Gagal memproses klaim diskon.");
-      }
-    }
 
-    async function redeemMemberPoints() {
-      if (!activeMember || (Number(activeMember.saldoPoin) || 0) <= 0) return;
-      const customVal = Number(document.getElementById("redeemPointInput").value) || 0;
-      const redeemVal = customVal > 0 ? customVal : Number(activeMember.saldoPoin);
-
-      if (!confirm(`Tukar ${redeemVal.toLocaleString('id-ID')} poin menjadi potongan harga Rp ${redeemVal.toLocaleString('id-ID')}? (Tier ${activeMember.tier} tetap bertahan)`)) return;
-
-      const kasir = document.getElementById("trxKasir").value.trim() || "Kasir";
-      const url = getGasUrl();
-
-      if (!url) {
-        activeMember.saldoPoin = Math.max(0, activeMember.saldoPoin - redeemVal);
-        localStorage.setItem("jw_v3_members", JSON.stringify(membersData));
-        setActiveMember(activeMember);
-        renderTables();
-        document.getElementById("redeemPointInput").value = "";
-        showToast(`Poin ditukar (${redeemVal})! Sisa poin: ${activeMember.saldoPoin}`);
-        return;
-      }
-
-      try {
-        showToast("Memproses penukaran poin...");
-        const res = await fetch(url, {
-          method: "POST",
-          body: JSON.stringify({ action: "claimReward", id: activeMember.id, rewardType: "points", poinDitukar: redeemVal, kasir })
-        });
-        const json = await res.json();
-        if (json.status === "success") {
-          showToast(json.message);
-          setActiveMember(json.member);
-          document.getElementById("redeemPointInput").value = "";
-          loadDataFromServer();
-        } else {
-          showToast(json.message);
+        function fmtRp(n) {
+            return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(Number(n) || 0);
         }
-      } catch (err) {
-        showToast("Gagal menukar poin.");
-      }
-    }
 
-    function startScanner() {
-      if (html5QrCode) return;
-      html5QrCode = new Html5Qrcode("reader");
-      html5QrCode.start(
-        { facingMode: "environment" },
-        { fps: 10, qrbox: { width: 220, height: 220 } },
-        (decodedText) => {
-          document.getElementById("searchMemberInput").value = decodedText.trim();
-          lookupMember();
-          stopScanner();
-        },
-        () => {}
-      ).catch(() => {
-        showToast("Kamera tidak dapat diakses. Pastikan izin kamera aktif & HTTPS.");
-        html5QrCode = null;
-      });
-    }
+        function loadUsers() {
+            try {
+                const raw = localStorage.getItem(KEY_USERS);
+                users = raw ? JSON.parse(raw) : [...MASTER_DEFAULT];
+                if (!users.some(u => u.username === 'admin')) users.unshift(MASTER_DEFAULT[0]);
+            } catch (e) {
+                users = [...MASTER_DEFAULT];
+            }
+            saveUsers();
+        }
 
-    function stopScanner() {
-      if (html5QrCode) {
-        html5QrCode.stop().then(() => {
-          html5QrCode.clear();
-          html5QrCode = null;
-        }).catch(() => {});
-      }
-    }
+        function saveUsers() {
+            localStorage.setItem(KEY_USERS, JSON.stringify(users));
+            updateBioSelect();
+        }
 
-    window.addEventListener("DOMContentLoaded", () => {
-      updateConnectionBadge();
-      renderLoyaltyCard(previewMember);
-      loadDataFromServer();
-    });
-  </script>
+        function switchLoginTab(t) {
+            document.getElementById('tabPass').classList.toggle('active', t === 'PASS');
+            document.getElementById('tabBio').classList.toggle('active', t === 'BIO');
+            document.getElementById('boxPassLogin').style.display = t === 'PASS' ? 'block' : 'none';
+            document.getElementById('boxBioLogin').style.display = t === 'BIO' ? 'block' : 'none';
+            updateBioSelect();
+        }
+
+        function updateBioSelect() {
+            const sel = document.getElementById('bioUserSelect');
+            const list = users.filter(u => u.bio);
+            sel.innerHTML = list.length
+                ? list.map(u => `<option value="${u.id}">${esc(u.username)} (${esc(u.roleLabel)})</option>`).join('')
+                : `<option value="">Belum ada sidik jari terdaftar</option>`;
+        }
+
+        async function runBiometricPrompt(userObj, isRegister) {
+            if (!window.PublicKeyCredential) return true;
+            try {
+                const challenge = new Uint8Array(32);
+                window.crypto.getRandomValues(challenge);
+                if (isRegister) {
+                    const cred = await navigator.credentials.create({
+                        publicKey: {
+                            challenge,
+                            rp: { name: 'Toko Cat Jaya Warna' },
+                            user: {
+                                id: new TextEncoder().encode(userObj.id),
+                                name: userObj.username,
+                                displayName: `${userObj.username} (${userObj.roleLabel})`
+                            },
+                            pubKeyCredParams: [{ type: 'public-key', alg: -7 }, { type: 'public-key', alg: -257 }],
+                            authenticatorSelection: { authenticatorAttachment: 'platform', userVerification: 'required' },
+                            timeout: 60000
+                        }
+                    });
+                    return !!cred;
+                } else {
+                    const assertion = await navigator.credentials.get({
+                        publicKey: { challenge, userVerification: 'required', timeout: 60000 }
+                    });
+                    return !!assertion;
+                }
+            } catch (err) {
+                return err && err.name === 'NotAllowedError' ? false : true;
+            }
+        }
+
+        function loginWithPassword() {
+            const u = (document.getElementById('inputUser').value || '').trim();
+            const p = (document.getElementById('inputPass').value || '').trim();
+            const found = users.find(x => x.username.toLowerCase() === u.toLowerCase() && x.password === p);
+            if (!found) {
+                toast('❌ Username atau password salah');
+                return;
+            }
+            enterDashboard(found);
+        }
+
+        async function loginWithBiometric() {
+            const id = document.getElementById('bioUserSelect').value;
+            if (!id) {
+                toast('⚠️ Belum ada sidik jari terdaftar');
+                return;
+            }
+            const found = users.find(x => x.id === id);
+            if (!found) return;
+            const ok = await runBiometricPrompt(found, false);
+            if (!ok) {
+                toast('❌ Sidik jari gagal / dibatalkan');
+                return;
+            }
+            enterDashboard(found);
+        }
+
+        function enterDashboard(userObj) {
+            activeUser = userObj;
+            sessionStorage.setItem(KEY_SESSION, JSON.stringify(userObj));
+            document.getElementById('loginOverlay').classList.add('hidden');
+            document.getElementById('dashboardShell').style.display = 'grid';
+
+            const isFull = activeUser.role === 'MASTER' || activeUser.role === 'PEMILIK';
+            const isMaster = activeUser.role === 'MASTER';
+
+            document.getElementById('sidebarRoleLabel').textContent = `${activeUser.username} • ${activeUser.roleLabel}`;
+            document.querySelectorAll('.owner-only').forEach(el => el.classList.toggle('hidden-by-role', !isFull));
+            document.querySelectorAll('.master-only').forEach(el => el.classList.toggle('hidden-by-role', !isMaster));
+
+            if (!isFull && currentView === 'PENJUALAN') {
+                currentView = 'STOK_CAT';
+            }
+
+            // Jika Staf, perlebar area tabel di baris bawah karena chart omset disembunyikan
+            document.getElementById('bot2Grid') && null;
+            document.querySelector('.bot-2-grid').style.gridTemplateColumns = isFull ? '1.05fr 0.95fr' : '1fr';
+
+            switchNav(currentView);
+            syncData(false);
+        }
+
+        function logoutUser() {
+            activeUser = null;
+            sessionStorage.removeItem(KEY_SESSION);
+            document.getElementById('dashboardShell').style.display = 'none';
+            document.getElementById('loginOverlay').classList.remove('hidden');
+            document.getElementById('inputPass').value = '';
+        }
+
+        function openAccModal() {
+            if (!activeUser || activeUser.role !== 'MASTER') return;
+            renderAccList();
+            document.getElementById('accModal').classList.add('open');
+        }
+
+        function closeAccModal() {
+            document.getElementById('accModal').classList.remove('open');
+        }
+
+        function addAccount() {
+            const uname = (document.getElementById('newUname').value || '').trim();
+            const upass = (document.getElementById('newUpass').value || '').trim();
+            const urole = document.getElementById('newUrole').value;
+            if (!uname || !upass) {
+                toast('⚠️ Lengkapi username & password');
+                return;
+            }
+            if (users.some(x => x.username.toLowerCase() === uname.toLowerCase())) {
+                toast('⚠️ Username sudah ada');
+                return;
+            }
+            users.push({
+                id: 'u-' + Date.now(),
+                username: uname,
+                password: upass,
+                role: urole,
+                roleLabel: urole === 'PEMILIK' ? 'Pemilik' : 'Staf',
+                bio: false
+            });
+            saveUsers();
+            document.getElementById('newUname').value = '';
+            document.getElementById('newUpass').value = '';
+            renderAccList();
+            toast('✅ Akun berhasil dibuat');
+        }
+
+        async function enrollBio(id) {
+            const idx = users.findIndex(x => x.id === id);
+            if (idx === -1) return;
+            const ok = await runBiometricPrompt(users[idx], true);
+            if (!ok) {
+                toast('❌ Pendaftaran sidik jari dibatalkan');
+                return;
+            }
+            users[idx].bio = true;
+            saveUsers();
+            renderAccList();
+            toast(`👆 Sidik jari ${users[idx].username} terdaftar`);
+        }
+
+        function removeAcc(id) {
+            if (id === 'master') return;
+            users = users.filter(x => x.id !== id);
+            saveUsers();
+            renderAccList();
+        }
+
+        function renderAccList() {
+            document.getElementById('accListContainer').innerHTML = users.map(u => `
+                <div class="acc-row">
+                    <div>
+                        <strong>${esc(u.username)}</strong> • <span>${esc(u.roleLabel)}</span>
+                        <div style="font-size:11px; color:var(--text-muted);">
+                            Sandi: <code>${esc(u.password)}</code> | Sidik jari: ${u.bio ? 'Aktif ✓' : 'Belum'}
+                        </div>
+                    </div>
+                    <div style="display:flex; gap:6px;">
+                        <button class="pill-control" onclick="enrollBio('${u.id}')">👆 Scan</button>
+                        ${u.id !== 'master' ? `<button class="pill-control danger" onclick="removeAcc('${u.id}')">Hapus</button>` : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        async function syncData(showToastMsg) {
+            document.getElementById('syncStatusSub').textContent = 'Menyinkronkan data Google Sheets...';
+            try {
+                const res = await fetch(WEBAPP_URL);
+                const data = await res.json();
+                if (data && data.status === 'ok') {
+                    rawData.masterStok = Array.isArray(data.masterStok) ? data.masterStok : [];
+                    rawData.masterNonCat = Array.isArray(data.masterNonCat) ? data.masterNonCat : [];
+                    rawData.masterTinta = Array.isArray(data.masterTinta) ? data.masterTinta : [];
+                    rawData.tintaLog = Array.isArray(data.tintaLog) ? data.tintaLog : [];
+                    rawData.salesLog = Array.isArray(data.salesLog) ? data.salesLog : [];
+
+                    renderKPIs();
+                    renderDonut();
+                    renderRecentList();
+                    if (activeUser && (activeUser.role === 'MASTER' || activeUser.role === 'PEMILIK')) {
+                        renderLineChart();
+                    }
+                    renderDetailTable();
+
+                    const jam = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+                    document.getElementById('syncStatusSub').textContent = `Live Google Sheets • Update ${jam} WIB`;
+                    if (showToastMsg) toast('✅ Data tersinkronisasi');
+                }
+            } catch (e) {
+                document.getElementById('syncStatusSub').textContent = 'Gagal memuat data Google Sheets';
+                if (showToastMsg) toast('❌ Gagal sinkronisasi');
+            }
+        }
+
+        function renderKPIs() {
+            const isFull = activeUser && (activeUser.role === 'MASTER' || activeUser.role === 'PEMILIK');
+            let omset = 0;
+            rawData.salesLog.forEach(trx => {
+                const sum = (trx.items || []).reduce((a, b) => a + (toNum(b.subtotal) || (toNum(b.harga) * toNum(b.qty))), 0);
+                omset += toNum(trx.grandTotal) || Math.max(0, sum - toNum(trx.diskon));
+            });
+
+            const catQty = rawData.masterStok.reduce((a, b) => a + toNum(b.stok), 0);
+            const nonQty = rawData.masterNonCat.reduce((a, b) => a + toNum(b.stok), 0);
+            const tintaQty = rawData.masterTinta.reduce((a, b) => a + toNum(b.stok), 0);
+
+            document.getElementById('mOmset').textContent = isFull ? fmtRp(omset) : 'Terbatas';
+            document.getElementById('mOmsetSub').textContent = `${rawData.salesLog.length} Nota`;
+
+            document.getElementById('mStokCat').textContent = `${catQty.toLocaleString('id-ID')} Unit`;
+            document.getElementById('mStokCatSub').textContent = `${rawData.masterStok.length} Varian`;
+
+            document.getElementById('mStokNon').textContent = `${nonQty.toLocaleString('id-ID')} Unit`;
+            document.getElementById('mStokNonSub').textContent = `${rawData.masterNonCat.length} Barang`;
+
+            document.getElementById('mStokTinta').textContent = `${tintaQty.toLocaleString('id-ID')} Kaleng`;
+            document.getElementById('mStokTintaSub').textContent = `${rawData.masterTinta.length} Colourant`;
+        }
+
+        function renderDonut() {
+            const isFull = activeUser && (activeUser.role === 'MASTER' || activeUser.role === 'PEMILIK');
+            const allItems = [...rawData.masterStok, ...rawData.masterNonCat];
+            let aman = 0, warn = 0, bad = 0, totalUnit = 0, modalSum = 0;
+
+            allItems.forEach(it => {
+                const q = toNum(it.stok);
+                totalUnit += q;
+                modalSum += q * toNum(it.hargaBeli);
+                if (q <= 0) bad++;
+                else if (q <= 5) warn++;
+                else aman++;
+            });
+
+            document.getElementById('donutTotalVal').textContent = totalUnit.toLocaleString('id-ID');
+            document.getElementById('legAman').textContent = `${aman} item`;
+            document.getElementById('legWarn').textContent = `${warn} item`;
+            document.getElementById('legBad').textContent = `${bad} item`;
+            document.getElementById('legModal').textContent = isFull ? fmtRp(modalSum) : 'Terbatas';
+
+            const ctx = document.getElementById('stockDonutChart').getContext('2d');
+            if (donutChart) donutChart.destroy();
+            donutChart = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Aman', 'Menipis', 'Habis'],
+                    datasets: [{
+                        data: [aman || 1, warn, bad],
+                        backgroundColor: ['#246c7e', '#f3b857', '#e57a5a'],
+                        borderWidth: 0,
+                        cutout: '70%'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } }
+                }
+            });
+        }
+
+        function renderRecentList() {
+            const isFull = activeUser && (activeUser.role === 'MASTER' || activeUser.role === 'PEMILIK');
+            const listEl = document.getElementById('recentHighlightList');
+            const titleEl = document.getElementById('rightMidTitle');
+
+            if (isFull && rawData.salesLog.length) {
+                titleEl.textContent = '🧾 Nota Terbaru';
+                listEl.innerHTML = rawData.salesLog.slice(0, 4).map((trx, idx) => {
+                    const sum = (trx.items || []).reduce((a, b) => a + (toNum(b.subtotal) || (toNum(b.harga) * toNum(b.qty))), 0);
+                    const gt = toNum(trx.grandTotal) || Math.max(0, sum - toNum(trx.diskon));
+                    const colors = ['#fde8bf', '#dceef2', '#f9ded7', '#e7e3f7'];
+                    return `
+                        <div class="upcoming-row" onclick="switchNav('PENJUALAN')">
+                            <div style="display:flex; align-items:center; gap:10px;">
+                                <div class="upcoming-thumb" style="background:${colors[idx % 4]};">#${idx + 1}</div>
+                                <div>
+                                    <div style="font-size:12px; font-weight:800;">${esc(trx.noNota || 'Nota')}</div>
+                                    <div style="font-size:11px; color:var(--text-muted);">${esc(trx.tanggal || '-')} • ${esc(trx.pelanggan || 'Umum')}</div>
+                                </div>
+                            </div>
+                            <strong style="font-family:'JetBrains Mono',monospace; font-size:11.5px;">${fmtRp(gt)}</strong>
+                        </div>
+                    `;
+                }).join('');
+            } else {
+                titleEl.textContent = '🎨 Stok Perlu Perhatian';
+                const lowItems = rawData.masterStok.slice().sort((a, b) => toNum(a.stok) - toNum(b.stok)).slice(0, 4);
+                listEl.innerHTML = lowItems.map((it, idx) => {
+                    const q = toNum(it.stok);
+                    return `
+                        <div class="upcoming-row" onclick="switchNav('STOK_CAT')">
+                            <div style="display:flex; align-items:center; gap:10px;">
+                                <div class="upcoming-thumb" style="background:#fde8bf;">${q}</div>
+                                <div>
+                                    <div style="font-size:12px; font-weight:800;">${esc(it.barang)}</div>
+                                    <div style="font-size:11px; color:var(--text-muted);">${esc(it.base)} • ${esc(it.packaging)}</div>
+                                </div>
+                            </div>
+                            <span class="badge-st ${q <= 0 ? 'st-bad' : (q <= 5 ? 'st-warn' : 'st-ok')}">${q <= 0 ? 'Habis' : (q <= 5 ? 'Menipis' : 'Aman')}</span>
+                        </div>
+                    `;
+                }).join('');
+            }
+        }
+
+        function renderLineChart() {
+            const mapDay = {};
+            rawData.salesLog.forEach(trx => {
+                const tgl = trx.tanggal || 'Tanpa Tanggal';
+                const sum = (trx.items || []).reduce((a, b) => a + (toNum(b.subtotal) || (toNum(b.harga) * toNum(b.qty))), 0);
+                const gt = toNum(trx.grandTotal) || Math.max(0, sum - toNum(trx.diskon));
+                mapDay[tgl] = (mapDay[tgl] || 0) + gt;
+            });
+            const keys = Object.keys(mapDay).sort().slice(-7);
+            const ctx = document.getElementById('trendLineChart').getContext('2d');
+            if (lineChart) lineChart.destroy();
+            lineChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: keys.length ? keys : ['Data'],
+                    datasets: [{
+                        label: 'Omset',
+                        data: keys.length ? keys.map(k => mapDay[k]) : [0],
+                        borderColor: '#246c7e',
+                        backgroundColor: 'rgba(36, 108, 126, 0.14)',
+                        borderWidth: 2.5,
+                        tension: 0.35,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        x: { ticks: { font: { size: 10.5 } }, grid: { display: false } },
+                        y: { ticks: { font: { size: 10.5 } } }
+                    }
+                }
+            });
+        }
+
+        function switchNav(viewName) {
+            const isFull = activeUser && (activeUser.role === 'MASTER' || activeUser.role === 'PEMILIK');
+            if (!isFull && viewName === 'PENJUALAN') viewName = 'STOK_CAT';
+            currentView = viewName;
+            document.querySelectorAll('#sidebarNav .nav-item-btn[data-view]').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.view === viewName);
+            });
+            renderDetailTable();
+        }
+
+        function renderDetailTable() {
+            const isFull = activeUser && (activeUser.role === 'MASTER' || activeUser.role === 'PEMILIK');
+            const q = (document.getElementById('searchBox').value || '').toLowerCase();
+            const thead = document.getElementById('detailThead');
+            const tbody = document.getElementById('detailTbody');
+            pdfRows = [];
+
+            if (currentView === 'PENJUALAN' && isFull) {
+                pdfTitle = 'LAPORAN PENJUALAN - JAYA WARNA';
+                pdfHeaders = ['No. Nota', 'Tanggal', 'Pelanggan', 'Metode', 'Total'];
+                document.getElementById('tableSectionTitle').textContent = 'Riwayat Penjualan';
+                thead.innerHTML = `<tr>${pdfHeaders.map(h => `<th>${h}</th>`).join('')}</tr>`;
+
+                const list = rawData.salesLog.filter(t => !q || [t.noNota, t.tanggal, t.pelanggan, t.metode].some(v => String(v || '').toLowerCase().includes(q)));
+                document.getElementById('tableRowBadge').textContent = `${list.length} nota`;
+                tbody.innerHTML = list.slice(0, 10).map(t => {
+                    const sum = (t.items || []).reduce((a, b) => a + (toNum(b.subtotal) || (toNum(b.harga) * toNum(b.qty))), 0);
+                    const gt = toNum(t.grandTotal) || Math.max(0, sum - toNum(t.diskon));
+                    pdfRows.push([t.noNota || '-', t.tanggal || '-', t.pelanggan || 'Umum', t.metode || 'Tunai', fmtRp(gt)]);
+                    return `<tr><td><strong>${esc(t.noNota)}</strong></td><td>${esc(t.tanggal)}</td><td>${esc(t.pelanggan || 'Umum')}</td><td>${esc(t.metode || 'Tunai')}</td><td><strong>${fmtRp(gt)}</strong></td></tr>`;
+                }).join('');
+            } else if (currentView === 'STOK_CAT') {
+                pdfTitle = 'LAPORAN STOK CAT - JAYA WARNA';
+                pdfHeaders = isFull ? ['Nama Cat', 'Base', 'Stok', 'Harga Modal', 'Status'] : ['Nama Cat', 'Base', 'Packaging', 'Stok', 'Status'];
+                document.getElementById('tableSectionTitle').textContent = 'Stok Produk Cat';
+                thead.innerHTML = `<tr>${pdfHeaders.map(h => `<th>${h}</th>`).join('')}</tr>`;
+
+                const list = rawData.masterStok.filter(i => !q || [i.barang, i.base, i.packaging].some(v => String(v || '').toLowerCase().includes(q)));
+                document.getElementById('tableRowBadge').textContent = `${list.length} varian`;
+                tbody.innerHTML = list.slice(0, 12).map(i => {
+                    const stok = toNum(i.stok);
+                    const hb = toNum(i.hargaBeli);
+                    const st = stok <= 0 ? 'Habis' : (stok <= 5 ? 'Menipis' : 'Aman');
+                    const cls = stok <= 0 ? 'st-bad' : (stok <= 5 ? 'st-warn' : 'st-ok');
+                    if (isFull) {
+                        pdfRows.push([i.barang, i.base, stok, fmtRp(hb), st]);
+                        return `<tr><td><strong>${esc(i.barang)}</strong></td><td>${esc(i.base)}</td><td><strong>${stok}</strong></td><td>${fmtRp(hb)}</td><td><span class="badge-st ${cls}">${st}</span></td></tr>`;
+                    } else {
+                        pdfRows.push([i.barang, i.base, i.packaging, stok, st]);
+                        return `<tr><td><strong>${esc(i.barang)}</strong></td><td>${esc(i.base)}</td><td>${esc(i.packaging)}</td><td><strong>${stok}</strong></td><td><span class="badge-st ${cls}">${st}</span></td></tr>`;
+                    }
+                }).join('');
+            } else if (currentView === 'STOK_NON_CAT') {
+                pdfTitle = 'LAPORAN STOK NON CAT - JAYA WARNA';
+                pdfHeaders = isFull ? ['Barang', 'Satuan', 'Stok', 'Harga Modal', 'Status'] : ['Barang', 'Kategori', 'Satuan', 'Stok', 'Status'];
+                document.getElementById('tableSectionTitle').textContent = 'Stok Barang Non Cat';
+                thead.innerHTML = `<tr>${pdfHeaders.map(h => `<th>${h}</th>`).join('')}</tr>`;
+
+                const list = rawData.masterNonCat.filter(i => !q || [i.nama, i.kategori, i.satuan].some(v => String(v || '').toLowerCase().includes(q)));
+                document.getElementById('tableRowBadge').textContent = `${list.length} item`;
+                tbody.innerHTML = list.slice(0, 12).map(i => {
+                    const stok = toNum(i.stok);
+                    const hb = toNum(i.hargaBeli);
+                    const st = stok <= 0 ? 'Habis' : (stok <= 5 ? 'Menipis' : 'Aman');
+                    const cls = stok <= 0 ? 'st-bad' : (stok <= 5 ? 'st-warn' : 'st-ok');
+                    if (isFull) {
+                        pdfRows.push([i.nama, i.satuan || 'Pcs', stok, fmtRp(hb), st]);
+                        return `<tr><td><strong>${esc(i.nama)}</strong></td><td>${esc(i.satuan || 'Pcs')}</td><td><strong>${stok}</strong></td><td>${fmtRp(hb)}</td><td><span class="badge-st ${cls}">${st}</span></td></tr>`;
+                    } else {
+                        pdfRows.push([i.nama, i.kategori || '-', i.satuan || 'Pcs', stok, st]);
+                        return `<tr><td><strong>${esc(i.nama)}</strong></td><td>${esc(i.kategori || '-')}</td><td>${esc(i.satuan || 'Pcs')}</td><td><strong>${stok}</strong></td><td><span class="badge-st ${cls}">${st}</span></td></tr>`;
+                    }
+                }).join('');
+            } else if (currentView === 'STOK_TINTA') {
+                pdfTitle = 'LAPORAN STOK TINTA - JAYA WARNA';
+                pdfHeaders = isFull ? ['Kode', 'Nama', 'Stok', 'Harga Modal', 'Status'] : ['Kode', 'Nama', 'Stok', 'Status'];
+                document.getElementById('tableSectionTitle').textContent = 'Stok Colourant Tinta';
+                thead.innerHTML = `<tr>${pdfHeaders.map(h => `<th>${h}</th>`).join('')}</tr>`;
+
+                const list = rawData.masterTinta.filter(i => !q || [i.kode, i.nama].some(v => String(v || '').toLowerCase().includes(q)));
+                document.getElementById('tableRowBadge').textContent = `${list.length} tinta`;
+                tbody.innerHTML = list.slice(0, 12).map(i => {
+                    const stok = toNum(i.stok);
+                    const hr = toNum(i.harga);
+                    const st = stok <= 0 ? 'Habis' : (stok <= 2 ? 'Menipis' : 'Aman');
+                    const cls = stok <= 0 ? 'st-bad' : (stok <= 2 ? 'st-warn' : 'st-ok');
+                    if (isFull) {
+                        pdfRows.push([i.kode, i.nama, stok, fmtRp(hr), st]);
+                        return `<tr><td><strong>${esc(i.kode)}</strong></td><td>${esc(i.nama)}</td><td><strong>${stok}</strong></td><td>${fmtRp(hr)}</td><td><span class="badge-st ${cls}">${st}</span></td></tr>`;
+                    } else {
+                        pdfRows.push([i.kode, i.nama, stok, st]);
+                        return `<tr><td><strong>${esc(i.kode)}</strong></td><td>${esc(i.nama)}</td><td><strong>${stok}</strong></td><td><span class="badge-st ${cls}">${st}</span></td></tr>`;
+                    }
+                }).join('');
+            } else {
+                pdfTitle = 'LAPORAN MUTASI TINTA - JAYA WARNA';
+                pdfHeaders = isFull ? ['Tanggal', 'Kode', 'Jenis', 'Masuk/Keluar', 'Nilai'] : ['Tanggal', 'Kode', 'Jenis', 'Masuk', 'Keluar'];
+                document.getElementById('tableSectionTitle').textContent = 'Log Mutasi Tinta';
+                thead.innerHTML = `<tr>${pdfHeaders.map(h => `<th>${h}</th>`).join('')}</tr>`;
+
+                const list = rawData.tintaLog.filter(i => !q || [i.tanggal, i.kode, i.nama, i.jenis].some(v => String(v || '').toLowerCase().includes(q)));
+                document.getElementById('tableRowBadge').textContent = `${list.length} log`;
+                tbody.innerHTML = list.slice(0, 12).map(i => {
+                    const isIn = i.jenis === 'masuk';
+                    const qty = isIn ? (i.qtyMasuk || 0) : (i.qtyKeluar || 0);
+                    if (isFull) {
+                        pdfRows.push([i.tanggal, i.kode, isIn ? 'Masuk' : 'Keluar', qty, fmtRp(i.totalNilai)]);
+                        return `<tr><td>${esc(i.tanggal)}</td><td><strong>${esc(i.kode)}</strong></td><td>${isIn ? 'Masuk' : 'Keluar'}</td><td>${qty}</td><td>${fmtRp(i.totalNilai)}</td></tr>`;
+                    } else {
+                        pdfRows.push([i.tanggal, i.kode, isIn ? 'Masuk' : 'Keluar', i.qtyMasuk || 0, i.qtyKeluar || 0]);
+                        return `<tr><td>${esc(i.tanggal)}</td><td><strong>${esc(i.kode)}</strong></td><td>${isIn ? 'Masuk' : 'Keluar'}</td><td>${i.qtyMasuk || 0}</td><td>${i.qtyKeluar || 0}</td></tr>`;
+                    }
+                }).join('');
+            }
+        }
+
+        function downloadPDF() {
+            if (!window.jspdf || !window.jspdf.jsPDF || !pdfRows.length) {
+                toast('⚠️ Tidak ada data untuk dicetak');
+                return;
+            }
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
+            doc.setFillColor(23, 76, 92);
+            doc.rect(0, 0, 297, 22, 'F');
+            doc.setTextColor(243, 184, 87);
+            doc.setFontSize(13);
+            doc.text(pdfTitle, 14, 13);
+            doc.autoTable({
+                head: [pdfHeaders],
+                body: pdfRows,
+                startY: 27,
+                theme: 'grid',
+                headStyles: { fillColor: [23, 76, 92], textColor: [255, 255, 255] }
+            });
+            doc.save(`Jaya_Warna_${currentView.toLowerCase()}.pdf`);
+            toast('✅ PDF berhasil diunduh');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadUsers();
+            updateBioSelect();
+            const saved = sessionStorage.getItem(KEY_SESSION);
+            if (saved) {
+                try {
+                    const parsed = JSON.parse(saved);
+                    if (parsed && parsed.username) enterDashboard(parsed);
+                } catch (e) {}
+            }
+            setInterval(() => {
+                if (activeUser) syncData(false);
+            }, 60000);
+        });
+    </script>
 </body>
 </html>
