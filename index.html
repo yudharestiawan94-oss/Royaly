@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Jaya Warna • Dashboard UI</title>
+    <title>Jaya Warna • Glassmorphism Monitor</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,46 +15,55 @@
 
     <style>
         :root {
-            --bg-cream: #f6efe4;
-            --card-cream: #fbf7f0;
-            --card-border: #e6dccb;
-            --sidebar-teal: #174c5c;
-            --sidebar-teal-dark: #103844;
-            --accent-amber: #f3b857;
-            --accent-amber-soft: #fde8bf;
-            --accent-teal: #246c7e;
-            --accent-coral: #e57a5a;
-            --text-dark: #1f2933;
-            --text-muted: #5c6b73;
-            --radius-xl: 24px;
-            --radius-lg: 18px;
-            --radius-md: 14px;
+            --glass-bg: rgba(255, 255, 255, 0.34);
+            --glass-bg-strong: rgba(255, 255, 255, 0.52);
+            --glass-bg-subtle: rgba(255, 255, 255, 0.22);
+            --glass-border: rgba(255, 255, 255, 0.72);
+            --glass-border-glow: rgba(167, 139, 250, 0.45);
+            --neon-purple: #8b5cf6;
+            --neon-purple-soft: rgba(139, 92, 246, 0.24);
+            --neon-cyan: #06b6d4;
+            --neon-cyan-soft: rgba(6, 182, 212, 0.22);
+            --neon-pink: #ec4899;
+            --text-primary: #0f172a;
+            --text-secondary: #334155;
+            --text-muted: #475569;
+            --radius-shell: 32px;
+            --radius-card: 22px;
             --radius-pill: 999px;
-            --shadow-soft: 0 12px 30px rgba(31, 41, 51, 0.06);
+            --glass-shadow:
+                0 16px 40px rgba(30, 27, 75, 0.12),
+                inset 0 1.5px 1px rgba(255, 255, 255, 0.85),
+                inset 0 -1.5px 2px rgba(139, 92, 246, 0.14);
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
             font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-            background-color: var(--bg-cream);
-            background-image:
-                radial-gradient(circle at 12% 6%, rgba(243, 184, 87, 0.24) 0%, transparent 38%),
-                radial-gradient(circle at 85% 8%, rgba(229, 122, 90, 0.16) 0%, transparent 42%),
-                radial-gradient(circle at 75% 95%, rgba(36, 108, 126, 0.14) 0%, transparent 45%);
-            color: var(--text-dark);
             min-height: 100vh;
             padding: 18px;
             display: flex;
             justify-content: center;
+            align-items: flex-start;
+            color: var(--text-primary);
+            background-color: #dbeafe;
+            background-image:
+                radial-gradient(circle at 12% 10%, rgba(165, 180, 252, 0.85) 0%, transparent 45%),
+                radial-gradient(circle at 88% 12%, rgba(103, 232, 249, 0.80) 0%, transparent 44%),
+                radial-gradient(circle at 80% 88%, rgba(216, 180, 254, 0.82) 0%, transparent 48%),
+                radial-gradient(circle at 20% 85%, rgba(153, 246, 228, 0.75) 0%, transparent 46%),
+                linear-gradient(135deg, #c7d2fe 0%, #e0f2fe 50%, #f3e8ff 100%);
+            background-attachment: fixed;
         }
 
-        /* ===== LOGIN OVERLAY ===== */
+        /* ===== LOGIN GLASS OVERLAY ===== */
         .login-overlay {
             position: fixed;
             inset: 0;
-            background: rgba(246, 239, 228, 0.88);
-            backdrop-filter: blur(14px);
+            background: rgba(203, 213, 225, 0.45);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
             z-index: 2000;
             display: flex;
             align-items: center;
@@ -65,37 +74,41 @@
 
         .login-card {
             width: 100%;
-            max-width: 390px;
-            background: var(--card-cream);
-            border: 1.5px solid var(--card-border);
-            border-radius: var(--radius-xl);
-            padding: 26px 24px;
-            box-shadow: var(--shadow-soft);
+            max-width: 395px;
+            background: var(--glass-bg-strong);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1.5px solid var(--glass-border);
+            border-radius: var(--radius-shell);
+            padding: 28px 24px;
+            box-shadow: var(--glass-shadow);
             text-align: center;
         }
 
         .login-logo {
-            width: 58px;
-            height: 58px;
-            margin: 0 auto 12px;
-            border-radius: 16px;
-            background: var(--sidebar-teal);
-            border: 2px solid var(--accent-amber);
+            width: 62px;
+            height: 62px;
+            margin: 0 auto 14px;
+            border-radius: 20px;
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.85), rgba(6, 182, 212, 0.85));
+            border: 1.5px solid rgba(255, 255, 255, 0.9);
             display: flex;
             align-items: center;
             justify-content: center;
+            box-shadow: 0 0 22px rgba(139, 92, 246, 0.45);
         }
 
-        .login-card h2 { font-size: 19px; font-weight: 800; color: var(--text-dark); }
-        .login-card p { font-size: 12px; color: var(--text-muted); margin: 4px 0 18px; }
+        .login-card h2 { font-size: 20px; font-weight: 800; color: var(--text-primary); }
+        .login-card p { font-size: 12px; font-weight: 600; color: var(--text-muted); margin: 5px 0 18px; }
 
         .login-tabs {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 6px;
-            background: #ede4d5;
+            background: rgba(255, 255, 255, 0.35);
+            border: 1px solid var(--glass-border);
             padding: 4px;
-            border-radius: 12px;
+            border-radius: var(--radius-pill);
             margin-bottom: 14px;
         }
 
@@ -103,53 +116,62 @@
             border: none;
             background: transparent;
             padding: 8px;
-            border-radius: 9px;
+            border-radius: var(--radius-pill);
             font-family: inherit;
             font-size: 12px;
             font-weight: 700;
-            color: var(--text-muted);
+            color: var(--text-secondary);
             cursor: pointer;
+            transition: 0.2s;
         }
         .login-tab.active {
-            background: var(--sidebar-teal);
+            background: linear-gradient(135deg, #8b5cf6, #6366f1);
             color: #ffffff;
+            box-shadow: 0 0 16px rgba(139, 92, 246, 0.45);
         }
 
         .field-box { text-align: left; margin-bottom: 12px; }
-        .field-box label { display: block; font-size: 11.5px; font-weight: 700; color: var(--text-muted); margin-bottom: 4px; }
+        .field-box label { display: block; font-size: 11.5px; font-weight: 700; color: var(--text-secondary); margin-bottom: 4px; }
         .field-input {
             width: 100%;
-            padding: 10px 13px;
-            border-radius: 12px;
-            border: 1px solid var(--card-border);
-            background: #ffffff;
+            padding: 10px 14px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            background: rgba(255, 255, 255, 0.55);
+            backdrop-filter: blur(12px);
             font-family: inherit;
             font-size: 13px;
-            color: var(--text-dark);
+            font-weight: 600;
+            color: var(--text-primary);
             outline: none;
+        }
+        .field-input:focus {
+            border-color: var(--neon-purple);
+            box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.2);
         }
 
         .btn-submit {
             width: 100%;
             padding: 11px 14px;
-            border: none;
-            border-radius: 12px;
-            background: var(--sidebar-teal);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            border-radius: 15px;
+            background: linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%);
             color: #ffffff;
             font-family: inherit;
             font-size: 13px;
             font-weight: 800;
             cursor: pointer;
             margin-top: 4px;
+            box-shadow: 0 8px 22px rgba(99, 102, 241, 0.35);
         }
 
         .btn-bio {
             width: 100%;
             padding: 13px 14px;
-            border: 1.5px dashed var(--accent-teal);
-            border-radius: 14px;
-            background: #e9f3f5;
-            color: var(--sidebar-teal);
+            border: 1.5px dashed var(--neon-cyan);
+            border-radius: 16px;
+            background: rgba(6, 182, 212, 0.16);
+            color: #0e7490;
             font-family: inherit;
             font-size: 13px;
             font-weight: 800;
@@ -160,78 +182,81 @@
             gap: 8px;
         }
 
-        /* ===== SHELL UTAMA SESUAI TATA LETAK FOTO ===== */
-        .dashboard-shell {
+        /* ===== MAIN GLASSMORPHISM FRAME ===== */
+        .glass-shell {
             width: 100%;
-            max-width: 1220px;
-            background: rgba(251, 247, 240, 0.92);
-            border: 1.5px solid var(--card-border);
-            border-radius: var(--radius-xl);
-            box-shadow: var(--shadow-soft);
+            max-width: 1240px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(26px) saturate(145%);
+            -webkit-backdrop-filter: blur(26px) saturate(145%);
+            border: 2px solid var(--glass-border);
+            border-radius: var(--radius-shell);
+            padding: 22px;
+            box-shadow:
+                0 24px 60px rgba(30, 27, 75, 0.16),
+                inset 0 2px 2px rgba(255, 255, 255, 0.9),
+                inset 0 -2px 4px rgba(139, 92, 246, 0.18);
             display: grid;
-            grid-template-columns: 215px 1fr;
-            overflow: hidden;
+            grid-template-columns: 220px 1fr;
+            gap: 18px;
         }
 
-        /* LEFT SIDEBAR (Teal Panel seperti di gambar) */
-        .left-sidebar {
-            background: linear-gradient(180deg, var(--sidebar-teal) 0%, var(--sidebar-teal-dark) 100%);
-            color: #ffffff;
-            padding: 20px 14px;
+        /* GLASS SIDEBAR */
+        .glass-sidebar {
+            background: var(--glass-bg-subtle);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1.5px solid var(--glass-border);
+            border-radius: 26px;
+            padding: 18px 14px;
+            box-shadow: var(--glass-shadow);
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            gap: 20px;
+            gap: 18px;
         }
 
-        .sidebar-brand {
+        .brand-box {
             display: flex;
             flex-direction: column;
             align-items: center;
             text-align: center;
             gap: 8px;
-            padding-bottom: 12px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+            padding-bottom: 14px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.55);
         }
 
-        .sidebar-logo {
-            width: 52px;
-            height: 52px;
-            border-radius: 15px;
-            background: rgba(255, 255, 255, 0.12);
-            border: 2px solid var(--accent-amber);
+        .brand-orb {
+            width: 54px;
+            height: 54px;
+            border-radius: 18px;
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.85), rgba(6, 182, 212, 0.85));
+            border: 1.5px solid #ffffff;
             display: flex;
             align-items: center;
             justify-content: center;
+            box-shadow: 0 0 20px rgba(139, 92, 246, 0.4);
         }
 
-        .sidebar-brand-name {
-            font-size: 14px;
-            font-weight: 800;
-            letter-spacing: -0.2px;
-            color: #ffffff;
-        }
+        .brand-title { font-size: 15px; font-weight: 800; color: var(--text-primary); }
 
-        .sidebar-role-chip {
+        .role-pill {
             font-size: 10.5px;
             font-weight: 700;
-            padding: 3px 10px;
+            padding: 3px 11px;
             border-radius: var(--radius-pill);
-            background: rgba(243, 184, 87, 0.22);
-            color: #fde68a;
+            background: rgba(255, 255, 255, 0.55);
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            color: #4c1d95;
         }
 
-        .nav-stack {
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-        }
+        .nav-list { display: flex; flex-direction: column; gap: 7px; }
 
-        .nav-item-btn {
+        .nav-pill-btn {
             width: 100%;
-            border: none;
-            background: transparent;
-            color: rgba(255, 255, 255, 0.84);
+            border: 1px solid transparent;
+            background: rgba(255, 255, 255, 0.25);
+            color: var(--text-secondary);
             padding: 10px 14px;
             border-radius: var(--radius-pill);
             font-family: inherit;
@@ -242,73 +267,73 @@
             display: flex;
             align-items: center;
             gap: 9px;
-            transition: all 0.18s ease;
+            transition: all 0.2s ease;
         }
 
-        .nav-item-btn:hover {
-            background: rgba(255, 255, 255, 0.10);
+        .nav-pill-btn:hover {
+            background: rgba(255, 255, 255, 0.5);
+            border-color: rgba(255, 255, 255, 0.8);
+            color: var(--text-primary);
+        }
+
+        .nav-pill-btn.active {
+            background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
             color: #ffffff;
+            border-color: rgba(255, 255, 255, 0.85);
+            box-shadow: 0 0 18px rgba(139, 92, 246, 0.55), inset 0 1px 1px rgba(255, 255, 255, 0.7);
         }
 
-        .nav-item-btn.active {
-            background: var(--accent-amber);
-            color: var(--text-dark);
-            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.16);
-        }
-
-        .sidebar-tagline {
+        .sidebar-note {
             text-align: center;
-            font-size: 11.5px;
-            font-style: italic;
-            color: rgba(255, 255, 255, 0.78);
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-muted);
             line-height: 1.45;
-            padding-top: 10px;
-            border-top: 1px solid rgba(255, 255, 255, 0.12);
+            padding-top: 12px;
+            border-top: 1px solid rgba(255, 255, 255, 0.55);
         }
 
-        /* MAIN RIGHT CONTENT AREA */
-        .main-content {
-            padding: 20px 22px 24px;
+        /* ===== RIGHT MAIN COLUMN ===== */
+        .glass-main {
             display: flex;
             flex-direction: column;
-            gap: 16px;
+            gap: 15px;
         }
 
-        /* TOP HEADER ROW */
-        .top-header-row {
+        .top-bar {
             display: flex;
             align-items: flex-start;
             justify-content: space-between;
-            gap: 16px;
+            gap: 14px;
             flex-wrap: wrap;
         }
 
-        .title-block h1 {
+        .hero-title h1 {
             font-size: 28px;
             font-weight: 800;
             letter-spacing: -0.6px;
-            line-height: 1.05;
-            color: var(--text-dark);
+            line-height: 1.08;
+            color: var(--text-primary);
         }
 
-        .title-block .subtitle {
-            margin-top: 6px;
+        .hero-title .sub {
+            margin-top: 5px;
             font-size: 12px;
             font-weight: 600;
             color: var(--text-muted);
         }
 
-        .right-controls {
+        .top-actions-col {
             display: flex;
             flex-direction: column;
             align-items: flex-end;
             gap: 8px;
-            min-width: 260px;
             flex: 1;
-            max-width: 390px;
+            min-width: 270px;
+            max-width: 470px;
         }
 
-        .top-pill-row {
+        .pill-btn-group {
             display: flex;
             align-items: center;
             justify-content: flex-end;
@@ -317,12 +342,13 @@
             width: 100%;
         }
 
-        .pill-control {
-            border: 1px solid var(--card-border);
-            background: #ffffff;
-            color: var(--text-dark);
+        .glass-pill-btn {
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            background: rgba(255, 255, 255, 0.45);
+            backdrop-filter: blur(12px);
+            color: var(--text-primary);
             border-radius: var(--radius-pill);
-            padding: 7px 13px;
+            padding: 7px 14px;
             font-family: inherit;
             font-size: 11.5px;
             font-weight: 700;
@@ -330,112 +356,161 @@
             display: inline-flex;
             align-items: center;
             gap: 5px;
+            transition: 0.18s;
         }
+        .glass-pill-btn:hover { background: rgba(255, 255, 255, 0.72); }
 
-        .pill-control.primary {
-            background: var(--sidebar-teal);
+        .glass-pill-btn.cyan-glow {
+            background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);
             color: #ffffff;
-            border-color: var(--sidebar-teal);
+            box-shadow: 0 0 18px rgba(6, 182, 212, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.75);
         }
 
-        .pill-control.danger {
-            background: #fee2e2;
-            color: #b91c1c;
-            border-color: #fecaca;
+        .glass-pill-btn.purple-glow {
+            background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);
+            color: #ffffff;
+            box-shadow: 0 0 18px rgba(139, 92, 246, 0.48), inset 0 1px 1px rgba(255, 255, 255, 0.75);
         }
 
-        .search-pill-input {
+        .glass-pill-btn.rose-soft {
+            background: rgba(244, 63, 94, 0.18);
+            color: #9f1239;
+            border-color: rgba(251, 113, 133, 0.65);
+        }
+
+        .glass-search {
             width: 100%;
             display: flex;
             align-items: center;
             gap: 8px;
-            background: #ffffff;
-            border: 1px solid var(--card-border);
+            background: rgba(255, 255, 255, 0.48);
+            backdrop-filter: blur(14px);
+            border: 1.5px solid rgba(255, 255, 255, 0.85);
             border-radius: var(--radius-pill);
-            padding: 8px 15px;
+            padding: 8px 16px;
         }
 
-        .search-pill-input input {
+        .glass-search input {
             width: 100%;
             border: none;
             background: transparent;
             outline: none;
             font-family: inherit;
             font-size: 12.5px;
-            color: var(--text-dark);
+            font-weight: 600;
+            color: var(--text-primary);
         }
 
-        /* ROW 1: 4 KPI CARDS DENGAN GRADIENT BANNER ATAS SEPERTI GAMBAR */
-        .kpi-4-grid {
+        /* PERIOD FILTER GLASS BAR */
+        .glass-period-bar {
+            background: var(--glass-bg);
+            backdrop-filter: blur(18px);
+            border: 1.5px solid var(--glass-border);
+            border-radius: var(--radius-card);
+            padding: 10px 15px;
+            box-shadow: var(--glass-shadow);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .period-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .period-txt {
+            font-size: 11.5px;
+            font-weight: 700;
+            color: var(--text-secondary);
+        }
+
+        .glass-date-input {
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            background: rgba(255, 255, 255, 0.55);
+            color: var(--text-primary);
+            border-radius: var(--radius-pill);
+            padding: 6px 12px;
+            font-family: inherit;
+            font-size: 11.5px;
+            font-weight: 700;
+            outline: none;
+            cursor: pointer;
+        }
+
+        /* 4 KPI GLASS CARDS */
+        .kpi-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
             gap: 14px;
         }
 
-        .kpi-box-card {
-            background: var(--card-cream);
-            border: 1.5px solid var(--card-border);
-            border-radius: var(--radius-lg);
+        .glass-kpi-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1.5px solid var(--glass-border);
+            border-radius: var(--radius-card);
             padding: 14px 15px 16px;
-            box-shadow: 0 6px 16px rgba(31, 41, 51, 0.04);
+            box-shadow: var(--glass-shadow);
+            transition: transform 0.2s ease;
         }
+        .glass-kpi-card:hover { transform: translateY(-2px); }
 
-        .kpi-top-banner {
-            height: 46px;
-            border-radius: 12px;
+        .kpi-glow-strip {
+            height: 44px;
+            border-radius: 14px;
             padding: 0 12px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            margin-bottom: 12px;
+            margin-bottom: 11px;
             font-size: 18px;
+            border: 1px solid rgba(255, 255, 255, 0.8);
         }
 
-        .banner-1 { background: linear-gradient(120deg, #b8c2e8 0%, #e4b5c6 55%, #f4c69a 100%); }
-        .banner-2 { background: linear-gradient(120deg, #a8c7d4 0%, #c8c5e2 55%, #ebb19a 100%); }
-        .banner-3 { background: linear-gradient(120deg, #9ec5be 0%, #c4d7c9 55%, #f1cf9b 100%); }
-        .banner-4 { background: linear-gradient(120deg, #c2b8df 0%, #e5b7b1 55%, #f5d19e 100%); }
+        .strip-violet { background: linear-gradient(125deg, rgba(167, 139, 250, 0.55), rgba(196, 181, 253, 0.35), rgba(255, 255, 255, 0.45)); }
+        .strip-cyan   { background: linear-gradient(125deg, rgba(34, 211, 238, 0.55), rgba(165, 243, 252, 0.35), rgba(255, 255, 255, 0.45)); }
+        .strip-teal   { background: linear-gradient(125deg, rgba(45, 212, 191, 0.55), rgba(153, 246, 228, 0.35), rgba(255, 255, 255, 0.45)); }
+        .strip-pink   { background: linear-gradient(125deg, rgba(244, 114, 182, 0.52), rgba(251, 207, 232, 0.35), rgba(255, 255, 255, 0.45)); }
 
-        .kpi-card-label {
-            font-size: 12.5px;
-            font-weight: 700;
-            color: var(--text-dark);
-            margin-bottom: 4px;
-        }
+        .kpi-title { font-size: 12px; font-weight: 700; color: var(--text-secondary); margin-bottom: 4px; }
 
-        .kpi-card-num {
+        .kpi-value {
             font-family: 'JetBrains Mono', monospace;
-            font-size: 20px;
+            font-size: 19px;
             font-weight: 700;
-            color: var(--text-dark);
+            color: var(--text-primary);
             margin-bottom: 4px;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
         }
 
-        .kpi-card-delta {
-            font-size: 11px;
-            font-weight: 700;
-            color: var(--accent-coral);
-        }
+        .kpi-meta { font-size: 11px; font-weight: 700; color: #5b21b6; }
 
-        /* ROW 2: 2 KOLOM SEJAJAR (KIRI RINGKASAN / STOK, KANAN AGENDA / LOG MUTASI) */
-        .mid-2-grid {
+        /* MID & BOTTOM GLASS PANELS */
+        .two-col-grid {
             display: grid;
             grid-template-columns: 1.05fr 0.95fr;
             gap: 14px;
         }
 
-        .panel-card {
-            background: var(--card-cream);
-            border: 1.5px solid var(--card-border);
-            border-radius: var(--radius-lg);
+        .glass-panel {
+            background: var(--glass-bg);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border: 1.5px solid var(--glass-border);
+            border-radius: var(--radius-card);
             padding: 16px 18px;
-            box-shadow: 0 6px 16px rgba(31, 41, 51, 0.04);
+            box-shadow: var(--glass-shadow);
         }
 
-        .panel-head {
+        .panel-top {
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -443,39 +518,34 @@
             margin-bottom: 12px;
         }
 
-        .panel-head h2 {
-            font-size: 14.5px;
-            font-weight: 800;
-            color: var(--text-dark);
-            display: flex;
-            align-items: center;
-            gap: 7px;
-        }
+        .panel-top h2 { font-size: 14.5px; font-weight: 800; color: var(--text-primary); }
 
-        .panel-link {
+        .link-pill {
             font-size: 11.5px;
             font-weight: 700;
-            color: var(--accent-teal);
-            background: none;
-            border: none;
+            color: #4c1d95;
+            background: rgba(255, 255, 255, 0.45);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            border-radius: var(--radius-pill);
+            padding: 4px 10px;
             cursor: pointer;
             font-family: inherit;
         }
 
-        .donut-layout {
+        .donut-box {
             display: grid;
-            grid-template-columns: 145px 1fr;
+            grid-template-columns: 142px 1fr;
             align-items: center;
             gap: 14px;
         }
 
-        .donut-canvas-wrap {
+        .donut-holder {
             position: relative;
-            width: 145px;
-            height: 145px;
+            width: 142px;
+            height: 142px;
         }
 
-        .donut-center-text {
+        .donut-center {
             position: absolute;
             inset: 0;
             display: flex;
@@ -486,179 +556,135 @@
             text-align: center;
         }
 
-        .donut-center-val {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 17px;
-            font-weight: 700;
-            color: var(--text-dark);
-        }
+        .donut-num { font-family: 'JetBrains Mono', monospace; font-size: 17px; font-weight: 700; color: var(--text-primary); }
+        .donut-sub { font-size: 10px; font-weight: 700; color: var(--text-muted); }
 
-        .donut-center-lbl {
-            font-size: 10px;
-            font-weight: 700;
-            color: var(--text-muted);
-        }
+        .legend-stack { display: flex; flex-direction: column; gap: 9px; font-size: 12px; }
+        .legend-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+        .legend-left { display: flex; align-items: center; gap: 7px; font-weight: 700; color: var(--text-primary); }
+        .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
 
-        .legend-rows {
-            display: flex;
-            flex-direction: column;
-            gap: 9px;
-            font-size: 12px;
-        }
+        .highlight-stack { display: flex; flex-direction: column; gap: 8px; }
 
-        .legend-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-        }
-
-        .legend-dot-lbl {
-            display: flex;
-            align-items: center;
-            gap: 7px;
-            font-weight: 600;
-            color: var(--text-dark);
-        }
-
-        .dot-circle {
-            width: 9px;
-            height: 9px;
-            border-radius: 50%;
-            display: inline-block;
-        }
-
-        .upcoming-list {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-
-        .upcoming-row {
+        .glass-row-card {
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 10px;
-            padding: 8px 10px;
-            border-radius: 12px;
-            background: #ffffff;
-            border: 1px solid #ece3d5;
+            padding: 8px 11px;
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.42);
+            border: 1px solid rgba(255, 255, 255, 0.8);
             cursor: pointer;
+            transition: 0.16s;
         }
+        .glass-row-card:hover { background: rgba(255, 255, 255, 0.65); }
 
-        .upcoming-thumb {
-            width: 44px;
-            height: 34px;
-            border-radius: 8px;
+        .row-badge-box {
+            width: 42px;
+            height: 32px;
+            border-radius: 10px;
             display: flex;
             align-items: center;
             justify-content: center;
             font-weight: 800;
             font-size: 11px;
             flex-shrink: 0;
+            border: 1px solid rgba(255, 255, 255, 0.85);
         }
 
-        /* ROW 3: 2 KOLOM SEJAJAR (KIRI GRAFIK TREN, KANAN TABEL DATA / PERINGKAT) */
-        .bot-2-grid {
-            display: grid;
-            grid-template-columns: 1.05fr 0.95fr;
-            gap: 14px;
-        }
+        .chart-box { position: relative; height: 192px; width: 100%; }
 
-        .chart-wrap {
-            position: relative;
-            height: 190px;
-            width: 100%;
-        }
-
-        .table-card-box {
+        .glass-table-wrap {
             overflow-x: auto;
-            border-radius: 12px;
-            border: 1px solid var(--card-border);
-            background: #ffffff;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.82);
+            background: rgba(255, 255, 255, 0.45);
+            backdrop-filter: blur(12px);
         }
 
-        table { width: 100%; border-collapse: collapse; min-width: 460px; }
+        table { width: 100%; border-collapse: collapse; min-width: 470px; }
         th {
-            background: #f3ece0;
-            color: var(--text-muted);
+            background: rgba(255, 255, 255, 0.62);
+            color: var(--text-secondary);
             font-size: 10.5px;
-            font-weight: 700;
+            font-weight: 800;
             text-transform: uppercase;
             padding: 9px 10px;
             text-align: left;
-            border-bottom: 1px solid var(--card-border);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.75);
             white-space: nowrap;
         }
         td {
             padding: 8px 10px;
             font-family: 'JetBrains Mono', monospace;
             font-size: 11px;
-            color: var(--text-dark);
-            border-bottom: 1px solid #f1eae0;
+            color: var(--text-primary);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.45);
         }
 
-        .badge-st {
-            padding: 2px 8px;
+        .status-chip {
+            padding: 2px 9px;
             border-radius: var(--radius-pill);
             font-family: 'Plus Jakarta Sans', sans-serif;
             font-size: 10px;
-            font-weight: 700;
+            font-weight: 800;
         }
-        .st-ok { background: #dcfce7; color: #166534; }
-        .st-warn { background: #fef3c7; color: #92400e; }
-        .st-bad { background: #fee2e2; color: #991b1b; }
+        .chip-ok   { background: rgba(16, 185, 129, 0.22); color: #065f46; border: 1px solid rgba(16, 185, 129, 0.45); }
+        .chip-warn { background: rgba(245, 158, 11, 0.24); color: #92400e; border: 1px solid rgba(245, 158, 11, 0.45); }
+        .chip-bad  { background: rgba(244, 63, 94, 0.22); color: #9f1239; border: 1px solid rgba(244, 63, 94, 0.45); }
 
-        /* BOTTOM FOOTER PILL SEPERTI DI GAMBAR */
-        .bottom-banner-pill {
-            margin-top: 2px;
-            background: #ffffff;
-            border: 1px solid var(--card-border);
+        .glass-footer-pill {
+            background: rgba(255, 255, 255, 0.42);
+            backdrop-filter: blur(16px);
+            border: 1.5px solid rgba(255, 255, 255, 0.85);
             border-radius: var(--radius-pill);
             padding: 9px 20px;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 12px;
-            font-size: 12px;
+            gap: 10px;
+            font-size: 11.5px;
             font-weight: 700;
-            color: var(--text-muted);
+            color: var(--text-secondary);
         }
 
-        /* MODAL AKUN MASTER ADMIN */
-        .modal-bg {
+        /* MODAL */
+        .modal-backdrop {
             position: fixed;
             inset: 0;
-            background: rgba(16, 56, 68, 0.45);
-            backdrop-filter: blur(6px);
+            background: rgba(15, 23, 42, 0.35);
+            backdrop-filter: blur(10px);
             z-index: 3000;
             display: none;
             align-items: center;
             justify-content: center;
             padding: 16px;
         }
-        .modal-bg.open { display: flex; }
+        .modal-backdrop.open { display: flex; }
 
-        .modal-panel {
+        .glass-modal {
             width: 100%;
             max-width: 490px;
-            background: var(--card-cream);
-            border: 1.5px solid var(--card-border);
-            border-radius: var(--radius-xl);
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(26px);
+            border: 1.5px solid #ffffff;
+            border-radius: 26px;
             padding: 22px;
             max-height: 88vh;
             overflow-y: auto;
+            box-shadow: var(--glass-shadow);
         }
 
-        .acc-row {
+        .acc-item {
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 8px;
             padding: 10px 12px;
-            background: #ffffff;
-            border: 1px solid var(--card-border);
-            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.55);
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            border-radius: 14px;
             margin-bottom: 8px;
             font-size: 12px;
         }
@@ -669,10 +695,12 @@
             position: fixed;
             bottom: 18px;
             right: 18px;
-            background: var(--sidebar-teal);
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
             color: #ffffff;
-            padding: 10px 15px;
-            border-radius: 12px;
+            padding: 10px 16px;
+            border-radius: 14px;
             font-size: 12px;
             font-weight: 700;
             opacity: 0;
@@ -684,32 +712,21 @@
         .toast.show { opacity: 1; transform: translateY(0); }
 
         @media (max-width: 1024px) {
-            .dashboard-shell { grid-template-columns: 1fr; }
-            .left-sidebar {
-                flex-direction: row;
-                align-items: center;
-                flex-wrap: wrap;
-                padding: 12px 16px;
-            }
-            .sidebar-brand {
-                flex-direction: row;
-                border-bottom: none;
-                padding-bottom: 0;
-                text-align: left;
-            }
-            .nav-stack { flex-direction: row; flex-wrap: wrap; }
-            .nav-item-btn { width: auto; padding: 8px 12px; font-size: 11.5px; }
-            .sidebar-tagline { display: none; }
-            .kpi-4-grid { grid-template-columns: repeat(2, 1fr); }
-            .mid-2-grid, .bot-2-grid { grid-template-columns: 1fr; }
+            .glass-shell { grid-template-columns: 1fr; padding: 14px; border-radius: 24px; }
+            .glass-sidebar { flex-direction: row; align-items: center; flex-wrap: wrap; padding: 12px 14px; border-radius: 20px; }
+            .brand-box { flex-direction: row; border-bottom: none; padding-bottom: 0; text-align: left; }
+            .nav-list { flex-direction: row; flex-wrap: wrap; }
+            .nav-pill-btn { width: auto; padding: 8px 12px; font-size: 11.5px; }
+            .sidebar-note { display: none; }
+            .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+            .two-col-grid { grid-template-columns: 1fr; }
         }
 
         @media (max-width: 600px) {
             body { padding: 8px; }
-            .main-content { padding: 14px; }
-            .title-block h1 { font-size: 22px; }
-            .kpi-4-grid { grid-template-columns: 1fr; }
-            .donut-layout { grid-template-columns: 1fr; justify-items: center; }
+            .hero-title h1 { font-size: 22px; }
+            .kpi-grid { grid-template-columns: 1fr; }
+            .donut-box { grid-template-columns: 1fr; justify-items: center; }
         }
     </style>
 </head>
@@ -720,16 +737,16 @@
         <div class="login-card">
             <div class="login-logo">
                 <svg width="30" height="30" viewBox="0 0 64 64" fill="none">
-                    <path d="M32 6C32 6 14 26 14 39C14 48.9411 22.0589 57 32 57C41.9411 57 50 48.9411 50 39C50 26 32 6 32 6Z" fill="#38BDF8" fill-opacity="0.25" stroke="#F3B857" stroke-width="3"/>
-                    <text x="32" y="43" text-anchor="middle" fill="#F3B857" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="18">JW</text>
+                    <path d="M32 6C32 6 14 26 14 39C14 48.9411 22.0589 57 32 57C41.9411 57 50 48.9411 50 39C50 26 32 6 32 6Z" fill="#FFFFFF" fill-opacity="0.25" stroke="#FFFFFF" stroke-width="3"/>
+                    <text x="32" y="43" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="18">JW</text>
                 </svg>
             </div>
-            <h2>Jaya Warna</h2>
-            <p>Masuk ke Dashboard Monitoring &amp; Hak Akses</p>
+            <h2>Toko Cat Jaya Warna</h2>
+            <p>Glassmorphism Monitor &amp; Role Access</p>
 
             <div class="login-tabs">
-                <button class="login-tab active" id="tabPass" onclick="switchLoginTab('PASS')">🔑 Username &amp; Sandi</button>
-                <button class="login-tab" id="tabBio" onclick="switchLoginTab('BIO')">👆 Sidik Jari HP</button>
+                <button class="login-tab active" id="tabPass" onclick="switchLoginTab('PASS')">🔑 Sandi</button>
+                <button class="login-tab" id="tabBio" onclick="switchLoginTab('BIO')">👆 Sidik Jari</button>
             </div>
 
             <div id="boxPassLogin">
@@ -741,172 +758,187 @@
                     <label>Password</label>
                     <input type="password" id="inputPass" class="field-input" placeholder="••••••">
                 </div>
-                <button class="btn-submit" onclick="loginWithPassword()">Masuk</button>
+                <button class="btn-submit" onclick="loginWithPassword()">Masuk Dashboard</button>
             </div>
 
             <div id="boxBioLogin" style="display:none;">
                 <div class="field-box">
-                    <label>Pilih Akun di Perangkat Ini</label>
+                    <label>Akun Terdaftar di HP</label>
                     <select id="bioUserSelect" class="field-input"></select>
                 </div>
                 <button class="btn-bio" onclick="loginWithBiometric()">
-                    <span>👆</span> Scan Sidik Jari Perangkat
+                    <span>👆</span> Scan Sidik Jari HP
                 </button>
             </div>
         </div>
     </div>
 
-    <!-- ===== DASHBOARD UTAMA ===== -->
-    <div class="dashboard-shell" id="dashboardShell" style="display:none;">
+    <!-- ===== DASHBOARD GLASSMORPHISM ===== -->
+    <div class="glass-shell" id="dashboardShell" style="display:none;">
 
-        <!-- SIDEBAR KIRI -->
-        <aside class="left-sidebar">
+        <!-- GLASS SIDEBAR -->
+        <aside class="glass-sidebar">
             <div>
-                <div class="sidebar-brand">
-                    <div class="sidebar-logo">
+                <div class="brand-box">
+                    <div class="brand-orb">
                         <svg width="28" height="28" viewBox="0 0 64 64" fill="none">
-                            <path d="M32 6C32 6 14 26 14 39C14 48.9411 22.0589 57 32 57C41.9411 57 50 48.9411 50 39C50 26 32 6 32 6Z" fill="#38BDF8" fill-opacity="0.25" stroke="#F3B857" stroke-width="3"/>
-                            <text x="32" y="43" text-anchor="middle" fill="#F3B857" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="18">JW</text>
+                            <path d="M32 6C32 6 14 26 14 39C14 48.9411 22.0589 57 32 57C41.9411 57 50 48.9411 50 39C50 26 32 6 32 6Z" fill="#FFFFFF" fill-opacity="0.25" stroke="#FFFFFF" stroke-width="3"/>
+                            <text x="32" y="43" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="18">JW</text>
                         </svg>
                     </div>
                     <div>
-                        <div class="sidebar-brand-name">Jaya Warna</div>
-                        <span class="sidebar-role-chip" id="sidebarRoleLabel">Role</span>
+                        <div class="brand-title">Jaya Warna</div>
+                        <span class="role-pill" id="sidebarRoleLabel">Role</span>
                     </div>
                 </div>
 
-                <nav class="nav-stack" id="sidebarNav" style="margin-top:14px;">
-                    <button class="nav-item-btn active owner-only" data-view="PENJUALAN" onclick="switchNav('PENJUALAN')">🏠 Penjualan</button>
-                    <button class="nav-item-btn" data-view="STOK_CAT" onclick="switchNav('STOK_CAT')">🎨 Stok Cat</button>
-                    <button class="nav-item-btn" data-view="STOK_NON_CAT" onclick="switchNav('STOK_NON_CAT')">🧰 Non Cat</button>
-                    <button class="nav-item-btn" data-view="STOK_TINTA" onclick="switchNav('STOK_TINTA')">🧪 Stok Tinta</button>
-                    <button class="nav-item-btn" data-view="LOG_TINTA" onclick="switchNav('LOG_TINTA')">🔄 Mutasi Tinta</button>
-                    <button class="nav-item-btn master-only" id="navManageBtn" onclick="openAccModal()">⚙️ Kelola Akun</button>
+                <nav class="nav-list" id="sidebarNav" style="margin-top:14px;">
+                    <button class="nav-pill-btn active owner-only" data-view="PENJUALAN" onclick="switchNav('PENJUALAN')">🧾 Penjualan</button>
+                    <button class="nav-pill-btn" data-view="STOK_CAT" onclick="switchNav('STOK_CAT')">🎨 Stok Cat</button>
+                    <button class="nav-pill-btn" data-view="STOK_NON_CAT" onclick="switchNav('STOK_NON_CAT')">🧰 Non Cat</button>
+                    <button class="nav-pill-btn" data-view="STOK_TINTA" onclick="switchNav('STOK_TINTA')">🧪 Stok Tinta</button>
+                    <button class="nav-pill-btn" data-view="LOG_TINTA" onclick="switchNav('LOG_TINTA')">🔄 Mutasi Tinta</button>
+                    <button class="nav-pill-btn master-only" id="navManageBtn" onclick="openAccModal()">⚙️ Kelola Akun</button>
                 </nav>
             </div>
 
-            <div class="sidebar-tagline">
-                Toko Cat Jaya Warna<br>Pantau stok &amp; laporan.
+            <div class="sidebar-note">
+                Toko Cat Jaya Warna<br>Glass UI • Live Sheets
             </div>
         </aside>
 
-        <!-- AREA KONTEN KANAN -->
-        <main class="main-content">
+        <!-- MAIN GLASS CONTENT -->
+        <main class="glass-main">
 
-            <!-- HEADER ATAS -->
-            <div class="top-header-row">
-                <div class="title-block">
+            <!-- HEADER -->
+            <div class="top-bar">
+                <div class="hero-title">
                     <h1>Jaya Warna<br>Monitor</h1>
-                    <div class="subtitle" id="syncStatusSub">Live Google Sheets • YUDA e-POS</div>
+                    <div class="sub" id="syncStatusSub">Live Google Sheets • YUDA e-POS</div>
                 </div>
 
-                <div class="right-controls">
-                    <div class="top-pill-row">
-                        <button class="pill-control" onclick="syncData(true)">🔄 Sync</button>
-                        <button class="pill-control primary" onclick="downloadPDF()">📄 Cetak PDF</button>
-                        <button class="pill-control danger" onclick="logoutUser()">Keluar</button>
+                <div class="top-actions-col">
+                    <div class="pill-btn-group">
+                        <button class="glass-pill-btn purple-glow" onclick="syncData(true)">🔄 Sync</button>
+                        <button class="glass-pill-btn cyan-glow" onclick="downloadPDF()">📄 Cetak PDF</button>
+                        <button class="glass-pill-btn rose-soft" onclick="logoutUser()">Keluar</button>
                     </div>
-                    <div class="search-pill-input">
+                    <div class="glass-search">
                         <span>🔍</span>
-                        <input type="text" id="searchBox" placeholder="Cari nota, nama cat, tinta..." oninput="renderDetailTable()">
+                        <input type="text" id="searchBox" placeholder="Cari nota, cat, tinta, barang..." oninput="applyAllFilters()">
                     </div>
                 </div>
             </div>
 
-            <!-- BARIS 1: 4 KARTU METRIK ATAS -->
-            <section class="kpi-4-grid">
-                <div class="kpi-box-card owner-only">
-                    <div class="kpi-top-banner banner-1">💰</div>
-                    <div class="kpi-card-label">Total Omset</div>
-                    <div class="kpi-card-num" id="mOmset">Rp 0</div>
-                    <div class="kpi-card-delta" id="mOmsetSub">0 Nota</div>
+            <!-- FILTER PERIODE BULAN & TANGGAL -->
+            <section class="glass-period-bar">
+                <div class="period-controls">
+                    <span class="period-txt">📅 Periode:</span>
+                    <select id="monthPresetSelect" class="glass-date-input" onchange="onMonthPresetChange()">
+                        <option value="ALL">Semua Periode</option>
+                    </select>
+                    <input type="date" id="startDateInput" class="glass-date-input" onchange="onCustomDateChange()" title="Tanggal Mulai">
+                    <span class="period-txt">s/d</span>
+                    <input type="date" id="endDateInput" class="glass-date-input" onchange="onCustomDateChange()" title="Tanggal Selesai">
+                    <button class="glass-pill-btn" onclick="resetPeriodFilter()">Reset</button>
+                </div>
+                <span class="period-txt" id="activePeriodBadge">Periode: Semua Tanggal</span>
+            </section>
+
+            <!-- 4 KPI GLASS CARDS -->
+            <section class="kpi-grid">
+                <div class="glass-kpi-card owner-only">
+                    <div class="kpi-glow-strip strip-violet">💰</div>
+                    <div class="kpi-title">Total Omset</div>
+                    <div class="kpi-value" id="mOmset">Rp 0</div>
+                    <div class="kpi-meta" id="mOmsetSub">0 Nota</div>
                 </div>
 
-                <div class="kpi-box-card">
-                    <div class="kpi-top-banner banner-2">🎨</div>
-                    <div class="kpi-card-label">Total Stok Cat</div>
-                    <div class="kpi-card-num" id="mStokCat">0 Unit</div>
-                    <div class="kpi-card-delta" id="mStokCatSub">0 Varian</div>
+                <div class="glass-kpi-card">
+                    <div class="kpi-glow-strip strip-cyan">🎨</div>
+                    <div class="kpi-title">Total Stok Cat</div>
+                    <div class="kpi-value" id="mStokCat">0 Unit</div>
+                    <div class="kpi-meta" id="mStokCatSub">0 Varian</div>
                 </div>
 
-                <div class="kpi-box-card">
-                    <div class="kpi-top-banner banner-3">🧰</div>
-                    <div class="kpi-card-label">Stok Non Cat</div>
-                    <div class="kpi-card-num" id="mStokNon">0 Unit</div>
-                    <div class="kpi-card-delta" id="mStokNonSub">0 Barang</div>
+                <div class="glass-kpi-card">
+                    <div class="kpi-glow-strip strip-teal">🧰</div>
+                    <div class="kpi-title">Stok Non Cat</div>
+                    <div class="kpi-value" id="mStokNon">0 Unit</div>
+                    <div class="kpi-meta" id="mStokNonSub">0 Barang</div>
                 </div>
 
-                <div class="kpi-box-card">
-                    <div class="kpi-top-banner banner-4">🧪</div>
-                    <div class="kpi-card-label">Stok Tinta</div>
-                    <div class="kpi-card-num" id="mStokTinta">0 Kaleng</div>
-                    <div class="kpi-card-delta" id="mStokTintaSub">Live</div>
+                <div class="glass-kpi-card">
+                    <div class="kpi-glow-strip strip-pink">🧪</div>
+                    <div class="kpi-title">Stok Tinta</div>
+                    <div class="kpi-value" id="mStokTinta">0 Kaleng</div>
+                    <div class="kpi-meta" id="mStokTintaSub">Live</div>
                 </div>
             </section>
 
-            <!-- BARIS 2: 2 KOLOM SEJAJAR (RINGKASAN STOK + MUTASI / NOTA TERBARU) -->
-            <section class="mid-2-grid">
-                <div class="panel-card">
-                    <div class="panel-head">
+            <!-- BARIS 2: DONUT GLASS + NOTA / STOK HIGHLIGHT -->
+            <section class="two-col-grid">
+                <div class="glass-panel">
+                    <div class="panel-top">
                         <h2>🍩 Ringkasan Stok</h2>
-                        <button class="panel-link" onclick="switchNav('STOK_CAT')">Lihat Stok →</button>
+                        <button class="link-pill" onclick="switchNav('STOK_CAT')">Lihat Stok →</button>
                     </div>
-                    <div class="donut-layout">
-                        <div class="donut-canvas-wrap">
+                    <div class="donut-box">
+                        <div class="donut-holder">
                             <canvas id="stockDonutChart"></canvas>
-                            <div class="donut-center-text">
-                                <span class="donut-center-val" id="donutTotalVal">0</span>
-                                <span class="donut-center-lbl">Total Unit</span>
+                            <div class="donut-center">
+                                <span class="donut-num" id="donutTotalVal">0</span>
+                                <span class="donut-sub">Total Unit</span>
                             </div>
                         </div>
-                        <div class="legend-rows">
-                            <div class="legend-row">
-                                <span class="legend-dot-lbl"><i class="dot-circle" style="background:#246c7e;"></i>Stok Aman</span>
+                        <div class="legend-stack">
+                            <div class="legend-item">
+                                <span class="legend-left"><i class="dot" style="background:#06b6d4;"></i>Stok Aman</span>
                                 <strong id="legAman">0</strong>
                             </div>
-                            <div class="legend-row">
-                                <span class="legend-dot-lbl"><i class="dot-circle" style="background:#f3b857;"></i>Stok Menipis</span>
+                            <div class="legend-item">
+                                <span class="legend-left"><i class="dot" style="background:#f59e0b;"></i>Menipis</span>
                                 <strong id="legWarn">0</strong>
                             </div>
-                            <div class="legend-row">
-                                <span class="legend-dot-lbl"><i class="dot-circle" style="background:#e57a5a;"></i>Stok Habis</span>
+                            <div class="legend-item">
+                                <span class="legend-left"><i class="dot" style="background:#f43f5e;"></i>Habis</span>
                                 <strong id="legBad">0</strong>
                             </div>
-                            <div class="legend-row owner-only">
-                                <span class="legend-dot-lbl"><i class="dot-circle" style="background:#6d5dfc;"></i>Nilai Modal</span>
+                            <div class="legend-item owner-only">
+                                <span class="legend-left"><i class="dot" style="background:#8b5cf6;"></i>Nilai Modal</span>
                                 <strong id="legModal">Rp 0</strong>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <div class="panel-card">
-                    <div class="panel-head">
+                <div class="glass-panel">
+                    <div class="panel-top">
                         <h2 id="rightMidTitle">🧾 Nota Terbaru</h2>
-                        <button class="panel-link" onclick="switchNav('LOG_TINTA')">Mutasi →</button>
+                        <button class="link-pill" onclick="switchNav('LOG_TINTA')">Mutasi →</button>
                     </div>
-                    <div class="upcoming-list" id="recentHighlightList"></div>
+                    <div class="highlight-stack" id="recentHighlightList"></div>
                 </div>
             </section>
 
-            <!-- BARIS 3: 2 KOLOM SEJAJAR (GRAFIK TREN + TABEL DATA) -->
-            <section class="bot-2-grid">
-                <div class="panel-card owner-only" id="leftBotChartCard">
-                    <div class="panel-head">
+            <!-- BARIS 3: GRAFIK TREN + TABEL DATA -->
+            <section class="two-col-grid" id="bot2Grid">
+                <div class="glass-panel owner-only" id="leftBotChartCard">
+                    <div class="panel-top">
                         <h2>📈 Tren Omset Harian</h2>
-                        <span style="font-size:11px; color:var(--text-muted); font-weight:700;">Spreadsheet</span>
+                        <span style="font-size:11px; color:var(--text-muted); font-weight:700;">Periode Aktif</span>
                     </div>
-                    <div class="chart-wrap">
+                    <div class="chart-box">
                         <canvas id="trendLineChart"></canvas>
                     </div>
                 </div>
 
-                <div class="panel-card" id="rightBotTableCard">
-                    <div class="panel-head">
+                <div class="glass-panel" id="rightBotTableCard">
+                    <div class="panel-top">
                         <h2 id="tableSectionTitle">Data Tabel</h2>
                         <span id="tableRowBadge" style="font-size:11px; color:var(--text-muted); font-weight:700;">0 baris</span>
                     </div>
-                    <div class="table-card-box">
+                    <div class="glass-table-wrap">
                         <table>
                             <thead id="detailThead"></thead>
                             <tbody id="detailTbody"></tbody>
@@ -915,29 +947,28 @@
                 </div>
             </section>
 
-            <!-- FOOTER PILL BAWAH -->
-            <div class="bottom-banner-pill">
-                <span>🎨</span>
+            <!-- FOOTER GLASS PILL -->
+            <div class="glass-footer-pill">
+                <span>✨</span>
                 <span>Toko Cat Jaya Warna • Terhubung Langsung ke Google Sheets</span>
-                <span>•</span>
             </div>
 
         </main>
     </div>
 
-    <!-- MODAL KELOLA AKUN & SIDIK JARI -->
-    <div class="modal-bg" id="accModal">
-        <div class="modal-panel">
-            <div class="panel-head" style="border-bottom:1px solid var(--card-border); padding-bottom:10px;">
+    <!-- MODAL KELOLA AKUN -->
+    <div class="modal-backdrop" id="accModal">
+        <div class="glass-modal">
+            <div class="panel-top" style="border-bottom:1px solid rgba(255,255,255,0.7); padding-bottom:10px;">
                 <h2>⚙️ Kelola Akun &amp; Sidik Jari</h2>
-                <button class="pill-control" onclick="closeAccModal()">✕ Tutup</button>
+                <button class="glass-pill-btn" onclick="closeAccModal()">✕ Tutup</button>
             </div>
 
-            <div style="background:#ffffff; border:1px solid var(--card-border); border-radius:14px; padding:12px; margin-bottom:14px;">
+            <div style="background:rgba(255,255,255,0.45); border:1px solid rgba(255,255,255,0.85); border-radius:16px; padding:12px; margin-bottom:14px;">
                 <div style="font-size:12px; font-weight:800; margin-bottom:8px;">➕ Buat Akun Baru</div>
                 <div class="field-box">
                     <label>Username</label>
-                    <input type="text" id="newUname" class="field-input" placeholder="contoh: staf1 atau owner1">
+                    <input type="text" id="newUname" class="field-input" placeholder="contoh: staf1 atau pemilik1">
                 </div>
                 <div class="field-box">
                     <label>Password</label>
@@ -962,8 +993,8 @@
 
     <script>
         const WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbx7kqJj1ZzNIBqziJRmfJeRZZPDowA9NnsC3I-vg9cLUu-gEgk42OE8oNqCeHLAl-aK/exec';
-        const KEY_USERS = 'jw_ui_ref_users_v1';
-        const KEY_SESSION = 'jw_ui_ref_session_v1';
+        const KEY_USERS = 'jw_glass_ui_users_v1';
+        const KEY_SESSION = 'jw_glass_ui_session_v1';
 
         const MASTER_DEFAULT = [
             { id: 'master', username: 'admin', password: '000000', role: 'MASTER', roleLabel: 'Master Admin', bio: false }
@@ -1010,6 +1041,108 @@
 
         function fmtRp(n) {
             return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(Number(n) || 0);
+        }
+
+        function extractYMD(rawVal) {
+            if (!rawVal) return '';
+            const s = String(rawVal).trim();
+            const isoMatch = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+            if (isoMatch) return `${isoMatch[1]}-${isoMatch[2]}-${isoMatch[3]}`;
+            const dmyMatch = s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})/);
+            if (dmyMatch) {
+                const dd = dmyMatch[1].padStart(2, '0');
+                const mm = dmyMatch[2].padStart(2, '0');
+                return `${dmyMatch[3]}-${mm}-${dd}`;
+            }
+            const dt = new Date(s);
+            if (!isNaN(dt.getTime())) return dt.toISOString().slice(0, 10);
+            return '';
+        }
+
+        function populateMonthDropdown() {
+            const sel = document.getElementById('monthPresetSelect');
+            const months = new Set();
+            const addDateStr = (val) => {
+                const ymd = extractYMD(val);
+                if (ymd && ymd.length >= 7) months.add(ymd.slice(0, 7));
+            };
+
+            rawData.salesLog.forEach(t => addDateStr(t.tanggal));
+            rawData.tintaLog.forEach(t => addDateStr(t.tanggal));
+            rawData.masterStok.forEach(t => addDateStr(t.tanggal || t.updatedAt || t.tglUpdate));
+            rawData.masterNonCat.forEach(t => addDateStr(t.tanggal || t.updatedAt || t.tglUpdate));
+            rawData.masterTinta.forEach(t => addDateStr(t.tanggal || t.updatedAt || t.tglUpdate));
+            months.add(new Date().toISOString().slice(0, 7));
+
+            const sortedMonths = Array.from(months).sort().reverse();
+            const namaBulan = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+
+            const currentVal = sel.value;
+            sel.innerHTML = `<option value="ALL">Semua Periode</option>` + sortedMonths.map(ym => {
+                const [y, m] = ym.split('-');
+                const label = `${namaBulan[parseInt(m, 10) - 1] || m} ${y}`;
+                return `<option value="${ym}">${label}</option>`;
+            }).join('');
+
+            if (Array.from(sel.options).some(o => o.value === currentVal)) sel.value = currentVal;
+        }
+
+        function onMonthPresetChange() {
+            const val = document.getElementById('monthPresetSelect').value;
+            const startEl = document.getElementById('startDateInput');
+            const endEl = document.getElementById('endDateInput');
+            if (val === 'ALL') {
+                startEl.value = '';
+                endEl.value = '';
+            } else {
+                const [y, m] = val.split('-').map(Number);
+                const lastDay = new Date(y, m, 0).getDate();
+                startEl.value = `${val}-01`;
+                endEl.value = `${val}-${String(lastDay).padStart(2, '0')}`;
+            }
+            applyAllFilters();
+        }
+
+        function onCustomDateChange() {
+            document.getElementById('monthPresetSelect').value = 'ALL';
+            applyAllFilters();
+        }
+
+        function resetPeriodFilter() {
+            document.getElementById('monthPresetSelect').value = 'ALL';
+            document.getElementById('startDateInput').value = '';
+            document.getElementById('endDateInput').value = '';
+            applyAllFilters();
+        }
+
+        function isWithinSelectedPeriod(itemObj, isStockTable = false) {
+            const start = document.getElementById('startDateInput').value;
+            const end = document.getElementById('endDateInput').value;
+            if (!start && !end) return true;
+            const rawDate = itemObj.tanggal || itemObj.tglUpdate || itemObj.updatedAt || itemObj.date || '';
+            const ymd = extractYMD(rawDate);
+            if (!ymd) return isStockTable ? true : false;
+            if (start && ymd < start) return false;
+            if (end && ymd > end) return false;
+            return true;
+        }
+
+        function updatePeriodBadgeText() {
+            const start = document.getElementById('startDateInput').value;
+            const end = document.getElementById('endDateInput').value;
+            const badge = document.getElementById('activePeriodBadge');
+            badge.textContent = (!start && !end) ? 'Periode: Semua Tanggal' : `Periode: ${start || '...'} s/d ${end || '...'}`;
+        }
+
+        function applyAllFilters() {
+            updatePeriodBadgeText();
+            renderKPIs();
+            renderDonut();
+            renderRecentList();
+            if (activeUser && (activeUser.role === 'MASTER' || activeUser.role === 'PEMILIK')) {
+                renderLineChart();
+            }
+            renderDetailTable();
         }
 
         function loadUsers() {
@@ -1116,13 +1249,8 @@
             document.querySelectorAll('.owner-only').forEach(el => el.classList.toggle('hidden-by-role', !isFull));
             document.querySelectorAll('.master-only').forEach(el => el.classList.toggle('hidden-by-role', !isMaster));
 
-            if (!isFull && currentView === 'PENJUALAN') {
-                currentView = 'STOK_CAT';
-            }
-
-            // Jika Staf, perlebar area tabel di baris bawah karena chart omset disembunyikan
-            document.getElementById('bot2Grid') && null;
-            document.querySelector('.bot-2-grid').style.gridTemplateColumns = isFull ? '1.05fr 0.95fr' : '1fr';
+            if (!isFull && currentView === 'PENJUALAN') currentView = 'STOK_CAT';
+            document.getElementById('bot2Grid').style.gridTemplateColumns = isFull ? '1.05fr 0.95fr' : '1fr';
 
             switchNav(currentView);
             syncData(false);
@@ -1196,7 +1324,7 @@
 
         function renderAccList() {
             document.getElementById('accListContainer').innerHTML = users.map(u => `
-                <div class="acc-row">
+                <div class="acc-item">
                     <div>
                         <strong>${esc(u.username)}</strong> • <span>${esc(u.roleLabel)}</span>
                         <div style="font-size:11px; color:var(--text-muted);">
@@ -1204,8 +1332,8 @@
                         </div>
                     </div>
                     <div style="display:flex; gap:6px;">
-                        <button class="pill-control" onclick="enrollBio('${u.id}')">👆 Scan</button>
-                        ${u.id !== 'master' ? `<button class="pill-control danger" onclick="removeAcc('${u.id}')">Hapus</button>` : ''}
+                        <button class="glass-pill-btn" onclick="enrollBio('${u.id}')">👆 Scan</button>
+                        ${u.id !== 'master' ? `<button class="glass-pill-btn rose-soft" onclick="removeAcc('${u.id}')">Hapus</button>` : ''}
                     </div>
                 </div>
             `).join('');
@@ -1223,13 +1351,8 @@
                     rawData.tintaLog = Array.isArray(data.tintaLog) ? data.tintaLog : [];
                     rawData.salesLog = Array.isArray(data.salesLog) ? data.salesLog : [];
 
-                    renderKPIs();
-                    renderDonut();
-                    renderRecentList();
-                    if (activeUser && (activeUser.role === 'MASTER' || activeUser.role === 'PEMILIK')) {
-                        renderLineChart();
-                    }
-                    renderDetailTable();
+                    populateMonthDropdown();
+                    applyAllFilters();
 
                     const jam = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
                     document.getElementById('syncStatusSub').textContent = `Live Google Sheets • Update ${jam} WIB`;
@@ -1243,32 +1366,37 @@
 
         function renderKPIs() {
             const isFull = activeUser && (activeUser.role === 'MASTER' || activeUser.role === 'PEMILIK');
+            const filteredSales = rawData.salesLog.filter(t => isWithinSelectedPeriod(t, false));
+            const filteredCat = rawData.masterStok.filter(i => isWithinSelectedPeriod(i, true));
+            const filteredNon = rawData.masterNonCat.filter(i => isWithinSelectedPeriod(i, true));
+            const filteredTinta = rawData.masterTinta.filter(i => isWithinSelectedPeriod(i, true));
+
             let omset = 0;
-            rawData.salesLog.forEach(trx => {
+            filteredSales.forEach(trx => {
                 const sum = (trx.items || []).reduce((a, b) => a + (toNum(b.subtotal) || (toNum(b.harga) * toNum(b.qty))), 0);
                 omset += toNum(trx.grandTotal) || Math.max(0, sum - toNum(trx.diskon));
             });
 
-            const catQty = rawData.masterStok.reduce((a, b) => a + toNum(b.stok), 0);
-            const nonQty = rawData.masterNonCat.reduce((a, b) => a + toNum(b.stok), 0);
-            const tintaQty = rawData.masterTinta.reduce((a, b) => a + toNum(b.stok), 0);
+            const catQty = filteredCat.reduce((a, b) => a + toNum(b.stok), 0);
+            const nonQty = filteredNon.reduce((a, b) => a + toNum(b.stok), 0);
+            const tintaQty = filteredTinta.reduce((a, b) => a + toNum(b.stok), 0);
 
             document.getElementById('mOmset').textContent = isFull ? fmtRp(omset) : 'Terbatas';
-            document.getElementById('mOmsetSub').textContent = `${rawData.salesLog.length} Nota`;
-
+            document.getElementById('mOmsetSub').textContent = `${filteredSales.length} Nota`;
             document.getElementById('mStokCat').textContent = `${catQty.toLocaleString('id-ID')} Unit`;
-            document.getElementById('mStokCatSub').textContent = `${rawData.masterStok.length} Varian`;
-
+            document.getElementById('mStokCatSub').textContent = `${filteredCat.length} Varian`;
             document.getElementById('mStokNon').textContent = `${nonQty.toLocaleString('id-ID')} Unit`;
-            document.getElementById('mStokNonSub').textContent = `${rawData.masterNonCat.length} Barang`;
-
+            document.getElementById('mStokNonSub').textContent = `${filteredNon.length} Barang`;
             document.getElementById('mStokTinta').textContent = `${tintaQty.toLocaleString('id-ID')} Kaleng`;
-            document.getElementById('mStokTintaSub').textContent = `${rawData.masterTinta.length} Colourant`;
+            document.getElementById('mStokTintaSub').textContent = `${filteredTinta.length} Colourant`;
         }
 
         function renderDonut() {
             const isFull = activeUser && (activeUser.role === 'MASTER' || activeUser.role === 'PEMILIK');
-            const allItems = [...rawData.masterStok, ...rawData.masterNonCat];
+            const allItems = [
+                ...rawData.masterStok.filter(i => isWithinSelectedPeriod(i, true)),
+                ...rawData.masterNonCat.filter(i => isWithinSelectedPeriod(i, true))
+            ];
             let aman = 0, warn = 0, bad = 0, totalUnit = 0, modalSum = 0;
 
             allItems.forEach(it => {
@@ -1294,7 +1422,7 @@
                     labels: ['Aman', 'Menipis', 'Habis'],
                     datasets: [{
                         data: [aman || 1, warn, bad],
-                        backgroundColor: ['#246c7e', '#f3b857', '#e57a5a'],
+                        backgroundColor: ['#06b6d4', '#f59e0b', '#f43f5e'],
                         borderWidth: 0,
                         cutout: '70%'
                     }]
@@ -1311,17 +1439,18 @@
             const isFull = activeUser && (activeUser.role === 'MASTER' || activeUser.role === 'PEMILIK');
             const listEl = document.getElementById('recentHighlightList');
             const titleEl = document.getElementById('rightMidTitle');
+            const filteredSales = rawData.salesLog.filter(t => isWithinSelectedPeriod(t, false));
 
-            if (isFull && rawData.salesLog.length) {
-                titleEl.textContent = '🧾 Nota Terbaru';
-                listEl.innerHTML = rawData.salesLog.slice(0, 4).map((trx, idx) => {
+            if (isFull && filteredSales.length) {
+                titleEl.textContent = '🧾 Nota Periode Ini';
+                listEl.innerHTML = filteredSales.slice(0, 4).map((trx, idx) => {
                     const sum = (trx.items || []).reduce((a, b) => a + (toNum(b.subtotal) || (toNum(b.harga) * toNum(b.qty))), 0);
                     const gt = toNum(trx.grandTotal) || Math.max(0, sum - toNum(trx.diskon));
-                    const colors = ['#fde8bf', '#dceef2', '#f9ded7', '#e7e3f7'];
+                    const tints = ['rgba(139,92,246,0.22)', 'rgba(6,182,212,0.22)', 'rgba(236,72,153,0.20)', 'rgba(16,185,129,0.20)'];
                     return `
-                        <div class="upcoming-row" onclick="switchNav('PENJUALAN')">
+                        <div class="glass-row-card" onclick="switchNav('PENJUALAN')">
                             <div style="display:flex; align-items:center; gap:10px;">
-                                <div class="upcoming-thumb" style="background:${colors[idx % 4]};">#${idx + 1}</div>
+                                <div class="row-badge-box" style="background:${tints[idx % 4]};">#${idx + 1}</div>
                                 <div>
                                     <div style="font-size:12px; font-weight:800;">${esc(trx.noNota || 'Nota')}</div>
                                     <div style="font-size:11px; color:var(--text-muted);">${esc(trx.tanggal || '-')} • ${esc(trx.pelanggan || 'Umum')}</div>
@@ -1333,19 +1462,19 @@
                 }).join('');
             } else {
                 titleEl.textContent = '🎨 Stok Perlu Perhatian';
-                const lowItems = rawData.masterStok.slice().sort((a, b) => toNum(a.stok) - toNum(b.stok)).slice(0, 4);
-                listEl.innerHTML = lowItems.map((it, idx) => {
+                const lowItems = rawData.masterStok.filter(i => isWithinSelectedPeriod(i, true)).slice().sort((a, b) => toNum(a.stok) - toNum(b.stok)).slice(0, 4);
+                listEl.innerHTML = lowItems.map(it => {
                     const q = toNum(it.stok);
                     return `
-                        <div class="upcoming-row" onclick="switchNav('STOK_CAT')">
+                        <div class="glass-row-card" onclick="switchNav('STOK_CAT')">
                             <div style="display:flex; align-items:center; gap:10px;">
-                                <div class="upcoming-thumb" style="background:#fde8bf;">${q}</div>
+                                <div class="row-badge-box" style="background:rgba(139,92,246,0.20); color:#4c1d95;">${q}</div>
                                 <div>
                                     <div style="font-size:12px; font-weight:800;">${esc(it.barang)}</div>
                                     <div style="font-size:11px; color:var(--text-muted);">${esc(it.base)} • ${esc(it.packaging)}</div>
                                 </div>
                             </div>
-                            <span class="badge-st ${q <= 0 ? 'st-bad' : (q <= 5 ? 'st-warn' : 'st-ok')}">${q <= 0 ? 'Habis' : (q <= 5 ? 'Menipis' : 'Aman')}</span>
+                            <span class="status-chip ${q <= 0 ? 'chip-bad' : (q <= 5 ? 'chip-warn' : 'chip-ok')}">${q <= 0 ? 'Habis' : (q <= 5 ? 'Menipis' : 'Aman')}</span>
                         </div>
                     `;
                 }).join('');
@@ -1354,13 +1483,13 @@
 
         function renderLineChart() {
             const mapDay = {};
-            rawData.salesLog.forEach(trx => {
+            rawData.salesLog.filter(t => isWithinSelectedPeriod(t, false)).forEach(trx => {
                 const tgl = trx.tanggal || 'Tanpa Tanggal';
                 const sum = (trx.items || []).reduce((a, b) => a + (toNum(b.subtotal) || (toNum(b.harga) * toNum(b.qty))), 0);
                 const gt = toNum(trx.grandTotal) || Math.max(0, sum - toNum(trx.diskon));
                 mapDay[tgl] = (mapDay[tgl] || 0) + gt;
             });
-            const keys = Object.keys(mapDay).sort().slice(-7);
+            const keys = Object.keys(mapDay).sort().slice(-10);
             const ctx = document.getElementById('trendLineChart').getContext('2d');
             if (lineChart) lineChart.destroy();
             lineChart = new Chart(ctx, {
@@ -1370,8 +1499,8 @@
                     datasets: [{
                         label: 'Omset',
                         data: keys.length ? keys.map(k => mapDay[k]) : [0],
-                        borderColor: '#246c7e',
-                        backgroundColor: 'rgba(36, 108, 126, 0.14)',
+                        borderColor: '#7c3aed',
+                        backgroundColor: 'rgba(139, 92, 246, 0.20)',
                         borderWidth: 2.5,
                         tension: 0.35,
                         fill: true
@@ -1382,8 +1511,8 @@
                     maintainAspectRatio: false,
                     plugins: { legend: { display: false } },
                     scales: {
-                        x: { ticks: { font: { size: 10.5 } }, grid: { display: false } },
-                        y: { ticks: { font: { size: 10.5 } } }
+                        x: { ticks: { font: { size: 10.5 }, color: '#334155' }, grid: { display: false } },
+                        y: { ticks: { font: { size: 10.5 }, color: '#334155' }, grid: { color: 'rgba(255,255,255,0.45)' } }
                     }
                 }
             });
@@ -1393,7 +1522,7 @@
             const isFull = activeUser && (activeUser.role === 'MASTER' || activeUser.role === 'PEMILIK');
             if (!isFull && viewName === 'PENJUALAN') viewName = 'STOK_CAT';
             currentView = viewName;
-            document.querySelectorAll('#sidebarNav .nav-item-btn[data-view]').forEach(btn => {
+            document.querySelectorAll('#sidebarNav .nav-pill-btn[data-view]').forEach(btn => {
                 btn.classList.toggle('active', btn.dataset.view === viewName);
             });
             renderDetailTable();
@@ -1407,91 +1536,106 @@
             pdfRows = [];
 
             if (currentView === 'PENJUALAN' && isFull) {
-                pdfTitle = 'LAPORAN PENJUALAN - JAYA WARNA';
+                pdfTitle = 'LAPORAN PENJUALAN - TOKO CAT JAYA WARNA';
                 pdfHeaders = ['No. Nota', 'Tanggal', 'Pelanggan', 'Metode', 'Total'];
                 document.getElementById('tableSectionTitle').textContent = 'Riwayat Penjualan';
                 thead.innerHTML = `<tr>${pdfHeaders.map(h => `<th>${h}</th>`).join('')}</tr>`;
 
-                const list = rawData.salesLog.filter(t => !q || [t.noNota, t.tanggal, t.pelanggan, t.metode].some(v => String(v || '').toLowerCase().includes(q)));
+                const list = rawData.salesLog.filter(t =>
+                    isWithinSelectedPeriod(t, false) &&
+                    (!q || [t.noNota, t.tanggal, t.pelanggan, t.metode].some(v => String(v || '').toLowerCase().includes(q)))
+                );
                 document.getElementById('tableRowBadge').textContent = `${list.length} nota`;
-                tbody.innerHTML = list.slice(0, 10).map(t => {
+                tbody.innerHTML = list.map(t => {
                     const sum = (t.items || []).reduce((a, b) => a + (toNum(b.subtotal) || (toNum(b.harga) * toNum(b.qty))), 0);
                     const gt = toNum(t.grandTotal) || Math.max(0, sum - toNum(t.diskon));
                     pdfRows.push([t.noNota || '-', t.tanggal || '-', t.pelanggan || 'Umum', t.metode || 'Tunai', fmtRp(gt)]);
                     return `<tr><td><strong>${esc(t.noNota)}</strong></td><td>${esc(t.tanggal)}</td><td>${esc(t.pelanggan || 'Umum')}</td><td>${esc(t.metode || 'Tunai')}</td><td><strong>${fmtRp(gt)}</strong></td></tr>`;
-                }).join('');
+                }).join('') || `<tr><td colspan="5" style="text-align:center; padding:14px; color:var(--text-muted);">Tidak ada data pada periode ini.</td></tr>`;
             } else if (currentView === 'STOK_CAT') {
-                pdfTitle = 'LAPORAN STOK CAT - JAYA WARNA';
+                pdfTitle = 'LAPORAN STOK CAT - TOKO CAT JAYA WARNA';
                 pdfHeaders = isFull ? ['Nama Cat', 'Base', 'Stok', 'Harga Modal', 'Status'] : ['Nama Cat', 'Base', 'Packaging', 'Stok', 'Status'];
                 document.getElementById('tableSectionTitle').textContent = 'Stok Produk Cat';
                 thead.innerHTML = `<tr>${pdfHeaders.map(h => `<th>${h}</th>`).join('')}</tr>`;
 
-                const list = rawData.masterStok.filter(i => !q || [i.barang, i.base, i.packaging].some(v => String(v || '').toLowerCase().includes(q)));
+                const list = rawData.masterStok.filter(i =>
+                    isWithinSelectedPeriod(i, true) &&
+                    (!q || [i.barang, i.base, i.packaging].some(v => String(v || '').toLowerCase().includes(q)))
+                );
                 document.getElementById('tableRowBadge').textContent = `${list.length} varian`;
-                tbody.innerHTML = list.slice(0, 12).map(i => {
+                tbody.innerHTML = list.map(i => {
                     const stok = toNum(i.stok);
                     const hb = toNum(i.hargaBeli);
                     const st = stok <= 0 ? 'Habis' : (stok <= 5 ? 'Menipis' : 'Aman');
-                    const cls = stok <= 0 ? 'st-bad' : (stok <= 5 ? 'st-warn' : 'st-ok');
+                    const cls = stok <= 0 ? 'chip-bad' : (stok <= 5 ? 'chip-warn' : 'chip-ok');
                     if (isFull) {
                         pdfRows.push([i.barang, i.base, stok, fmtRp(hb), st]);
-                        return `<tr><td><strong>${esc(i.barang)}</strong></td><td>${esc(i.base)}</td><td><strong>${stok}</strong></td><td>${fmtRp(hb)}</td><td><span class="badge-st ${cls}">${st}</span></td></tr>`;
+                        return `<tr><td><strong>${esc(i.barang)}</strong></td><td>${esc(i.base)}</td><td><strong>${stok}</strong></td><td>${fmtRp(hb)}</td><td><span class="status-chip ${cls}">${st}</span></td></tr>`;
                     } else {
                         pdfRows.push([i.barang, i.base, i.packaging, stok, st]);
-                        return `<tr><td><strong>${esc(i.barang)}</strong></td><td>${esc(i.base)}</td><td>${esc(i.packaging)}</td><td><strong>${stok}</strong></td><td><span class="badge-st ${cls}">${st}</span></td></tr>`;
+                        return `<tr><td><strong>${esc(i.barang)}</strong></td><td>${esc(i.base)}</td><td>${esc(i.packaging)}</td><td><strong>${stok}</strong></td><td><span class="status-chip ${cls}">${st}</span></td></tr>`;
                     }
-                }).join('');
+                }).join('') || `<tr><td colspan="5" style="text-align:center; padding:14px; color:var(--text-muted);">Tidak ada data stok cat.</td></tr>`;
             } else if (currentView === 'STOK_NON_CAT') {
-                pdfTitle = 'LAPORAN STOK NON CAT - JAYA WARNA';
+                pdfTitle = 'LAPORAN STOK NON CAT - TOKO CAT JAYA WARNA';
                 pdfHeaders = isFull ? ['Barang', 'Satuan', 'Stok', 'Harga Modal', 'Status'] : ['Barang', 'Kategori', 'Satuan', 'Stok', 'Status'];
                 document.getElementById('tableSectionTitle').textContent = 'Stok Barang Non Cat';
                 thead.innerHTML = `<tr>${pdfHeaders.map(h => `<th>${h}</th>`).join('')}</tr>`;
 
-                const list = rawData.masterNonCat.filter(i => !q || [i.nama, i.kategori, i.satuan].some(v => String(v || '').toLowerCase().includes(q)));
+                const list = rawData.masterNonCat.filter(i =>
+                    isWithinSelectedPeriod(i, true) &&
+                    (!q || [i.nama, i.kategori, i.satuan].some(v => String(v || '').toLowerCase().includes(q)))
+                );
                 document.getElementById('tableRowBadge').textContent = `${list.length} item`;
-                tbody.innerHTML = list.slice(0, 12).map(i => {
+                tbody.innerHTML = list.map(i => {
                     const stok = toNum(i.stok);
                     const hb = toNum(i.hargaBeli);
                     const st = stok <= 0 ? 'Habis' : (stok <= 5 ? 'Menipis' : 'Aman');
-                    const cls = stok <= 0 ? 'st-bad' : (stok <= 5 ? 'st-warn' : 'st-ok');
+                    const cls = stok <= 0 ? 'chip-bad' : (stok <= 5 ? 'chip-warn' : 'chip-ok');
                     if (isFull) {
                         pdfRows.push([i.nama, i.satuan || 'Pcs', stok, fmtRp(hb), st]);
-                        return `<tr><td><strong>${esc(i.nama)}</strong></td><td>${esc(i.satuan || 'Pcs')}</td><td><strong>${stok}</strong></td><td>${fmtRp(hb)}</td><td><span class="badge-st ${cls}">${st}</span></td></tr>`;
+                        return `<tr><td><strong>${esc(i.nama)}</strong></td><td>${esc(i.satuan || 'Pcs')}</td><td><strong>${stok}</strong></td><td>${fmtRp(hb)}</td><td><span class="status-chip ${cls}">${st}</span></td></tr>`;
                     } else {
                         pdfRows.push([i.nama, i.kategori || '-', i.satuan || 'Pcs', stok, st]);
-                        return `<tr><td><strong>${esc(i.nama)}</strong></td><td>${esc(i.kategori || '-')}</td><td>${esc(i.satuan || 'Pcs')}</td><td><strong>${stok}</strong></td><td><span class="badge-st ${cls}">${st}</span></td></tr>`;
+                        return `<tr><td><strong>${esc(i.nama)}</strong></td><td>${esc(i.kategori || '-')}</td><td>${esc(i.satuan || 'Pcs')}</td><td><strong>${stok}</strong></td><td><span class="status-chip ${cls}">${st}</span></td></tr>`;
                     }
-                }).join('');
+                }).join('') || `<tr><td colspan="5" style="text-align:center; padding:14px; color:var(--text-muted);">Tidak ada data non cat.</td></tr>`;
             } else if (currentView === 'STOK_TINTA') {
-                pdfTitle = 'LAPORAN STOK TINTA - JAYA WARNA';
+                pdfTitle = 'LAPORAN STOK TINTA - TOKO CAT JAYA WARNA';
                 pdfHeaders = isFull ? ['Kode', 'Nama', 'Stok', 'Harga Modal', 'Status'] : ['Kode', 'Nama', 'Stok', 'Status'];
                 document.getElementById('tableSectionTitle').textContent = 'Stok Colourant Tinta';
                 thead.innerHTML = `<tr>${pdfHeaders.map(h => `<th>${h}</th>`).join('')}</tr>`;
 
-                const list = rawData.masterTinta.filter(i => !q || [i.kode, i.nama].some(v => String(v || '').toLowerCase().includes(q)));
+                const list = rawData.masterTinta.filter(i =>
+                    isWithinSelectedPeriod(i, true) &&
+                    (!q || [i.kode, i.nama].some(v => String(v || '').toLowerCase().includes(q)))
+                );
                 document.getElementById('tableRowBadge').textContent = `${list.length} tinta`;
-                tbody.innerHTML = list.slice(0, 12).map(i => {
+                tbody.innerHTML = list.map(i => {
                     const stok = toNum(i.stok);
                     const hr = toNum(i.harga);
                     const st = stok <= 0 ? 'Habis' : (stok <= 2 ? 'Menipis' : 'Aman');
-                    const cls = stok <= 0 ? 'st-bad' : (stok <= 2 ? 'st-warn' : 'st-ok');
+                    const cls = stok <= 0 ? 'chip-bad' : (stok <= 2 ? 'chip-warn' : 'chip-ok');
                     if (isFull) {
                         pdfRows.push([i.kode, i.nama, stok, fmtRp(hr), st]);
-                        return `<tr><td><strong>${esc(i.kode)}</strong></td><td>${esc(i.nama)}</td><td><strong>${stok}</strong></td><td>${fmtRp(hr)}</td><td><span class="badge-st ${cls}">${st}</span></td></tr>`;
+                        return `<tr><td><strong>${esc(i.kode)}</strong></td><td>${esc(i.nama)}</td><td><strong>${stok}</strong></td><td>${fmtRp(hr)}</td><td><span class="status-chip ${cls}">${st}</span></td></tr>`;
                     } else {
                         pdfRows.push([i.kode, i.nama, stok, st]);
-                        return `<tr><td><strong>${esc(i.kode)}</strong></td><td>${esc(i.nama)}</td><td><strong>${stok}</strong></td><td><span class="badge-st ${cls}">${st}</span></td></tr>`;
+                        return `<tr><td><strong>${esc(i.kode)}</strong></td><td>${esc(i.nama)}</td><td><strong>${stok}</strong></td><td><span class="status-chip ${cls}">${st}</span></td></tr>`;
                     }
-                }).join('');
+                }).join('') || `<tr><td colspan="5" style="text-align:center; padding:14px; color:var(--text-muted);">Tidak ada data tinta.</td></tr>`;
             } else {
-                pdfTitle = 'LAPORAN MUTASI TINTA - JAYA WARNA';
+                pdfTitle = 'LAPORAN MUTASI TINTA - TOKO CAT JAYA WARNA';
                 pdfHeaders = isFull ? ['Tanggal', 'Kode', 'Jenis', 'Masuk/Keluar', 'Nilai'] : ['Tanggal', 'Kode', 'Jenis', 'Masuk', 'Keluar'];
                 document.getElementById('tableSectionTitle').textContent = 'Log Mutasi Tinta';
                 thead.innerHTML = `<tr>${pdfHeaders.map(h => `<th>${h}</th>`).join('')}</tr>`;
 
-                const list = rawData.tintaLog.filter(i => !q || [i.tanggal, i.kode, i.nama, i.jenis].some(v => String(v || '').toLowerCase().includes(q)));
+                const list = rawData.tintaLog.filter(i =>
+                    isWithinSelectedPeriod(i, false) &&
+                    (!q || [i.tanggal, i.kode, i.nama, i.jenis].some(v => String(v || '').toLowerCase().includes(q)))
+                );
                 document.getElementById('tableRowBadge').textContent = `${list.length} log`;
-                tbody.innerHTML = list.slice(0, 12).map(i => {
+                tbody.innerHTML = list.map(i => {
                     const isIn = i.jenis === 'masuk';
                     const qty = isIn ? (i.qtyMasuk || 0) : (i.qtyKeluar || 0);
                     if (isFull) {
@@ -1501,31 +1645,47 @@
                         pdfRows.push([i.tanggal, i.kode, isIn ? 'Masuk' : 'Keluar', i.qtyMasuk || 0, i.qtyKeluar || 0]);
                         return `<tr><td>${esc(i.tanggal)}</td><td><strong>${esc(i.kode)}</strong></td><td>${isIn ? 'Masuk' : 'Keluar'}</td><td>${i.qtyMasuk || 0}</td><td>${i.qtyKeluar || 0}</td></tr>`;
                     }
-                }).join('');
+                }).join('') || `<tr><td colspan="5" style="text-align:center; padding:14px; color:var(--text-muted);">Tidak ada log mutasi pada periode ini.</td></tr>`;
             }
         }
 
         function downloadPDF() {
             if (!window.jspdf || !window.jspdf.jsPDF || !pdfRows.length) {
-                toast('⚠️ Tidak ada data untuk dicetak');
+                toast('⚠️ Tidak ada data pada periode terpilih untuk dicetak');
                 return;
             }
+            const start = document.getElementById('startDateInput').value;
+            const end = document.getElementById('endDateInput').value;
+            const periodeText = (start || end) ? `${start || 'Awal'} s/d ${end || 'Sekarang'}` : 'Semua Periode';
+
             const { jsPDF } = window.jspdf;
             const doc = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
-            doc.setFillColor(23, 76, 92);
-            doc.rect(0, 0, 297, 22, 'F');
-            doc.setTextColor(243, 184, 87);
+
+            doc.setFillColor(76, 29, 149);
+            doc.rect(0, 0, 297, 25, 'F');
+            doc.setTextColor(255, 255, 255);
             doc.setFontSize(13);
-            doc.text(pdfTitle, 14, 13);
+            doc.setFont(undefined, 'bold');
+            doc.text(pdfTitle, 14, 11);
+
+            doc.setTextColor(221, 214, 254);
+            doc.setFontSize(8.5);
+            doc.setFont(undefined, 'normal');
+            doc.text(`Periode: ${periodeText}  |  Dicetak oleh: ${activeUser.username} (${activeUser.roleLabel})  |  Total Baris: ${pdfRows.length}`, 14, 18.5);
+
             doc.autoTable({
                 head: [pdfHeaders],
                 body: pdfRows,
-                startY: 27,
+                startY: 30,
                 theme: 'grid',
-                headStyles: { fillColor: [23, 76, 92], textColor: [255, 255, 255] }
+                styles: { fontSize: 8.5, cellPadding: 2.5, textColor: [15, 23, 42] },
+                headStyles: { fillColor: [124, 58, 237], textColor: [255, 255, 255], fontStyle: 'bold' },
+                alternateRowStyles: { fillColor: [245, 243, 255] }
             });
-            doc.save(`Jaya_Warna_${currentView.toLowerCase()}.pdf`);
-            toast('✅ PDF berhasil diunduh');
+
+            const fileSuffix = (start || end) ? `${start || 'awal'}_${end || 'akhir'}` : 'semua_periode';
+            doc.save(`Jaya_Warna_${currentView.toLowerCase()}_${fileSuffix}.pdf`);
+            toast('✅ PDF periode terpilih berhasil diunduh');
         }
 
         document.addEventListener('DOMContentLoaded', () => {
