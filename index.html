@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
     <title>Jaya Warna • Glassmorphism Monitor</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,34 +15,31 @@
 
     <style>
         :root {
-            --glass-bg: rgba(255, 255, 255, 0.34);
-            --glass-bg-strong: rgba(255, 255, 255, 0.52);
-            --glass-bg-subtle: rgba(255, 255, 255, 0.22);
-            --glass-border: rgba(255, 255, 255, 0.72);
-            --glass-border-glow: rgba(167, 139, 250, 0.45);
-            --neon-purple: #8b5cf6;
-            --neon-purple-soft: rgba(139, 92, 246, 0.24);
+            --glass-bg: rgba(255, 255, 255, 0.42);
+            --glass-bg-strong: rgba(255, 255, 255, 0.72);
+            --glass-bg-drawer: rgba(255, 255, 255, 0.78);
+            --glass-border: rgba(255, 255, 255, 0.85);
+            --neon-purple: #7c3aed;
+            --neon-blue: #2563eb;
             --neon-cyan: #06b6d4;
-            --neon-cyan-soft: rgba(6, 182, 212, 0.22);
-            --neon-pink: #ec4899;
             --text-primary: #0f172a;
             --text-secondary: #334155;
             --text-muted: #475569;
-            --radius-shell: 32px;
-            --radius-card: 22px;
+            --radius-shell: 28px;
+            --radius-card: 20px;
             --radius-pill: 999px;
             --glass-shadow:
-                0 16px 40px rgba(30, 27, 75, 0.12),
-                inset 0 1.5px 1px rgba(255, 255, 255, 0.85),
-                inset 0 -1.5px 2px rgba(139, 92, 246, 0.14);
+                0 12px 32px rgba(30, 27, 75, 0.10),
+                inset 0 1.5px 1px rgba(255, 255, 255, 0.9),
+                inset 0 -1px 2px rgba(124, 58, 237, 0.10);
         }
 
-        * { margin: 0; padding: 0; box-sizing: border-box; }
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
         body {
             font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
             min-height: 100vh;
-            padding: 18px;
+            padding: 12px;
             display: flex;
             justify-content: center;
             align-items: flex-start;
@@ -55,6 +52,7 @@
                 radial-gradient(circle at 20% 85%, rgba(153, 246, 228, 0.75) 0%, transparent 46%),
                 linear-gradient(135deg, #c7d2fe 0%, #e0f2fe 50%, #f3e8ff 100%);
             background-attachment: fixed;
+            overflow-x: hidden;
         }
 
         /* ===== LOGIN GLASS OVERLAY ===== */
@@ -74,7 +72,7 @@
 
         .login-card {
             width: 100%;
-            max-width: 395px;
+            max-width: 390px;
             background: var(--glass-bg-strong);
             backdrop-filter: blur(24px);
             -webkit-backdrop-filter: blur(24px);
@@ -90,12 +88,12 @@
             height: 62px;
             margin: 0 auto 14px;
             border-radius: 20px;
-            background: linear-gradient(135deg, rgba(139, 92, 246, 0.85), rgba(6, 182, 212, 0.85));
+            background: linear-gradient(135deg, #7c3aed, #2563eb);
             border: 1.5px solid rgba(255, 255, 255, 0.9);
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 0 22px rgba(139, 92, 246, 0.45);
+            box-shadow: 0 8px 22px rgba(124, 58, 237, 0.4);
         }
 
         .login-card h2 { font-size: 20px; font-weight: 800; color: var(--text-primary); }
@@ -105,7 +103,7 @@
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 6px;
-            background: rgba(255, 255, 255, 0.35);
+            background: rgba(255, 255, 255, 0.45);
             border: 1px solid var(--glass-border);
             padding: 4px;
             border-radius: var(--radius-pill);
@@ -125,9 +123,9 @@
             transition: 0.2s;
         }
         .login-tab.active {
-            background: linear-gradient(135deg, #8b5cf6, #6366f1);
+            background: linear-gradient(135deg, #7c3aed, #2563eb);
             color: #ffffff;
-            box-shadow: 0 0 16px rgba(139, 92, 246, 0.45);
+            box-shadow: 0 4px 14px rgba(124, 58, 237, 0.35);
         }
 
         .field-box { text-align: left; margin-bottom: 12px; }
@@ -136,8 +134,8 @@
             width: 100%;
             padding: 10px 14px;
             border-radius: 15px;
-            border: 1px solid rgba(255, 255, 255, 0.8);
-            background: rgba(255, 255, 255, 0.55);
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            background: rgba(255, 255, 255, 0.65);
             backdrop-filter: blur(12px);
             font-family: inherit;
             font-size: 13px;
@@ -147,7 +145,7 @@
         }
         .field-input:focus {
             border-color: var(--neon-purple);
-            box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.2);
+            box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.18);
         }
 
         .btn-submit {
@@ -155,14 +153,14 @@
             padding: 11px 14px;
             border: 1px solid rgba(255, 255, 255, 0.7);
             border-radius: 15px;
-            background: linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%);
+            background: linear-gradient(135deg, #7c3aed 0%, #2563eb 100%);
             color: #ffffff;
             font-family: inherit;
             font-size: 13px;
             font-weight: 800;
             cursor: pointer;
             margin-top: 4px;
-            box-shadow: 0 8px 22px rgba(99, 102, 241, 0.35);
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
         }
 
         .btn-bio {
@@ -182,173 +180,363 @@
             gap: 8px;
         }
 
-        /* ===== MAIN GLASSMORPHISM FRAME ===== */
-        .glass-shell {
-            width: 100%;
-            max-width: 1240px;
-            background: var(--glass-bg);
-            backdrop-filter: blur(26px) saturate(145%);
-            -webkit-backdrop-filter: blur(26px) saturate(145%);
-            border: 2px solid var(--glass-border);
-            border-radius: var(--radius-shell);
-            padding: 22px;
-            box-shadow:
-                0 24px 60px rgba(30, 27, 75, 0.16),
-                inset 0 2px 2px rgba(255, 255, 255, 0.9),
-                inset 0 -2px 4px rgba(139, 92, 246, 0.18);
-            display: grid;
-            grid-template-columns: 220px 1fr;
-            gap: 18px;
+        /* ===== SLIDE-OVER SIDEBAR DRAWER (POSITION: FIXED + SMOOTH TRANSITION) ===== */
+        .sidebar-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.32);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            z-index: 1400;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .sidebar-backdrop.open {
+            opacity: 1;
+            pointer-events: auto;
         }
 
-        /* GLASS SIDEBAR */
-        .glass-sidebar {
-            background: var(--glass-bg-subtle);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
+        .glass-sidebar-drawer {
+            position: fixed;
+            top: 10px;
+            left: 10px;
+            bottom: 10px;
+            width: 280px;
+            max-width: 82vw;
+            background: var(--glass-bg-drawer);
+            backdrop-filter: blur(28px) saturate(165%);
+            -webkit-backdrop-filter: blur(28px) saturate(165%);
             border: 1.5px solid var(--glass-border);
             border-radius: 26px;
             padding: 18px 14px;
-            box-shadow: var(--glass-shadow);
+            box-shadow:
+                0 24px 50px rgba(15, 23, 42, 0.22),
+                inset 0 1.5px 1px rgba(255, 255, 255, 0.95);
+            z-index: 1500;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            gap: 18px;
+            transform: translateX(calc(-100% - 24px));
+            transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .glass-sidebar-drawer.open {
+            transform: translateX(0);
         }
 
-        .brand-box {
+        .drawer-header {
             display: flex;
-            flex-direction: column;
             align-items: center;
-            text-align: center;
-            gap: 8px;
+            justify-content: space-between;
+            gap: 10px;
             padding-bottom: 14px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.55);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.7);
         }
 
-        .brand-orb {
-            width: 54px;
-            height: 54px;
-            border-radius: 18px;
-            background: linear-gradient(135deg, rgba(139, 92, 246, 0.85), rgba(6, 182, 212, 0.85));
+        .drawer-brand-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .brand-orb-sm {
+            width: 40px;
+            height: 40px;
+            border-radius: 13px;
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
             border: 1.5px solid #ffffff;
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 0 20px rgba(139, 92, 246, 0.4);
+            color: #ffffff;
+            font-weight: 800;
+            font-size: 13px;
+            box-shadow: 0 6px 16px rgba(37, 99, 235, 0.35);
+            flex-shrink: 0;
         }
 
-        .brand-title { font-size: 15px; font-weight: 800; color: var(--text-primary); }
-
-        .role-pill {
-            font-size: 10.5px;
-            font-weight: 700;
-            padding: 3px 11px;
-            border-radius: var(--radius-pill);
-            background: rgba(255, 255, 255, 0.55);
-            border: 1px solid rgba(255, 255, 255, 0.85);
-            color: #4c1d95;
+        .drawer-title-wrap .t1 {
+            font-size: 14.5px;
+            font-weight: 800;
+            color: var(--text-primary);
+            line-height: 1.15;
+        }
+        .drawer-title-wrap .t2 {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-muted);
         }
 
-        .nav-list { display: flex; flex-direction: column; gap: 7px; }
+        .btn-close-drawer {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            background: rgba(255, 255, 255, 0.65);
+            color: var(--text-secondary);
+            font-size: 14px;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.18s;
+        }
+        .btn-close-drawer:hover { background: #ffffff; color: var(--text-primary); }
+
+        .drawer-section-label {
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 0.7px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin: 14px 4px 8px;
+        }
+
+        .nav-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
 
         .nav-pill-btn {
             width: 100%;
-            border: 1px solid transparent;
-            background: rgba(255, 255, 255, 0.25);
+            border: 1px solid rgba(255, 255, 255, 0.75);
+            background: rgba(255, 255, 255, 0.52);
             color: var(--text-secondary);
-            padding: 10px 14px;
-            border-radius: var(--radius-pill);
+            padding: 12px 14px;
+            border-radius: 16px;
             font-family: inherit;
-            font-size: 12.5px;
+            font-size: 13px;
             font-weight: 700;
             text-align: left;
             cursor: pointer;
             display: flex;
             align-items: center;
-            gap: 9px;
+            gap: 11px;
             transition: all 0.2s ease;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
         }
 
         .nav-pill-btn:hover {
-            background: rgba(255, 255, 255, 0.5);
-            border-color: rgba(255, 255, 255, 0.8);
+            background: rgba(255, 255, 255, 0.85);
+            transform: translateX(2px);
             color: var(--text-primary);
         }
 
         .nav-pill-btn.active {
-            background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+            background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
             color: #ffffff;
-            border-color: rgba(255, 255, 255, 0.85);
-            box-shadow: 0 0 18px rgba(139, 92, 246, 0.55), inset 0 1px 1px rgba(255, 255, 255, 0.7);
+            border-color: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.7);
         }
 
-        .sidebar-note {
-            text-align: center;
+        .drawer-footer {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding-top: 12px;
+            border-top: 1px solid rgba(255, 255, 255, 0.7);
+        }
+
+        .drawer-action-btn {
+            width: 100%;
+            padding: 11px 14px;
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            background: rgba(255, 255, 255, 0.65);
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 12.5px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: 0.18s;
+        }
+        .drawer-action-btn:hover { background: #ffffff; }
+
+        .drawer-logout-btn {
+            width: 100%;
+            padding: 11px 14px;
+            border-radius: 14px;
+            border: 1px solid rgba(244, 63, 94, 0.35);
+            background: rgba(254, 226, 226, 0.72);
+            color: #b91c1c;
+            font-family: inherit;
+            font-size: 12.5px;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: 0.18s;
+        }
+        .drawer-logout-btn:hover { background: rgba(254, 202, 202, 0.92); }
+
+        /* ===== MAIN MOBILE-FIRST APP CONTAINER ===== */
+        .app-shell {
+            width: 100%;
+            max-width: 980px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        /* TOP APP HEADER CARD (MATCHING MOBILE REFERENCE) */
+        .mobile-app-header {
+            background: var(--glass-bg-strong);
+            backdrop-filter: blur(22px) saturate(150%);
+            -webkit-backdrop-filter: blur(22px) saturate(150%);
+            border: 1.5px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 14px 16px;
+            box-shadow: var(--glass-shadow);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .header-row-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .header-left-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
+
+        .hamburger-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 13px;
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            background: rgba(255, 255, 255, 0.75);
+            color: var(--text-primary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+            flex-shrink: 0;
+            transition: 0.18s;
+        }
+        .hamburger-btn:active { transform: scale(0.95); }
+
+        .app-badge-logo {
+            height: 36px;
+            padding: 0 11px;
+            border-radius: 11px;
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            color: #ffffff;
+            font-weight: 800;
+            font-size: 13px;
+            letter-spacing: 0.4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+            flex-shrink: 0;
+        }
+
+        .app-title-block {
+            min-width: 0;
+        }
+        .app-title-block h1 {
+            font-size: 17px;
+            font-weight: 800;
+            color: var(--text-primary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .app-title-block .sub {
             font-size: 11px;
             font-weight: 600;
             color: var(--text-muted);
-            line-height: 1.45;
-            padding-top: 12px;
-            border-top: 1px solid rgba(255, 255, 255, 0.55);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
-        /* ===== RIGHT MAIN COLUMN ===== */
-        .glass-main {
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-        }
-
-        .top-bar {
-            display: flex;
-            align-items: flex-start;
-            justify-content: space-between;
-            gap: 14px;
-            flex-wrap: wrap;
-        }
-
-        .hero-title h1 {
-            font-size: 28px;
-            font-weight: 800;
-            letter-spacing: -0.6px;
-            line-height: 1.08;
-            color: var(--text-primary);
-        }
-
-        .hero-title .sub {
-            margin-top: 5px;
-            font-size: 12px;
-            font-weight: 600;
-            color: var(--text-muted);
-        }
-
-        .top-actions-col {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-end;
-            gap: 8px;
-            flex: 1;
-            min-width: 270px;
-            max-width: 470px;
-        }
-
-        .pill-btn-group {
+        .header-row-status {
             display: flex;
             align-items: center;
-            justify-content: flex-end;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .status-pills-left {
+            display: flex;
+            align-items: center;
             gap: 7px;
             flex-wrap: wrap;
-            width: 100%;
+        }
+
+        .live-sync-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 11px;
+            border-radius: var(--radius-pill);
+            background: rgba(209, 250, 229, 0.85);
+            border: 1px solid rgba(16, 185, 129, 0.45);
+            color: #065f46;
+            font-size: 11px;
+            font-weight: 800;
+        }
+        .live-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #10b981;
+            box-shadow: 0 0 8px #10b981;
+        }
+
+        .user-role-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            border-radius: var(--radius-pill);
+            background: rgba(255, 255, 255, 0.72);
+            border: 1px solid rgba(255, 255, 255, 0.95);
+            font-size: 11.5px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+        .role-tag {
+            padding: 2px 7px;
+            border-radius: var(--radius-pill);
+            background: rgba(37, 99, 235, 0.14);
+            color: #1d4ed8;
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .header-quick-btns {
+            display: flex;
+            align-items: center;
+            gap: 6px;
         }
 
         .glass-pill-btn {
-            border: 1px solid rgba(255, 255, 255, 0.85);
-            background: rgba(255, 255, 255, 0.45);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            background: rgba(255, 255, 255, 0.65);
             backdrop-filter: blur(12px);
             color: var(--text-primary);
             border-radius: var(--radius-pill);
-            padding: 7px 14px;
+            padding: 6px 12px;
             font-family: inherit;
             font-size: 11.5px;
             font-weight: 700;
@@ -358,24 +546,38 @@
             gap: 5px;
             transition: 0.18s;
         }
-        .glass-pill-btn:hover { background: rgba(255, 255, 255, 0.72); }
+        .glass-pill-btn:hover { background: #ffffff; }
 
         .glass-pill-btn.cyan-glow {
-            background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);
+            background: linear-gradient(135deg, #06b6d4 0%, #0284c7 100%);
             color: #ffffff;
-            box-shadow: 0 0 18px rgba(6, 182, 212, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.75);
+            box-shadow: 0 4px 14px rgba(6, 182, 212, 0.35);
         }
 
         .glass-pill-btn.purple-glow {
-            background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);
+            background: linear-gradient(135deg, #7c3aed 0%, #2563eb 100%);
             color: #ffffff;
-            box-shadow: 0 0 18px rgba(139, 92, 246, 0.48), inset 0 1px 1px rgba(255, 255, 255, 0.75);
+            box-shadow: 0 4px 14px rgba(124, 58, 237, 0.35);
         }
 
         .glass-pill-btn.rose-soft {
-            background: rgba(244, 63, 94, 0.18);
-            color: #9f1239;
-            border-color: rgba(251, 113, 133, 0.65);
+            background: rgba(254, 226, 226, 0.78);
+            color: #b91c1c;
+            border-color: rgba(248, 113, 113, 0.45);
+        }
+
+        /* SEARCH & PERIOD BAR */
+        .glass-filter-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1.5px solid var(--glass-border);
+            border-radius: 22px;
+            padding: 12px 14px;
+            box-shadow: var(--glass-shadow);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
         }
 
         .glass-search {
@@ -383,13 +585,11 @@
             display: flex;
             align-items: center;
             gap: 8px;
-            background: rgba(255, 255, 255, 0.48);
-            backdrop-filter: blur(14px);
-            border: 1.5px solid rgba(255, 255, 255, 0.85);
+            background: rgba(255, 255, 255, 0.72);
+            border: 1px solid rgba(255, 255, 255, 0.95);
             border-radius: var(--radius-pill);
-            padding: 8px 16px;
+            padding: 8px 14px;
         }
-
         .glass-search input {
             width: 100%;
             border: none;
@@ -401,113 +601,133 @@
             color: var(--text-primary);
         }
 
-        /* PERIOD FILTER GLASS BAR */
-        .glass-period-bar {
-            background: var(--glass-bg);
-            backdrop-filter: blur(18px);
-            border: 1.5px solid var(--glass-border);
-            border-radius: var(--radius-card);
-            padding: 10px 15px;
-            box-shadow: var(--glass-shadow);
+        .period-row {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 10px;
+            gap: 8px;
             flex-wrap: wrap;
         }
 
         .period-controls {
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 6px;
             flex-wrap: wrap;
         }
 
         .period-txt {
-            font-size: 11.5px;
+            font-size: 11px;
             font-weight: 700;
             color: var(--text-secondary);
         }
 
         .glass-date-input {
-            border: 1px solid rgba(255, 255, 255, 0.85);
-            background: rgba(255, 255, 255, 0.55);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            background: rgba(255, 255, 255, 0.68);
             color: var(--text-primary);
             border-radius: var(--radius-pill);
-            padding: 6px 12px;
+            padding: 5px 10px;
             font-family: inherit;
-            font-size: 11.5px;
+            font-size: 11px;
             font-weight: 700;
             outline: none;
             cursor: pointer;
         }
 
-        /* 4 KPI GLASS CARDS */
+        /* 2x2 KPI GLASS CARDS (MATCHING MOBILE REFERENCE) */
         .kpi-grid {
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 14px;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        @media (min-width: 820px) {
+            .kpi-grid { grid-template-columns: repeat(4, 1fr); }
         }
 
         .glass-kpi-card {
-            background: var(--glass-bg);
+            background: var(--glass-bg-strong);
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
             border: 1.5px solid var(--glass-border);
-            border-radius: var(--radius-card);
-            padding: 14px 15px 16px;
+            border-radius: 20px;
+            padding: 13px 14px;
             box-shadow: var(--glass-shadow);
+            display: flex;
+            align-items: center;
+            gap: 12px;
             transition: transform 0.2s ease;
         }
         .glass-kpi-card:hover { transform: translateY(-2px); }
 
-        .kpi-glow-strip {
+        .kpi-icon-tile {
+            width: 44px;
             height: 44px;
             border-radius: 14px;
-            padding: 0 12px;
             display: flex;
             align-items: center;
-            justify-content: space-between;
-            margin-bottom: 11px;
-            font-size: 18px;
-            border: 1px solid rgba(255, 255, 255, 0.8);
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
         }
 
-        .strip-violet { background: linear-gradient(125deg, rgba(167, 139, 250, 0.55), rgba(196, 181, 253, 0.35), rgba(255, 255, 255, 0.45)); }
-        .strip-cyan   { background: linear-gradient(125deg, rgba(34, 211, 238, 0.55), rgba(165, 243, 252, 0.35), rgba(255, 255, 255, 0.45)); }
-        .strip-teal   { background: linear-gradient(125deg, rgba(45, 212, 191, 0.55), rgba(153, 246, 228, 0.35), rgba(255, 255, 255, 0.45)); }
-        .strip-pink   { background: linear-gradient(125deg, rgba(244, 114, 182, 0.52), rgba(251, 207, 232, 0.35), rgba(255, 255, 255, 0.45)); }
+        .tile-blue   { background: linear-gradient(135deg, rgba(191, 219, 254, 0.85), rgba(219, 234, 254, 0.65)); }
+        .tile-green  { background: linear-gradient(135deg, rgba(167, 243, 208, 0.85), rgba(209, 250, 229, 0.65)); }
+        .tile-amber  { background: linear-gradient(135deg, rgba(253, 230, 138, 0.85), rgba(254, 243, 199, 0.65)); }
+        .tile-cyan   { background: linear-gradient(135deg, rgba(165, 243, 252, 0.85), rgba(207, 250, 254, 0.65)); }
 
-        .kpi-title { font-size: 12px; font-weight: 700; color: var(--text-secondary); margin-bottom: 4px; }
-
+        .kpi-info {
+            min-width: 0;
+            flex: 1;
+        }
+        .kpi-title {
+            font-size: 10.5px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            color: var(--text-muted);
+            margin-bottom: 2px;
+        }
         .kpi-value {
             font-family: 'JetBrains Mono', monospace;
-            font-size: 19px;
+            font-size: 16px;
             font-weight: 700;
             color: var(--text-primary);
-            margin-bottom: 4px;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
         }
+        .kpi-meta {
+            font-size: 11px;
+            font-weight: 700;
+            color: #2563eb;
+            margin-top: 1px;
+        }
 
-        .kpi-meta { font-size: 11px; font-weight: 700; color: #5b21b6; }
-
-        /* MID & BOTTOM GLASS PANELS */
+        /* PANELS GRID */
         .two-col-grid {
             display: grid;
-            grid-template-columns: 1.05fr 0.95fr;
+            grid-template-columns: minmax(0, 1fr);
             gap: 14px;
+        }
+        @media (min-width: 820px) {
+            .two-col-grid { grid-template-columns: 1.05fr 0.95fr; }
         }
 
         .glass-panel {
-            background: var(--glass-bg);
+            background: var(--glass-bg-strong);
             backdrop-filter: blur(22px);
             -webkit-backdrop-filter: blur(22px);
             border: 1.5px solid var(--glass-border);
-            border-radius: var(--radius-card);
-            padding: 16px 18px;
+            border-radius: 22px;
+            padding: 16px;
             box-shadow: var(--glass-shadow);
+            min-width: 0;
+            max-width: 100%;
+            overflow: hidden;
         }
 
         .panel-top {
@@ -517,15 +737,14 @@
             gap: 8px;
             margin-bottom: 12px;
         }
-
         .panel-top h2 { font-size: 14.5px; font-weight: 800; color: var(--text-primary); }
 
         .link-pill {
-            font-size: 11.5px;
+            font-size: 11px;
             font-weight: 700;
-            color: #4c1d95;
-            background: rgba(255, 255, 255, 0.45);
-            border: 1px solid rgba(255, 255, 255, 0.8);
+            color: #2563eb;
+            background: rgba(255, 255, 255, 0.72);
+            border: 1px solid rgba(255, 255, 255, 0.95);
             border-radius: var(--radius-pill);
             padding: 4px 10px;
             cursor: pointer;
@@ -534,15 +753,15 @@
 
         .donut-box {
             display: grid;
-            grid-template-columns: 142px 1fr;
+            grid-template-columns: 132px 1fr;
             align-items: center;
             gap: 14px;
         }
 
         .donut-holder {
             position: relative;
-            width: 142px;
-            height: 142px;
+            width: 132px;
+            height: 132px;
         }
 
         .donut-center {
@@ -556,32 +775,45 @@
             text-align: center;
         }
 
-        .donut-num { font-family: 'JetBrains Mono', monospace; font-size: 17px; font-weight: 700; color: var(--text-primary); }
+        .donut-num { font-family: 'JetBrains Mono', monospace; font-size: 16px; font-weight: 700; color: var(--text-primary); }
         .donut-sub { font-size: 10px; font-weight: 700; color: var(--text-muted); }
 
-        .legend-stack { display: flex; flex-direction: column; gap: 9px; font-size: 12px; }
+        .legend-stack { display: flex; flex-direction: column; gap: 8px; font-size: 12px; }
         .legend-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
         .legend-left { display: flex; align-items: center; gap: 7px; font-weight: 700; color: var(--text-primary); }
         .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
 
-        .highlight-stack { display: flex; flex-direction: column; gap: 8px; }
+                .highlight-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            touch-action: pan-x pan-y;
+        }
 
         .glass-row-card {
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 10px;
-            padding: 8px 11px;
+            min-width: 310px;
+            padding: 9px 11px;
             border-radius: 15px;
-            background: rgba(255, 255, 255, 0.42);
-            border: 1px solid rgba(255, 255, 255, 0.8);
+            background: rgba(255, 255, 255, 0.65);
+            border: 1px solid rgba(255, 255, 255, 0.92);
             cursor: pointer;
-            transition: 0.16s;
+            touch-action: pan-x pan-y;
+            transition: transform 0.2s ease, opacity 0.2s ease, background 0.16s;
+            position: relative;
         }
-        .glass-row-card:hover { background: rgba(255, 255, 255, 0.65); }
+        .glass-row-card.swiping {
+            transition: none;
+        }
+        .glass-row-card:hover { background: #ffffff; }
 
         .row-badge-box {
-            width: 42px;
+            width: 40px;
             height: 32px;
             border-radius: 10px;
             display: flex;
@@ -590,29 +822,36 @@
             font-weight: 800;
             font-size: 11px;
             flex-shrink: 0;
-            border: 1px solid rgba(255, 255, 255, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.9);
         }
 
-        .chart-box { position: relative; height: 192px; width: 100%; }
+        .chart-box { position: relative; height: 188px; width: 100%; }
 
         .glass-table-wrap {
+            display: block;
+            width: 100%;
+            max-width: 100%;
             overflow-x: auto;
+            overflow-y: hidden;
+            -webkit-overflow-scrolling: touch;
+            touch-action: pan-x pan-y;
+            overscroll-behavior-x: contain;
             border-radius: 15px;
-            border: 1px solid rgba(255, 255, 255, 0.82);
-            background: rgba(255, 255, 255, 0.45);
-            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            background: rgba(255, 255, 255, 0.62);
+            position: relative;
         }
 
-        table { width: 100%; border-collapse: collapse; min-width: 470px; }
+        table { width: max-content; min-width: 540px; border-collapse: collapse; }
         th {
-            background: rgba(255, 255, 255, 0.62);
+            background: rgba(255, 255, 255, 0.82);
             color: var(--text-secondary);
             font-size: 10.5px;
             font-weight: 800;
             text-transform: uppercase;
             padding: 9px 10px;
             text-align: left;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.75);
+            border-bottom: 1px solid rgba(226, 232, 240, 0.8);
             white-space: nowrap;
         }
         td {
@@ -620,7 +859,7 @@
             font-family: 'JetBrains Mono', monospace;
             font-size: 11px;
             color: var(--text-primary);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.45);
+            border-bottom: 1px solid rgba(226, 232, 240, 0.55);
         }
 
         .status-chip {
@@ -630,30 +869,31 @@
             font-size: 10px;
             font-weight: 800;
         }
-        .chip-ok   { background: rgba(16, 185, 129, 0.22); color: #065f46; border: 1px solid rgba(16, 185, 129, 0.45); }
-        .chip-warn { background: rgba(245, 158, 11, 0.24); color: #92400e; border: 1px solid rgba(245, 158, 11, 0.45); }
-        .chip-bad  { background: rgba(244, 63, 94, 0.22); color: #9f1239; border: 1px solid rgba(244, 63, 94, 0.45); }
+        .chip-ok   { background: rgba(16, 185, 129, 0.20); color: #065f46; border: 1px solid rgba(16, 185, 129, 0.45); }
+        .chip-warn { background: rgba(245, 158, 11, 0.22); color: #92400e; border: 1px solid rgba(245, 158, 11, 0.45); }
+        .chip-bad  { background: rgba(244, 63, 94, 0.20); color: #9f1239; border: 1px solid rgba(244, 63, 94, 0.45); }
 
         .glass-footer-pill {
-            background: rgba(255, 255, 255, 0.42);
+            background: var(--glass-bg);
             backdrop-filter: blur(16px);
-            border: 1.5px solid rgba(255, 255, 255, 0.85);
+            border: 1.5px solid var(--glass-border);
             border-radius: var(--radius-pill);
-            padding: 9px 20px;
+            padding: 9px 16px;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 10px;
-            font-size: 11.5px;
+            gap: 8px;
+            font-size: 11px;
             font-weight: 700;
             color: var(--text-secondary);
+            text-align: center;
         }
 
         /* MODAL */
         .modal-backdrop {
             position: fixed;
             inset: 0;
-            background: rgba(15, 23, 42, 0.35);
+            background: rgba(15, 23, 42, 0.38);
             backdrop-filter: blur(10px);
             z-index: 3000;
             display: none;
@@ -665,12 +905,12 @@
 
         .glass-modal {
             width: 100%;
-            max-width: 490px;
-            background: rgba(255, 255, 255, 0.75);
+            max-width: 480px;
+            background: rgba(255, 255, 255, 0.85);
             backdrop-filter: blur(26px);
             border: 1.5px solid #ffffff;
             border-radius: 26px;
-            padding: 22px;
+            padding: 20px;
             max-height: 88vh;
             overflow-y: auto;
             box-shadow: var(--glass-shadow);
@@ -682,8 +922,8 @@
             justify-content: space-between;
             gap: 8px;
             padding: 10px 12px;
-            background: rgba(255, 255, 255, 0.55);
-            border: 1px solid rgba(255, 255, 255, 0.85);
+            background: rgba(255, 255, 255, 0.75);
+            border: 1px solid rgba(255, 255, 255, 0.95);
             border-radius: 14px;
             margin-bottom: 8px;
             font-size: 12px;
@@ -695,7 +935,7 @@
             position: fixed;
             bottom: 18px;
             right: 18px;
-            background: rgba(15, 23, 42, 0.85);
+            background: rgba(15, 23, 42, 0.88);
             backdrop-filter: blur(12px);
             border: 1px solid rgba(255, 255, 255, 0.4);
             color: #ffffff;
@@ -711,21 +951,9 @@
         }
         .toast.show { opacity: 1; transform: translateY(0); }
 
-        @media (max-width: 1024px) {
-            .glass-shell { grid-template-columns: 1fr; padding: 14px; border-radius: 24px; }
-            .glass-sidebar { flex-direction: row; align-items: center; flex-wrap: wrap; padding: 12px 14px; border-radius: 20px; }
-            .brand-box { flex-direction: row; border-bottom: none; padding-bottom: 0; text-align: left; }
-            .nav-list { flex-direction: row; flex-wrap: wrap; }
-            .nav-pill-btn { width: auto; padding: 8px 12px; font-size: 11.5px; }
-            .sidebar-note { display: none; }
-            .kpi-grid { grid-template-columns: repeat(2, 1fr); }
-            .two-col-grid { grid-template-columns: 1fr; }
-        }
-
-        @media (max-width: 600px) {
+        @media (max-width: 420px) {
             body { padding: 8px; }
-            .hero-title h1 { font-size: 22px; }
-            .kpi-grid { grid-template-columns: 1fr; }
+            .kpi-value { font-size: 14.5px; }
             .donut-box { grid-template-columns: 1fr; justify-items: center; }
         }
     </style>
@@ -773,65 +1001,103 @@
         </div>
     </div>
 
-    <!-- ===== DASHBOARD GLASSMORPHISM ===== -->
-    <div class="glass-shell" id="dashboardShell" style="display:none;">
+    <!-- ===== SLIDE-OVER SIDEBAR DRAWER ===== -->
+    <div class="sidebar-backdrop" id="sidebarBackdrop" onclick="closeSidebar()"></div>
 
-        <!-- GLASS SIDEBAR -->
-        <aside class="glass-sidebar">
-            <div>
-                <div class="brand-box">
-                    <div class="brand-orb">
-                        <svg width="28" height="28" viewBox="0 0 64 64" fill="none">
-                            <path d="M32 6C32 6 14 26 14 39C14 48.9411 22.0589 57 32 57C41.9411 57 50 48.9411 50 39C50 26 32 6 32 6Z" fill="#FFFFFF" fill-opacity="0.25" stroke="#FFFFFF" stroke-width="3"/>
-                            <text x="32" y="43" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="18">JW</text>
+    <aside class="glass-sidebar-drawer" id="sidebarDrawer" aria-hidden="true">
+        <div>
+            <div class="drawer-header">
+                <div class="drawer-brand-left">
+                    <div class="brand-orb-sm">JW</div>
+                    <div class="drawer-title-wrap">
+                        <div class="t1">Jaya Warna Monitor</div>
+                        <div class="t2">Menu Navigasi Utama</div>
+                    </div>
+                </div>
+                <button class="btn-close-drawer" onclick="closeSidebar()" aria-label="Tutup Menu">✕</button>
+            </div>
+
+            <div class="drawer-section-label">MODUL PEMANTAUAN</div>
+
+            <nav class="nav-list" id="sidebarNav">
+                <button class="nav-pill-btn active owner-only" data-view="PENJUALAN" onclick="selectDrawerMenu('PENJUALAN')">
+                    <span>🧾</span><span>Penjualan &amp; Omset</span>
+                </button>
+                <button class="nav-pill-btn" data-view="STOK_CAT" onclick="selectDrawerMenu('STOK_CAT')">
+                    <span>🎨</span><span>Stok Produk Cat</span>
+                </button>
+                <button class="nav-pill-btn" data-view="STOK_NON_CAT" onclick="selectDrawerMenu('STOK_NON_CAT')">
+                    <span>🧰</span><span>Stok Barang Non Cat</span>
+                </button>
+                <button class="nav-pill-btn" data-view="STOK_TINTA" onclick="selectDrawerMenu('STOK_TINTA')">
+                    <span>🧪</span><span>Stok Colourant Tinta</span>
+                </button>
+                <button class="nav-pill-btn" data-view="LOG_TINTA" onclick="selectDrawerMenu('LOG_TINTA')">
+                    <span>🔄</span><span>Mutasi &amp; Log Tinta</span>
+                </button>
+                <button class="nav-pill-btn master-only" id="navManageBtn" onclick="closeSidebar(); openAccModal();">
+                    <span>⚙️</span><span>Kelola Akun &amp; Role</span>
+                </button>
+            </nav>
+        </div>
+
+        <div class="drawer-footer">
+            <button class="drawer-action-btn" onclick="closeSidebar(); syncData(true);">
+                <span>☁️</span><span>Sinkronisasi Google Sheets</span>
+            </button>
+            <button class="drawer-logout-btn" onclick="closeSidebar(); logoutUser();">
+                <span>🚪</span><span>Keluar dari Akun</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- ===== MAIN DASHBOARD SHELL ===== -->
+    <div class="app-shell" id="dashboardShell" style="display:none;">
+
+        <!-- MOBILE-STYLE GLASS APP BAR -->
+        <header class="mobile-app-header">
+            <div class="header-row-top">
+                <div class="header-left-group">
+                    <button class="hamburger-btn" onclick="openSidebar()" aria-label="Buka Menu Samping">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+                            <line x1="4" y1="6" x2="20" y2="6"></line>
+                            <line x1="4" y1="12" x2="20" y2="12"></line>
+                            <line x1="4" y1="18" x2="20" y2="18"></line>
                         </svg>
-                    </div>
-                    <div>
-                        <div class="brand-title">Jaya Warna</div>
-                        <span class="role-pill" id="sidebarRoleLabel">Role</span>
+                    </button>
+                    <div class="app-badge-logo">JW</div>
+                    <div class="app-title-block">
+                        <h1>Jaya Warna Monitor</h1>
+                        <div class="sub" id="syncStatusSub">Live Google Sheets • Stok &amp; Omset</div>
                     </div>
                 </div>
 
-                <nav class="nav-list" id="sidebarNav" style="margin-top:14px;">
-                    <button class="nav-pill-btn active owner-only" data-view="PENJUALAN" onclick="switchNav('PENJUALAN')">🧾 Penjualan</button>
-                    <button class="nav-pill-btn" data-view="STOK_CAT" onclick="switchNav('STOK_CAT')">🎨 Stok Cat</button>
-                    <button class="nav-pill-btn" data-view="STOK_NON_CAT" onclick="switchNav('STOK_NON_CAT')">🧰 Non Cat</button>
-                    <button class="nav-pill-btn" data-view="STOK_TINTA" onclick="switchNav('STOK_TINTA')">🧪 Stok Tinta</button>
-                    <button class="nav-pill-btn" data-view="LOG_TINTA" onclick="switchNav('LOG_TINTA')">🔄 Mutasi Tinta</button>
-                    <button class="nav-pill-btn master-only" id="navManageBtn" onclick="openAccModal()">⚙️ Kelola Akun</button>
-                </nav>
-            </div>
-
-            <div class="sidebar-note">
-                Toko Cat Jaya Warna<br>Glass UI • Live Sheets
-            </div>
-        </aside>
-
-        <!-- MAIN GLASS CONTENT -->
-        <main class="glass-main">
-
-            <!-- HEADER -->
-            <div class="top-bar">
-                <div class="hero-title">
-                    <h1>Jaya Warna<br>Monitor</h1>
-                    <div class="sub" id="syncStatusSub">Live Google Sheets • YUDA e-POS</div>
-                </div>
-
-                <div class="top-actions-col">
-                    <div class="pill-btn-group">
-                        <button class="glass-pill-btn purple-glow" onclick="syncData(true)">🔄 Sync</button>
-                        <button class="glass-pill-btn cyan-glow" onclick="downloadPDF()">📄 Cetak PDF</button>
-                        <button class="glass-pill-btn rose-soft" onclick="logoutUser()">Keluar</button>
-                    </div>
-                    <div class="glass-search">
-                        <span>🔍</span>
-                        <input type="text" id="searchBox" placeholder="Cari nota, cat, tinta, barang..." oninput="applyAllFilters()">
-                    </div>
+                <div class="header-quick-btns">
+                    <button class="glass-pill-btn purple-glow" onclick="syncData(true)">🔄 Sync</button>
+                    <button class="glass-pill-btn cyan-glow" onclick="downloadPDF()">📄 PDF</button>
                 </div>
             </div>
 
-            <!-- FILTER PERIODE BULAN & TANGGAL -->
-            <section class="glass-period-bar">
+            <div class="header-row-status">
+                <div class="status-pills-left">
+                    <span class="live-sync-pill"><i class="live-dot"></i> Cloud Synced</span>
+                    <span class="user-role-pill">
+                        <span id="headerUserName">admin</span>
+                        <span class="role-tag" id="headerUserRole">MASTER</span>
+                    </span>
+                </div>
+                <button class="glass-pill-btn rose-soft" onclick="logoutUser()">Keluar</button>
+            </div>
+        </header>
+
+        <!-- SEARCH & PERIOD FILTER -->
+        <section class="glass-filter-card">
+            <div class="glass-search">
+                <span>🔍</span>
+                <input type="text" id="searchBox" placeholder="Cari nota, nama cat, kode tinta, barang..." oninput="applyAllFilters()">
+            </div>
+
+            <div class="period-row">
                 <div class="period-controls">
                     <span class="period-txt">📅 Periode:</span>
                     <select id="monthPresetSelect" class="glass-date-input" onchange="onMonthPresetChange()">
@@ -843,117 +1109,128 @@
                     <button class="glass-pill-btn" onclick="resetPeriodFilter()">Reset</button>
                 </div>
                 <span class="period-txt" id="activePeriodBadge">Periode: Semua Tanggal</span>
-            </section>
+            </div>
+        </section>
 
-            <!-- 4 KPI GLASS CARDS -->
-            <section class="kpi-grid">
-                <div class="glass-kpi-card owner-only">
-                    <div class="kpi-glow-strip strip-violet">💰</div>
+        <!-- 2x2 KPI GLASS CARDS -->
+        <section class="kpi-grid">
+            <div class="glass-kpi-card owner-only">
+                <div class="kpi-icon-tile tile-blue">💰</div>
+                <div class="kpi-info">
                     <div class="kpi-title">Total Omset</div>
                     <div class="kpi-value" id="mOmset">Rp 0</div>
                     <div class="kpi-meta" id="mOmsetSub">0 Nota</div>
                 </div>
+            </div>
 
-                <div class="glass-kpi-card">
-                    <div class="kpi-glow-strip strip-cyan">🎨</div>
+            <div class="glass-kpi-card">
+                <div class="kpi-icon-tile tile-green">🎨</div>
+                <div class="kpi-info">
                     <div class="kpi-title">Total Stok Cat</div>
                     <div class="kpi-value" id="mStokCat">0 Unit</div>
                     <div class="kpi-meta" id="mStokCatSub">0 Varian</div>
                 </div>
+            </div>
 
-                <div class="glass-kpi-card">
-                    <div class="kpi-glow-strip strip-teal">🧰</div>
+            <div class="glass-kpi-card">
+                <div class="kpi-icon-tile tile-amber">🧰</div>
+                <div class="kpi-info">
                     <div class="kpi-title">Stok Non Cat</div>
                     <div class="kpi-value" id="mStokNon">0 Unit</div>
                     <div class="kpi-meta" id="mStokNonSub">0 Barang</div>
                 </div>
+            </div>
 
-                <div class="glass-kpi-card">
-                    <div class="kpi-glow-strip strip-pink">🧪</div>
+            <div class="glass-kpi-card">
+                <div class="kpi-icon-tile tile-cyan">🧪</div>
+                <div class="kpi-info">
                     <div class="kpi-title">Stok Tinta</div>
                     <div class="kpi-value" id="mStokTinta">0 Kaleng</div>
                     <div class="kpi-meta" id="mStokTintaSub">Live</div>
                 </div>
-            </section>
+            </div>
+        </section>
 
-            <!-- BARIS 2: DONUT GLASS + NOTA / STOK HIGHLIGHT -->
-            <section class="two-col-grid">
-                <div class="glass-panel">
-                    <div class="panel-top">
-                        <h2>🍩 Ringkasan Stok</h2>
-                        <button class="link-pill" onclick="switchNav('STOK_CAT')">Lihat Stok →</button>
-                    </div>
-                    <div class="donut-box">
-                        <div class="donut-holder">
-                            <canvas id="stockDonutChart"></canvas>
-                            <div class="donut-center">
-                                <span class="donut-num" id="donutTotalVal">0</span>
-                                <span class="donut-sub">Total Unit</span>
-                            </div>
-                        </div>
-                        <div class="legend-stack">
-                            <div class="legend-item">
-                                <span class="legend-left"><i class="dot" style="background:#06b6d4;"></i>Stok Aman</span>
-                                <strong id="legAman">0</strong>
-                            </div>
-                            <div class="legend-item">
-                                <span class="legend-left"><i class="dot" style="background:#f59e0b;"></i>Menipis</span>
-                                <strong id="legWarn">0</strong>
-                            </div>
-                            <div class="legend-item">
-                                <span class="legend-left"><i class="dot" style="background:#f43f5e;"></i>Habis</span>
-                                <strong id="legBad">0</strong>
-                            </div>
-                            <div class="legend-item owner-only">
-                                <span class="legend-left"><i class="dot" style="background:#8b5cf6;"></i>Nilai Modal</span>
-                                <strong id="legModal">Rp 0</strong>
-                            </div>
+        <!-- BARIS 2: DONUT GLASS + NOTA / STOK HIGHLIGHT -->
+        <section class="two-col-grid">
+            <div class="glass-panel">
+                <div class="panel-top">
+                    <h2>🍩 Ringkasan Stok</h2>
+                    <button class="link-pill" onclick="switchNav('STOK_CAT')">Lihat Stok →</button>
+                </div>
+                <div class="donut-box">
+                    <div class="donut-holder">
+                        <canvas id="stockDonutChart"></canvas>
+                        <div class="donut-center">
+                            <span class="donut-num" id="donutTotalVal">0</span>
+                            <span class="donut-sub">Total Unit</span>
                         </div>
                     </div>
-                </div>
-
-                <div class="glass-panel">
-                    <div class="panel-top">
-                        <h2 id="rightMidTitle">🧾 Nota Terbaru</h2>
-                        <button class="link-pill" onclick="switchNav('LOG_TINTA')">Mutasi →</button>
-                    </div>
-                    <div class="highlight-stack" id="recentHighlightList"></div>
-                </div>
-            </section>
-
-            <!-- BARIS 3: GRAFIK TREN + TABEL DATA -->
-            <section class="two-col-grid" id="bot2Grid">
-                <div class="glass-panel owner-only" id="leftBotChartCard">
-                    <div class="panel-top">
-                        <h2>📈 Tren Omset Harian</h2>
-                        <span style="font-size:11px; color:var(--text-muted); font-weight:700;">Periode Aktif</span>
-                    </div>
-                    <div class="chart-box">
-                        <canvas id="trendLineChart"></canvas>
+                    <div class="legend-stack">
+                        <div class="legend-item">
+                            <span class="legend-left"><i class="dot" style="background:#06b6d4;"></i>Stok Aman</span>
+                            <strong id="legAman">0</strong>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-left"><i class="dot" style="background:#f59e0b;"></i>Menipis</span>
+                            <strong id="legWarn">0</strong>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-left"><i class="dot" style="background:#f43f5e;"></i>Habis</span>
+                            <strong id="legBad">0</strong>
+                        </div>
+                        <div class="legend-item owner-only">
+                            <span class="legend-left"><i class="dot" style="background:#7c3aed;"></i>Nilai Modal</span>
+                            <strong id="legModal">Rp 0</strong>
+                        </div>
                     </div>
                 </div>
-
-                <div class="glass-panel" id="rightBotTableCard">
-                    <div class="panel-top">
-                        <h2 id="tableSectionTitle">Data Tabel</h2>
-                        <span id="tableRowBadge" style="font-size:11px; color:var(--text-muted); font-weight:700;">0 baris</span>
-                    </div>
-                    <div class="glass-table-wrap">
-                        <table>
-                            <thead id="detailThead"></thead>
-                            <tbody id="detailTbody"></tbody>
-                        </table>
-                    </div>
-                </div>
-            </section>
-
-            <!-- FOOTER GLASS PILL -->
-            <div class="glass-footer-pill">
-                <span>✨</span>
-                <span>Toko Cat Jaya Warna • Terhubung Langsung ke Google Sheets</span>
             </div>
 
-        </main>
+            <div class="glass-panel">
+                <div class="panel-top">
+                    <h2 id="rightMidTitle">🧾 Nota Terbaru</h2>
+                    <button class="link-pill" onclick="switchNav('LOG_TINTA')">Mutasi →</button>
+                </div>
+                <div class="highlight-stack" id="recentHighlightList"></div>
+            </div>
+        </section>
+
+        <!-- BARIS 3: GRAFIK TREN + TABEL DATA -->
+        <section class="two-col-grid" id="bot2Grid">
+            <div class="glass-panel owner-only" id="leftBotChartCard">
+                <div class="panel-top">
+                    <h2>📈 Tren Omset Harian</h2>
+                    <span style="font-size:11px; color:var(--text-muted); font-weight:700;">Periode Aktif</span>
+                </div>
+                <div class="chart-box">
+                    <canvas id="trendLineChart"></canvas>
+                </div>
+            </div>
+
+            <div class="glass-panel" id="rightBotTableCard">
+                <div class="panel-top">
+                    <h2 id="tableSectionTitle">Data Tabel</h2>
+                    <div style="display:flex; align-items:center; gap:6px;">
+                        <span style="font-size:10px; color:#2563eb; background:rgba(37,99,235,0.1); padding:2px 8px; border-radius:999px; font-weight:700;">↔ Geser tabel</span>
+                        <span id="tableRowBadge" style="font-size:11px; color:var(--text-muted); font-weight:700;">0 baris</span>
+                    </div>
+                </div>
+                <div class="glass-table-wrap">
+                    <table>
+                        <thead id="detailThead"></thead>
+                        <tbody id="detailTbody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER GLASS PILL -->
+        <div class="glass-footer-pill">
+            <span>✨</span>
+            <span>Toko Cat Jaya Warna • Terhubung Langsung ke Google Sheets</span>
+        </div>
+
     </div>
 
     <!-- MODAL KELOLA AKUN -->
@@ -964,7 +1241,7 @@
                 <button class="glass-pill-btn" onclick="closeAccModal()">✕ Tutup</button>
             </div>
 
-            <div style="background:rgba(255,255,255,0.45); border:1px solid rgba(255,255,255,0.85); border-radius:16px; padding:12px; margin-bottom:14px;">
+            <div style="background:rgba(255,255,255,0.55); border:1px solid rgba(255,255,255,0.9); border-radius:16px; padding:12px; margin-bottom:14px;">
                 <div style="font-size:12px; font-weight:800; margin-bottom:8px;">➕ Buat Akun Baru</div>
                 <div class="field-box">
                     <label>Username</label>
@@ -1017,6 +1294,24 @@
         let pdfTitle = '';
         let pdfHeaders = [];
         let pdfRows = [];
+
+        /* ===== SIDEBAR DRAWER CONTROLS ===== */
+        function openSidebar() {
+            document.getElementById('sidebarDrawer').classList.add('open');
+            document.getElementById('sidebarBackdrop').classList.add('open');
+            document.getElementById('sidebarDrawer').setAttribute('aria-hidden', 'false');
+        }
+
+        function closeSidebar() {
+            document.getElementById('sidebarDrawer').classList.remove('open');
+            document.getElementById('sidebarBackdrop').classList.remove('open');
+            document.getElementById('sidebarDrawer').setAttribute('aria-hidden', 'true');
+        }
+
+        function selectDrawerMenu(viewName) {
+            switchNav(viewName);
+            closeSidebar();
+        }
 
         function toast(msg) {
             const el = document.getElementById('toastEl');
@@ -1240,17 +1535,20 @@
             activeUser = userObj;
             sessionStorage.setItem(KEY_SESSION, JSON.stringify(userObj));
             document.getElementById('loginOverlay').classList.add('hidden');
-            document.getElementById('dashboardShell').style.display = 'grid';
+            document.getElementById('dashboardShell').style.display = 'flex';
 
             const isFull = activeUser.role === 'MASTER' || activeUser.role === 'PEMILIK';
             const isMaster = activeUser.role === 'MASTER';
 
-            document.getElementById('sidebarRoleLabel').textContent = `${activeUser.username} • ${activeUser.roleLabel}`;
+            document.getElementById('headerUserName').textContent = activeUser.username;
+            document.getElementById('headerUserRole').textContent = activeUser.roleLabel;
             document.querySelectorAll('.owner-only').forEach(el => el.classList.toggle('hidden-by-role', !isFull));
             document.querySelectorAll('.master-only').forEach(el => el.classList.toggle('hidden-by-role', !isMaster));
 
             if (!isFull && currentView === 'PENJUALAN') currentView = 'STOK_CAT';
-            document.getElementById('bot2Grid').style.gridTemplateColumns = isFull ? '1.05fr 0.95fr' : '1fr';
+            if (window.innerWidth >= 820) {
+                document.getElementById('bot2Grid').style.gridTemplateColumns = isFull ? '1.05fr 0.95fr' : '1fr';
+            }
 
             switchNav(currentView);
             syncData(false);
@@ -1446,9 +1744,9 @@
                 listEl.innerHTML = filteredSales.slice(0, 4).map((trx, idx) => {
                     const sum = (trx.items || []).reduce((a, b) => a + (toNum(b.subtotal) || (toNum(b.harga) * toNum(b.qty))), 0);
                     const gt = toNum(trx.grandTotal) || Math.max(0, sum - toNum(trx.diskon));
-                    const tints = ['rgba(139,92,246,0.22)', 'rgba(6,182,212,0.22)', 'rgba(236,72,153,0.20)', 'rgba(16,185,129,0.20)'];
+                    const tints = ['rgba(124,58,237,0.18)', 'rgba(6,182,212,0.18)', 'rgba(37,99,235,0.18)', 'rgba(16,185,129,0.18)'];
                     return `
-                        <div class="glass-row-card" onclick="switchNav('PENJUALAN')">
+                        <div class="glass-row-card" data-swipe-card="true" onclick="if(!this.dataset.swiped){switchNav('PENJUALAN')}">
                             <div style="display:flex; align-items:center; gap:10px;">
                                 <div class="row-badge-box" style="background:${tints[idx % 4]};">#${idx + 1}</div>
                                 <div>
@@ -1468,7 +1766,7 @@
                     return `
                         <div class="glass-row-card" onclick="switchNav('STOK_CAT')">
                             <div style="display:flex; align-items:center; gap:10px;">
-                                <div class="row-badge-box" style="background:rgba(139,92,246,0.20); color:#4c1d95;">${q}</div>
+                                <div class="row-badge-box" style="background:rgba(124,58,237,0.18); color:#4c1d95;">${q}</div>
                                 <div>
                                     <div style="font-size:12px; font-weight:800;">${esc(it.barang)}</div>
                                     <div style="font-size:11px; color:var(--text-muted);">${esc(it.base)} • ${esc(it.packaging)}</div>
@@ -1499,8 +1797,8 @@
                     datasets: [{
                         label: 'Omset',
                         data: keys.length ? keys.map(k => mapDay[k]) : [0],
-                        borderColor: '#7c3aed',
-                        backgroundColor: 'rgba(139, 92, 246, 0.20)',
+                        borderColor: '#2563eb',
+                        backgroundColor: 'rgba(37, 99, 235, 0.16)',
                         borderWidth: 2.5,
                         tension: 0.35,
                         fill: true
@@ -1512,7 +1810,7 @@
                     plugins: { legend: { display: false } },
                     scales: {
                         x: { ticks: { font: { size: 10.5 }, color: '#334155' }, grid: { display: false } },
-                        y: { ticks: { font: { size: 10.5 }, color: '#334155' }, grid: { color: 'rgba(255,255,255,0.45)' } }
+                        y: { ticks: { font: { size: 10.5 }, color: '#334155' }, grid: { color: 'rgba(255,255,255,0.55)' } }
                     }
                 }
             });
@@ -1661,14 +1959,14 @@
             const { jsPDF } = window.jspdf;
             const doc = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
 
-            doc.setFillColor(76, 29, 149);
+            doc.setFillColor(37, 99, 235);
             doc.rect(0, 0, 297, 25, 'F');
             doc.setTextColor(255, 255, 255);
             doc.setFontSize(13);
             doc.setFont(undefined, 'bold');
             doc.text(pdfTitle, 14, 11);
 
-            doc.setTextColor(221, 214, 254);
+            doc.setTextColor(219, 234, 254);
             doc.setFontSize(8.5);
             doc.setFont(undefined, 'normal');
             doc.text(`Periode: ${periodeText}  |  Dicetak oleh: ${activeUser.username} (${activeUser.roleLabel})  |  Total Baris: ${pdfRows.length}`, 14, 18.5);
@@ -1679,8 +1977,8 @@
                 startY: 30,
                 theme: 'grid',
                 styles: { fontSize: 8.5, cellPadding: 2.5, textColor: [15, 23, 42] },
-                headStyles: { fillColor: [124, 58, 237], textColor: [255, 255, 255], fontStyle: 'bold' },
-                alternateRowStyles: { fillColor: [245, 243, 255] }
+                headStyles: { fillColor: [37, 99, 235], textColor: [255, 255, 255], fontStyle: 'bold' },
+                alternateRowStyles: { fillColor: [239, 246, 255] }
             });
 
             const fileSuffix = (start || end) ? `${start || 'awal'}_${end || 'akhir'}` : 'semua_periode';
@@ -1688,7 +1986,90 @@
             toast('✅ PDF periode terpilih berhasil diunduh');
         }
 
+
+        function initSwipeableCards() {
+            const container = document.getElementById('recentHighlightList');
+            if (!container || container.dataset.swipeBound) return;
+            container.dataset.swipeBound = 'true';
+
+            let startX = 0, currentX = 0, activeCard = null, isDragging = false;
+
+            container.addEventListener('touchstart', (e) => {
+                const card = e.target.closest('.glass-row-card');
+                if (!card) return;
+                activeCard = card;
+                startX = e.touches[0].clientX;
+                currentX = 0;
+                isDragging = true;
+                card.dataset.swiped = '';
+                card.classList.add('swiping');
+            }, { passive: true });
+
+            container.addEventListener('touchmove', (e) => {
+                if (!isDragging || !activeCard) return;
+                const dx = e.touches[0].clientX - startX;
+                if (Math.abs(dx) > 10) {
+                    activeCard.dataset.swiped = '1';
+                    currentX = Math.max(-90, Math.min(90, dx));
+                    activeCard.style.transform = `translateX(${currentX}px)`;
+                    activeCard.style.opacity = String(Math.max(0.55, 1 - Math.abs(currentX) / 160));
+                }
+            }, { passive: true });
+
+            const endSwipe = () => {
+                if (!isDragging || !activeCard) return;
+                const card = activeCard;
+                card.classList.remove('swiping');
+                if (Math.abs(currentX) > 55) {
+                    const dir = currentX > 0 ? 140 : -140;
+                    card.style.transform = `translateX(${dir}px)`;
+                    card.style.opacity = '0';
+                    setTimeout(() => {
+                        card.style.transform = '';
+                        card.style.opacity = '';
+                        switchNav('LOG_TINTA');
+                    }, 180);
+                } else {
+                    card.style.transform = '';
+                    card.style.opacity = '';
+                }
+                activeCard = null;
+                isDragging = false;
+                currentX = 0;
+            };
+
+            container.addEventListener('touchend', endSwipe);
+            container.addEventListener('touchcancel', endSwipe);
+        }
+
+
+        function enableTouchHorizontalScroll() {
+            document.querySelectorAll('.glass-table-wrap').forEach(wrap => {
+                if (wrap.dataset.dragBound) return;
+                wrap.dataset.dragBound = 'true';
+                let startX = 0, scrollLeft = 0, isDown = false;
+
+                wrap.addEventListener('touchstart', (e) => {
+                    isDown = true;
+                    startX = e.touches[0].pageX - wrap.offsetLeft;
+                    scrollLeft = wrap.scrollLeft;
+                }, { passive: true });
+
+                wrap.addEventListener('touchmove', (e) => {
+                    if (!isDown) return;
+                    const x = e.touches[0].pageX - wrap.offsetLeft;
+                    const walk = (x - startX) * 1.25;
+                    wrap.scrollLeft = scrollLeft - walk;
+                }, { passive: true });
+
+                wrap.addEventListener('touchend', () => { isDown = false; });
+                wrap.addEventListener('touchcancel', () => { isDown = false; });
+            });
+        }
+
         document.addEventListener('DOMContentLoaded', () => {
+            initSwipeableCards();
+            enableTouchHorizontalScroll();
             loadUsers();
             updateBioSelect();
             const saved = sessionStorage.getItem(KEY_SESSION);
